@@ -1,17 +1,18 @@
+
 "use client";
 
 import Image from "next/image";
 import { Playfair_Display, Inter } from "next/font/google";
 import { useState, useEffect } from "react";
 
-const playfair = Playfair_Display({ 
-  subsets: ["latin"], 
+const playfair = Playfair_Display({
+  subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-playfair"
 });
 
-const inter = Inter({ 
-  subsets: ["latin"], 
+const inter = Inter({
+  subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
   variable: "--font-inter"
 });
@@ -20,37 +21,43 @@ const PROCESS_STEPS = [
   {
     step: "01",
     title: "Initial Consultation",
-    description: "We begin by understanding your property preferences, goals, and investment objectives to identify the right opportunities. ",
+    description:
+      "We begin by understanding your property, management requirements and expectations. Whether you live in Dubai or overseas, our team helps you identify the right management approach for your property.",
     image: "/process/1.jpg",
   },
   {
     step: "02",
-    title: "Property Evaluation",
-    description: "Our team reviews your property's location, condition and market position to provide an informed assessment. ",
+    title: "Property Assessment",
+    description:
+      "Our team evaluates your property's location, condition and overall requirements to understand its management needs and identify areas that require attention.",
     image: "/process/2.webp",
   },
   {
     step: "03",
-    title: "Strategy & Marketing",
-    description: "Our approach focuses on presenting your property effectively and attracting relevant enquiries.",
+    title: "Tenant Management",
+    description:
+      "We assist with tenant sourcing, enquiries, screening and tenancy coordination to help ensure a smooth and professional rental experience for property owners.",
     image: "/process/3.jpg",
   },
   {
     step: "04",
-    title: "Client & Tenant Matching",
-    description: "We help connect property owners with suitable prospective tenants and buyers through targeted enquiries and careful screening. ",
+    title: "Rent Collection",
+    description:
+      "We coordinate rental payments, monitor collection schedules and provide clear financial updates, helping you stay informed about your property's rental income wherever you are.",
     image: "/process/4.webp",
   },
   {
     step: "05",
-    title: "Legal & Compliance",
-    description: "Property transactions and rental arrangements require accurate documentation and attention to applicable regulations. We assist with tenancy agreements, Ejari registration and relevant property management documentation",
+    title: "Maintenance & Inspections",
+    description:
+      "We coordinate property maintenance, arrange necessary repairs and conduct regular inspections to help keep your Dubai property in excellent condition.",
     image: "/process/5.avif",
   },
   {
     step: "06",
-    title: "Ongoing Management",
-    description: "Our ongoing property management services cover essential day-to-day responsibilities, including rent collection coordination, tenant communication, property inspections and maintenance arrangements. ",
+    title: "Ongoing Property Management",
+    description:
+      "Our team takes care of day-to-day property management, tenant communication, rental coordination and ongoing property care, keeping you updated while we manage your property locally.",
     image: "/process/1.jpg",
   },
 ];
@@ -67,13 +74,16 @@ export default function ProcessSection() {
   // Intersection Observer for reveal animation
   useEffect(() => {
     if (!sectionElement) return;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) setIsVisible(true);
       },
       { threshold: 0.1 }
     );
+
     observer.observe(sectionElement);
+
     return () => observer.unobserve(sectionElement);
   }, [sectionElement]);
 
@@ -84,10 +94,10 @@ export default function ProcessSection() {
 
     const timer = setInterval(() => {
       setActiveStep((prev) => (prev + 1) % PROCESS_STEPS.length);
-    }, 5000); // Changes every 5 seconds
+    }, 5000);
 
     return () => clearInterval(timer);
-  }, [isVisible, activeStep]); // Added activeStep dependency to reset timer on manual click
+  }, [isVisible, activeStep]);
 
   return (
     <section
@@ -95,34 +105,45 @@ export default function ProcessSection() {
       className={`${playfair.variable} ${inter.variable} relative w-full bg-white py-9 md:py-12 overflow-hidden`}
     >
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10">
-        
+
         {/* Section Header */}
         <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-gray-200 pb-8">
           <div>
+                          <span className="h-[1px] w-8 bg-[#96683f]" />
+
             <span className="font-[family-name:var(--font-inter)] text-[11px] font-bold tracking-[0.25em] uppercase text-[#96683f] mb-3 block">
               Our Property Management Process
             </span>
+
             <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl lg:text-[3.5rem] font-medium text-[#111827] leading-[1.1] tracking-tight">
-             How Our Dubai Property Management Process Works
+              How Our Dubai Property Management Process Works
             </h2>
           </div>
+
           <p className="font-[family-name:var(--font-inter)] text-gray-500 text-[15px] max-w-md leading-relaxed">
-            Whether you are a local landlord or an overseas property owner, we keep you informed and provide dedicated support throughout your property management journey.
+            From the initial consultation to ongoing property care, we make
+            managing your Dubai property simple and hassle-free, whether
+            you live locally or anywhere around the world.
           </p>
         </div>
 
         {/* Immersive Image Viewer */}
-        {/* Height reduced from 700px to 550px on desktop */}
-        <div className={`relative w-full h-[500px] md:h-[550px] rounded-sm overflow-hidden shadow-2xl group transition-all duration-1000 ${
-          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
-        }`}>
-          
+        <div
+          className={`relative w-full h-[500px] md:h-[550px] rounded-sm overflow-hidden shadow-2xl group transition-all duration-1000 ${
+            isVisible
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-12"
+          }`}
+        >
+
           {/* Image Backgrounds */}
           {PROCESS_STEPS.map((step, index) => (
             <div
               key={step.step}
               className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-                activeStep === index ? "opacity-100 z-10" : "opacity-0 z-0"
+                activeStep === index
+                  ? "opacity-100 z-10"
+                  : "opacity-0 z-0"
               }`}
             >
               <Image
@@ -140,26 +161,27 @@ export default function ProcessSection() {
 
           {/* Content Container at the Bottom */}
           <div className="absolute bottom-0 left-0 w-full p-8 md:p-12 z-30 flex flex-col md:flex-row md:items-end justify-between gap-8">
-            
-            {/* Text Content (Changes based on Active Step) */}
+
+            {/* Text Content */}
             <div className="max-w-2xl flex-1">
               <div className="flex items-center gap-4 mb-4">
                 <span className="font-[family-name:var(--font-playfair)] text-[#96683f] text-3xl md:text-4xl font-medium italic">
                   {PROCESS_STEPS[activeStep].step}
                 </span>
+
                 <div className="h-[1px] w-12 bg-[#96683f]" />
               </div>
-              
+
               <h3 className="font-[family-name:var(--font-playfair)] text-3xl md:text-4xl lg:text-5xl font-semibold text-white mb-4 leading-tight">
                 {PROCESS_STEPS[activeStep].title}
               </h3>
-              
+
               <p className="font-[family-name:var(--font-inter)] text-gray-300 text-[15px] md:text-base leading-relaxed max-w-xl">
                 {PROCESS_STEPS[activeStep].description}
               </p>
             </div>
 
-            {/* Step Navigation (Numbers) */}
+            {/* Step Navigation */}
             <div className="flex flex-wrap gap-3 md:gap-4 shrink-0">
               {PROCESS_STEPS.map((step, index) => (
                 <button

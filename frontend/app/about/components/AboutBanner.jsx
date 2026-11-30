@@ -43,7 +43,7 @@ export default function AboutBanner() {
       {/* <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/60 z-0" /> */}
       
       {/* Center Content */}
-      <div className="relative z-10 text-center px-6 max-w-4xl mx-auto md:mb-50 ">
+      <div className="relative z-10 text-center px-6 max-w-4xl mx-auto ">
         <div className="inline-flex items-center gap-3 mb-4 justify-center">
           {/* <span className="w-8 h-[1px] bg-[#b07e50]" /> */}
           {/* <span className={`${inter.className} text-[#b07e50] text-[12px] font-bold uppercase tracking-[0.2em]`}>
