@@ -21,7 +21,7 @@ const playfair = Playfair_Display({
 const HERO_IMAGES = [
   "/hero/01.png",
   "/hero/hero.webp",
-  // "/hero/hero-3.jpg",
+  // "/hero/12.jpg"
 ];
 
 const CONTACT_LINKS = [

@@ -99,12 +99,12 @@ export default function AboutSection() {
                 is receiving the professional care and attention it deserves.
               </p>
 
-              <p>
+              {/* <p>
                 Whether you live in London, New York, Mumbai or anywhere else
                 in the world, we handle the day-to-day responsibilities of
                 your Dubai property with transparent communication, reliable
                 support and a commitment to protecting your investment.
-              </p>
+              </p> */}
             </div>
           </div>
 

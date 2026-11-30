@@ -27,6 +27,8 @@ export default function OverviewSection() {
       description:
         "Our local knowledge and on-ground presence ensure your property receives professional attention and reliable management.",
       iconSrc: "/overview/1.png",
+            // iconSrc: "/process/11.jpg",
+
     },
     {
       title: "Complete Property Care",

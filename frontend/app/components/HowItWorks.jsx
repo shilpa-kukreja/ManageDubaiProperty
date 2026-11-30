@@ -23,42 +23,42 @@ const PROCESS_STEPS = [
     title: "Initial Consultation",
     description:
       "We begin by understanding your property, management requirements and expectations. Whether you live in Dubai or overseas, our team helps you identify the right management approach for your property.",
-    image: "/process/1.jpg",
+    image: "/process/11.jpg",
   },
   {
     step: "02",
     title: "Property Assessment",
     description:
       "Our team evaluates your property's location, condition and overall requirements to understand its management needs and identify areas that require attention.",
-    image: "/process/2.webp",
+    image: "/process/12.jpg",
   },
   {
     step: "03",
     title: "Tenant Management",
     description:
       "We assist with tenant sourcing, enquiries, screening and tenancy coordination to help ensure a smooth and professional rental experience for property owners.",
-    image: "/process/3.jpg",
+    image: "/process/13.jpg",
   },
   {
     step: "04",
     title: "Rent Collection",
     description:
       "We coordinate rental payments, monitor collection schedules and provide clear financial updates, helping you stay informed about your property's rental income wherever you are.",
-    image: "/process/4.webp",
+    image: "/process/14.avif",
   },
   {
     step: "05",
     title: "Maintenance & Inspections",
     description:
       "We coordinate property maintenance, arrange necessary repairs and conduct regular inspections to help keep your Dubai property in excellent condition.",
-    image: "/process/5.avif",
+    image: "/process/15.jpg",
   },
   {
     step: "06",
     title: "Ongoing Property Management",
     description:
       "Our team takes care of day-to-day property management, tenant communication, rental coordination and ongoing property care, keeping you updated while we manage your property locally.",
-    image: "/process/1.jpg",
+    image: "/process/16.jpg",
   },
 ];
 
@@ -94,7 +94,7 @@ export default function ProcessSection() {
 
     const timer = setInterval(() => {
       setActiveStep((prev) => (prev + 1) % PROCESS_STEPS.length);
-    }, 5000);
+    }, 2000);
 
     return () => clearInterval(timer);
   }, [isVisible, activeStep]);
@@ -150,7 +150,7 @@ export default function ProcessSection() {
                 src={step.image}
                 alt={step.title}
                 fill
-                className="object-cover transition-transform duration-[4s] ease-out hover:scale-105"
+                className="object-cover"
                 sizes="100vw"
               />
             </div>

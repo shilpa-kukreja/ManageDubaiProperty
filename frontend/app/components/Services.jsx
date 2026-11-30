@@ -23,7 +23,7 @@ const SERVICES = [
     title: "Tenant Management",
     description:
       "Complete tenant management, from finding reliable tenants and handling lease agreements to managing tenant communication and renewals.",
-    image: "/services/1.jpg",
+    image: "/services/11.jpg",
     icon: (
       <svg
         className="w-8 h-8"
@@ -45,7 +45,7 @@ const SERVICES = [
     title: "Rent Collection",
     description:
       "Reliable rent collection and payment tracking with transparent financial reporting, keeping you informed about your property's income.",
-    image: "/services/2.jpg",
+    image: "/services/2.avif",
     icon: (
       <svg
         className="w-8 h-8"
@@ -67,7 +67,7 @@ const SERVICES = [
     title: "Property Maintenance",
     description:
       "Keep your property in excellent condition with professional maintenance coordination, timely repairs and ongoing property care.",
-    image: "/services/3.jpg",
+    image: "/services/3.avif",
     icon: (
       <svg
         className="w-8 h-8"
@@ -89,7 +89,7 @@ const SERVICES = [
     title: "Property Inspections",
     description:
       "Regular property inspections to monitor condition, identify potential issues and ensure your Dubai investment remains well maintained.",
-    image: "/services/4.jpg",
+    image: "/services/4.avif",
     icon: (
       <svg
         className="w-8 h-8"
