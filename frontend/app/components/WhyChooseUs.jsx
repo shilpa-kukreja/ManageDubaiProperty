@@ -26,7 +26,7 @@ export default function OverviewSection() {
       title: "Local Dubai Expertise",
       description:
         "Our local knowledge and on-ground presence ensure your property receives professional attention and reliable management.",
-      iconSrc: "/overview/1.png",
+      iconSrc: "/whychooseus/1.png",
             // iconSrc: "/process/11.jpg",
 
     },
@@ -34,19 +34,19 @@ export default function OverviewSection() {
       title: "Complete Property Care",
       description:
         "From tenant management and rent collection to maintenance, we take care of your property with attention to every detail.",
-      iconSrc: "/overview/2.png",
+      iconSrc: "/whychooseus/2.png",
     },
     {
       title: "Transparent Communication",
       description:
         "Stay informed with regular updates, clear reporting and dedicated communication about your property's performance.",
-      iconSrc: "/overview/3.png",
+      iconSrc: "/whychooseus/3.png",
     },
     {
       title: "Management From Anywhere",
       description:
         "Whether you live in the UK, USA, India or elsewhere, we make managing your Dubai property simple and hassle-free.",
-      iconSrc: "/overview/4.png",
+      iconSrc: "/whychooseus/4.png",
     },
   ];
 

@@ -22,7 +22,7 @@ const SERVICES = [
     id: "01",
     title: "Tenant Placement",
     description: "Marketing, viewings, tenant screening, tenancy agreement and Ejari assistance.",
-    image: "/services/11.jpg", // Replace with your images
+    image: "/services/Tenant Placement.png", // Replace with your images
     icon: (
       <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M16 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2m16 0v-2a4 4 0 00-3-3.87M14 3.13a4 4 0 010 7.75M10 7a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -33,7 +33,7 @@ const SERVICES = [
     id: "02",
     title: "Rental & Financial Management",
     description: "Rent monitoring, collection follow-up, statements, expense tracking and renewals.",
-    image: "/services/2.avif",
+    image: "/services/Rental & Financial Management.png",
     icon: (
       <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M12 8c-2.21 0-4 1.12-4 2.5s1.79 2.5 4 2.5 4 1.12 4 2.5-1.79 2.5-4 2.5m0-10V5m0 3v8m0 0v3m9-7a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -44,7 +44,7 @@ const SERVICES = [
     id: "03",
     title: "Maintenance & Property Care",
     description: "Maintenance coordination, emergency response, preventative maintenance and contractor management.",
-    image: "/services/3.avif",
+    image: "/services/Maintenance & Property Care.png",
     icon: (
       <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M14.7 6.3a1 1 0 00-1.4 0l-7 7a1 1 0 000 1.4l3 3a1 1 0 001.4 0l7-7a1 1 0 000-1.4l-3-3zM16 5l3 3m-13 9l-2 2m12-14l2-2" />
@@ -55,7 +55,7 @@ const SERVICES = [
     id: "04",
     title: "Property Inspections",
     description: "Periodic inspections, condition reports, photos and recommendations.",
-    image: "/services/4.avif",
+    image: "/services/Property Inspections in dubai.png",
     icon: (
       <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 12l2 2 4-4m5-2v6a9 9 0 11-18 0V8a9 9 0 0118 0z" />
@@ -66,7 +66,7 @@ const SERVICES = [
     id: "05",
     title: "Landlord Reporting",
     description: "Monthly or quarterly reports covering income, expenses, maintenance, occupancy and property condition.",
-    image: "/services/5.jpg",
+    image: "/services/Landlord Reporting.png",
     icon: (
       <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -77,7 +77,7 @@ const SERVICES = [
     id: "06",
     title: "Vacant Property Management",
     description: "Property checks, utility coordination, access management, cleaning, maintenance and preparation for leasing.",
-    image: "/services/6.jpg",
+    image: "/services/Vacant Property Management in dubai.png",
     icon: (
       <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
@@ -88,7 +88,7 @@ const SERVICES = [
     id: "07",
     title: "Property Handover & Snagging",
     description: "Independent inspection, defect reports, handover coordination and follow-up on rectification.",
-    image: "/services/7.jpg",
+    image: "/services/Property Handover & Snagging in dubai.png",
     icon: (
       <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
@@ -99,7 +99,7 @@ const SERVICES = [
     id: "08",
     title: "Leasing & Renewal",
     description: "Rental market analysis, rent renewal recommendations, tenancy documentation and renewal coordination.",
-    image: "/services/8.jpg",
+    image: "/services/Leasing & Renewal in dubai.png",
     icon: (
       <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
