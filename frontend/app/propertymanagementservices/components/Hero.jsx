@@ -117,7 +117,7 @@ export default function ServiceHero() {
 
         {/* Subtext */}
         <p className={`${inter.className} text-white/70 text-[15px] md:text-lg leading-relaxed max-w-2xl mb-10`}>
-          Let the professionals manage it. We handle tenants, rent collection, snagging, maintenance and reporting so your Dubai property stays occupied, compliant and profitable, whether you live here or overseas.
+          Let the professionals manage it. We handle tenants, rent collection, snagging, maintenance and reporting so your Dubai property stays occupied.
         </p>
 
         {/* Contact Buttons Row */}

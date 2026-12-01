@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Popup from "./Popup"; // 👈 1. Import the Popup
 
 const NAV_LINKS = [
-  // { label: "Home", href: "/propertymanagementservices" },
   { label: "Why Choose Us", href: "#whychooseus" }, 
   { label: "Services", href: "#services" },
   { label: "FAQs", href: "#faq" },
@@ -20,11 +20,10 @@ const EASE = "ease-[cubic-bezier(0.25,1,0.5,1)]";
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isPopupOpen, setIsPopupOpen] = useState(false); // 👈 2. Add state for Popup
   const pathname = usePathname();
 
-  // Check if we are on the root homepage OR the ad landing page
   const isHome = pathname === "/propertymanagementservices";
-
   const fullWidth = !isHome || scrolled;
 
   useEffect(() => {
@@ -51,14 +50,11 @@ export default function Navbar() {
     };
   }, [mobileOpen]);
 
-  // 👈 FIX: Dynamically build the href based on the current path
   const getHref = (linkHref) => {
     if (linkHref.startsWith("#")) {
-      // If we are already on an ad page, keep the user here and scroll down
       if (pathname === "/propertymanagementservices") {
         return `/propertymanagementservices/${linkHref}`;
       }
-      // Otherwise, default to the main homepage
       return `/${linkHref}`;
     }
     return linkHref;
@@ -94,9 +90,7 @@ export default function Navbar() {
           {/* ---- Desktop Nav ---- */}
           <ul className="hidden lg:flex items-center gap-1">
             {NAV_LINKS.map((link) => {
-              // The active state works if the current path matches, or if we are on a landing page and the link is a hash
               const active = pathname === link.href || (isHome && link.href.startsWith("#"));
-
               return (
                 <li key={link.label}>
                   <Link
@@ -112,12 +106,13 @@ export default function Navbar() {
 
           {/* ---- Desktop CTA ---- */}
           <div className="hidden lg:flex items-center gap-3 shrink-0">
-            <Link
-              href="/propertymanagementservices#consulation"
+            {/* 👈 3. Changed from Link to Button */}
+            <button
+              onClick={() => setIsPopupOpen(true)}
               className={`${FONT_BODY} inline-flex items-center justify-center h-[42px] px-5 rounded-lg bg-[#b07e50] text-white text-[14px] font-semibold hover:bg-[#96683f] transition-colors duration-300`}
             >
-              Schedule a Visit
-            </Link>
+              Book a Consultation
+            </button>
           </div>
 
           {/* ---- Mobile Toggle ---- */}
@@ -192,16 +187,22 @@ export default function Navbar() {
           </ul>
 
           <div className="border-t border-[#f3f4f6] p-6">
-            <Link
-              href="/contact"
-              onClick={() => setMobileOpen(false)}
+            {/* 👈 4. Changed Mobile Link to Button */}
+            <button
+              onClick={() => {
+                setMobileOpen(false); // Close drawer first
+                setTimeout(() => setIsPopupOpen(true), 150); // Open popup slightly after
+              }}
               className={`${FONT_BODY} flex items-center justify-center h-[50px] w-full rounded-lg bg-[#b07e50] text-white text-[14px] font-semibold hover:bg-[#96683f] transition-colors duration-300`}
             >
-              Schedule a Visit
-            </Link>
+              Book a Consultation
+            </button>
           </div>
         </aside>
       </div>
+
+      {/* 👈 5. Render the Popup */}
+      <Popup isOpen={isPopupOpen} onClose={() => setIsPopupOpen(false)} />
     </>
   );
 }

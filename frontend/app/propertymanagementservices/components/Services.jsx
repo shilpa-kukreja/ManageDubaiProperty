@@ -21,7 +21,7 @@ const SERVICES = [
     id: "01",
     title: "Prequalifying Tenants",
     subtitle: "Screening before they sign",
-    description: "Verification of passport and residency status. Verification of employment, funds and banking history. Processing of all tenant documentation. Security deposit collection. Ejari registration and validation.",
+    description: "Verification of passport and residency status. Verification of employment, funds and banking history. Processing of all tenant documentation. Security deposit collection.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />

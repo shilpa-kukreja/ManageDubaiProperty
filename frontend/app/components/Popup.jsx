@@ -98,7 +98,7 @@ export default function Popup({ isOpen, onClose }) {
 
         <div className="p-6 sm:p-8">
           <h3 className={`${jakarta.className} text-xl font-semibold text-[#111827] mb-1`}>
-            Schedule a Visit
+            Book a Consultation
           </h3>
           <p className={`${inter.className} text-[#6b7280] text-sm mb-6`}>
             Fill out the form below and our team will get back to you.

@@ -101,7 +101,7 @@ export default function OverviewSection() {
                   <div
                     className={`absolute inset-0 flex items-center justify-center rounded-sm bg-[#96683f] [backface-visibility:hidden] [transform:rotateX(180deg)] ${inter.className} text-[12px] font-bold uppercase tracking-widest text-[#ffffff]`}
                   >
-                    Schedule a Visit
+                    Book a Consultation
                   </div>
                 </div>
               </button>

@@ -56,7 +56,7 @@ export default function OverviewSection() {
     },
     {
       title: "Managing From Abroad",
-      description: "Overseas owners lose control of viewings, handovers and tenant issues.",
+      description: "Owners lose control of viewings, handovers and tenant issues.",
       icon: (
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
           <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
@@ -124,7 +124,7 @@ export default function OverviewSection() {
             className="group relative flex items-center justify-center h-[48px] px-8 rounded-sm bg-[#96683f] hover:bg-[#855b36] transition-colors duration-300 text-white"
           >
             <span className={`${inter.className} text-[12px] font-bold uppercase tracking-widest`}>
-              Schedule a Visit
+              Book a Consultation
             </span>
           </button>
         </div>

@@ -15,11 +15,30 @@ const inter = Inter({
   weight: ["300", "400", "500", "600"] 
 });
 
+// A comprehensive list of international country codes
+const COUNTRY_CODES = [
+  { code: "AE", dial: "+971", flag: "🇦🇪" },
+  { code: "US", dial: "+1", flag: "🇺🇸" },
+  { code: "GB", dial: "+44", flag: "🇬🇧" },
+  { code: "IN", dial: "+91", flag: "🇮🇳" },
+  { code: "SA", dial: "+966", flag: "🇸🇦" },
+  { code: "RU", dial: "+7", flag: "🇷🇺" },
+  { code: "CN", dial: "+86", flag: "🇨🇳" },
+  { code: "FR", dial: "+33", flag: "🇫🇷" },
+  { code: "DE", dial: "+49", flag: "🇩🇪" },
+  { code: "AU", dial: "+61", flag: "🇦🇺" },
+  { code: "PK", dial: "+92", flag: "🇵🇰" },
+  { code: "EG", dial: "+20", flag: "🇪🇬" },
+  { code: "ZA", dial: "+27", flag: "🇿🇦" },
+  { code: "BR", dial: "+55", flag: "🇧🇷" },
+  { code: "CA", dial: "+1", flag: "🇨🇦" },
+];
+
 export default function ConsultationSection() {
   const [formData, setFormData] = useState({
-    userType: "owner",
     name: "",
     email: "",
+    countryCode: "+971", // Default to UAE
     phone: "",
     propertyType: "Apartment",
     message: ""
@@ -35,22 +54,28 @@ export default function ConsultationSection() {
     e.preventDefault();
     setStatus("loading");
 
+    // Combine country code and phone number for the backend
+    const submissionData = {
+      ...formData,
+      phone: `${formData.countryCode} ${formData.phone}`
+    };
+
     try {
       const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/consultation`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(submissionData),
       });
 
       if (response.ok) {
         setStatus("success");
         alert("Thank you! Your request has been sent. We will contact you shortly.");
         setFormData({
-          userType: "owner",
           name: "",
           email: "",
+          countryCode: "+971",
           phone: "",
           propertyType: "Apartment",
           message: ""
@@ -68,7 +93,7 @@ export default function ConsultationSection() {
 
   const badges = [
     "RERA-certified agency",
-    "Overseas owners welcome",
+    // "Overseas owners welcome",
     "Transparent reporting"
   ];
 
@@ -146,12 +171,12 @@ export default function ConsultationSection() {
 
               <div className="p-8 md:p-10">
                 {/* Form Eyebrow */}
-                <div className="flex items-center gap-3 mb-3">
+                {/* <div className="flex items-center gap-3 mb-3">
                   <span className="w-6 h-[1px] bg-[#96683f]" />
                   <span className={`${inter.className} text-[#96683f] text-[10px] font-bold uppercase tracking-[0.15em]`}>
                     Free Consultation
                   </span>
-                </div>
+                </div> */}
 
                 <h3 className="font-[family-name:var(--font-playfair)] text-2xl md:text-3xl font-semibold text-[#111827] mb-2">
                   Request A Call Back
@@ -162,32 +187,6 @@ export default function ConsultationSection() {
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                   
-                  {/* User Type Radio Buttons */}
-                  <div className="bg-[#fcfbf9] rounded-md p-2 flex gap-4 mb-2 border border-[#f3f4f6]">
-                    <label className="flex items-center gap-2 cursor-pointer flex-1 pl-2">
-                      <input 
-                        type="radio" 
-                        name="userType" 
-                        value="owner" 
-                        checked={formData.userType === "owner"} 
-                        onChange={handleChange}
-                        className="w-4 h-4 text-[#96683f] border-[#d1d5db] focus:ring-[#96683f]"
-                      />
-                      <span className={`${inter.className} text-[13px] text-[#111827] font-medium`}>I'm a property owner</span>
-                    </label>
-                    <label className="flex items-center gap-2 cursor-pointer flex-1">
-                      <input 
-                        type="radio" 
-                        name="userType" 
-                        value="tenant" 
-                        checked={formData.userType === "tenant"} 
-                        onChange={handleChange}
-                        className="w-4 h-4 text-[#96683f] border-[#d1d5db] focus:ring-[#96683f]"
-                      />
-                      <span className={`${inter.className} text-[13px] text-[#4b5563]`}>I'm a tenant</span>
-                    </label>
-                  </div>
-
                   {/* Name */}
                   <div>
                     <label className={`${inter.className} block text-[11px] font-bold text-[#6b7280] uppercase tracking-wider mb-1.5`}>Full Name</label>
@@ -216,20 +215,39 @@ export default function ConsultationSection() {
                     />
                   </div>
 
-                  {/* Phone with Country Code */}
+                  {/* Phone with International Country Code */}
                   <div>
                     <label className={`${inter.className} block text-[11px] font-bold text-[#6b7280] uppercase tracking-wider mb-1.5`}>Phone</label>
                     <div className="flex w-full">
-                      <div className="flex items-center justify-center bg-gray-50 border border-r-0 border-[#d1d5db] rounded-l-md px-3 text-sm text-[#4b5563]">
-                        🇦🇪 +971
+                      {/* Country Code Dropdown */}
+                      <div className="relative w-[100px] shrink-0">
+                        <select 
+                          name="countryCode"
+                          value={formData.countryCode}
+                          onChange={handleChange}
+                          className={`${inter.className} w-full h-full bg-gray-50 border border-r-0 border-[#d1d5db] rounded-l-md pl-2 pr-6 text-[13px] text-[#4b5563] appearance-none focus:outline-none cursor-pointer`}
+                        >
+                          {COUNTRY_CODES.map((c) => (
+                            <option key={c.code} value={c.dial}>
+                              {c.flag} {c.dial}
+                            </option>
+                          ))}
+                        </select>
+                        <div className="absolute inset-y-0 right-1 flex items-center pointer-events-none text-gray-500">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M6 9l6 6 6-6" />
+                          </svg>
+                        </div>
                       </div>
+
+                      {/* Phone Number Input */}
                       <input 
                         type="tel" 
                         name="phone"
                         required
                         value={formData.phone}
                         onChange={handleChange}
-                        placeholder="50 123 4567" 
+                        placeholder="XXXXXXXXXXX" 
                         className={`${inter.className} w-full bg-[#ffffff] border border-[#d1d5db] rounded-r-md px-3.5 py-2.5 text-sm text-[#111827] placeholder-[#9ca3af] focus:outline-none focus:border-[#96683f] focus:ring-1 focus:ring-[#96683f] transition-all`}
                       />
                     </div>
@@ -280,9 +298,22 @@ export default function ConsultationSection() {
                     {status === "loading" ? "Sending..." : "Request A Call"}
                   </button>
                   
-                  <p className={`${inter.className} text-center text-[12px] text-[#6b7280] mt-4`}>
+                  {/* Native Email Fallback Link */}
+                  {/* <div className="text-center mt-4">
+                    <p className={`${inter.className} text-[12px] text-[#6b7280]`}>
+                      Prefer email?{" "}
+                      <a 
+                        href={`mailto:info@dubaihomes.com?subject=Consultation Request from ${formData.name || "Website"}&body=Name: ${formData.name}%0D%0AEmail: ${formData.email}%0D%0APhone: ${formData.countryCode} ${formData.phone}%0D%0AProperty Type: ${formData.propertyType}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`}
+                        className="text-[#96683f] font-semibold hover:underline transition-all"
+                      >
+                        Send us a message directly
+                      </a>
+                    </p>
+                  </div>
+
+                  <p className={`${inter.className} text-center text-[12px] text-[#6b7280] mt-2`}>
                     Free consultation. No obligation.
-                  </p>
+                  </p> */}
                 </form>
               </div>
             </div>

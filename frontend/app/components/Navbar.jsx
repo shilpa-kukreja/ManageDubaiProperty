@@ -130,7 +130,7 @@ export default function Navbar() {
               href="/contact"
               className={`${FONT_BODY} inline-flex items-center justify-center h-[42px] px-5 rounded-lg bg-[#b07e50] text-white text-[14px] font-semibold hover:bg-[#96683f] transition-colors duration-300`}
             >
-              Schedule a Visit
+              Book a Consultation
             </Link>
           </div>
 
@@ -267,7 +267,7 @@ export default function Navbar() {
               onClick={() => setMobileOpen(false)}
               className={`${FONT_BODY} flex items-center justify-center h-[50px] w-full rounded-lg bg-[#b07e50] text-white text-[14px] font-semibold hover:bg-[#96683f] transition-colors duration-300`}
             >
-              Schedule a Visit
+              Book a Consultation
             </Link>
           </div>
         </aside>

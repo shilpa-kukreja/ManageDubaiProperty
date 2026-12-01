@@ -1,7 +1,7 @@
 import nodemailer from "nodemailer";
 
 export const submitConsultation = async (req, res) => {
-  const { userType, name, email, phone, propertyType, message } = req.body;
+  const { name, email, phone, propertyType, message } = req.body;
 
   try {
     // 1. Set up Nodemailer Transporter using your .env variables
@@ -20,16 +20,13 @@ export const submitConsultation = async (req, res) => {
       from: `"Dubai Homes Website" <${process.env.MAIL_FROM}>`,
       to: process.env.MAIL_USERNAME, // Sending to yourself (the admin)
       replyTo: email, // If admin clicks 'reply', it goes to the user
-      subject: `New Consultation Request from ${name} (${userType})`,
+      subject: `New Consultation Request from ${name}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e5e7eb; border-radius: 8px;">
           <h2 style="color: #b07e50; margin-bottom: 20px;">New Lead from Website</h2>
           
           <table style="width: 100%; border-collapse: collapse;">
-            <tr>
-              <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; font-weight: bold; width: 120px;">User Type:</td>
-              <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; text-transform: capitalize;">${userType}</td>
-            </tr>
+           
             <tr>
               <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; font-weight: bold;">Name:</td>
               <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${name}</td>
