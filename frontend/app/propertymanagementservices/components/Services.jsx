@@ -2,7 +2,7 @@
 
 import { Playfair_Display, Inter } from "next/font/google";
 import { useState } from "react";
-import Popup from "./Popup"; // 👈 1. Import Popup
+import Popup from "./Popup";
 
 // 1. Initialize Fonts
 const playfair = Playfair_Display({ 
@@ -16,12 +16,13 @@ const inter = Inter({
   weight: ["400", "500", "600"] 
 });
 
+// 👈 2. Updated Services with exact client content
 const SERVICES = [
   {
     id: "01",
-    title: "Prequalifying Tenants",
-    subtitle: "Screening before they sign",
-    description: "Verification of passport and residency status. Verification of employment, funds and banking history. Processing of all tenant documentation. Security deposit collection.",
+    title: "Tenant Placement",
+    subtitle: "Marketing, viewings, tenant screening, tenancy agreement and Ejari assistance.",
+    description: "We source high-quality tenants through premium portals and targeted marketing. Every applicant undergoes rigorous screening. We prepare the tenancy agreement and handle the entire Ejari registration process for you.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -33,23 +34,32 @@ const SERVICES = [
   },
   {
     id: "02",
-    title: "Managing Tenants",
-    subtitle: "Your day-to-day point of contact",
-    description: "Your tenants and property are handled wherever in the world you are. Our team communicates directly with tenants on any concern. Full accounting handled on your behalf. Periodic updates whenever regulations change.",
+    title: "Rental & Financial Management",
+    subtitle: "Rent monitoring, collection follow-up, statements, expense tracking and renewals.",
+    description: "We ensure your rent is collected on time, every time. You receive detailed financial statements and expense tracking. We also manage the tenancy renewal process when the time comes.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        <path d="M12 1v22" />
+        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
       </svg>
     ),
   },
   {
     id: "03",
-    title: "Property Snagging",
-    subtitle: "Get exactly what you paid for",
-    description: "Independent inspection for new property owners before you accept handover. Available for both residential and commercial spaces. Every defect logged with photos and descriptions.",
+    title: "Maintenance & Property Care",
+    subtitle: "Maintenance coordination, emergency response, preventative maintenance and contractor management.",
+    description: "From minor fixes to major repairs, we coordinate directly with tenants and trusted contractors. We offer 24/7 emergency response and proactive preventative maintenance to protect your asset.",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+      </svg>
+    ),
+  },
+  {
+    id: "04",
+    title: "Property Inspections",
+    subtitle: "Periodic inspections, condition reports, photos and recommendations.",
+    description: "We conduct routine property inspections to ensure your property is being well-maintained. You receive detailed condition reports with photos and actionable recommendations.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="11" cy="11" r="8" />
@@ -58,43 +68,10 @@ const SERVICES = [
     ),
   },
   {
-    id: "04",
-    title: "Maintenance & Repairs",
-    subtitle: "Asset Preservation Service",
-    description: "Maintenance requests coordinated directly with your tenants. Preventative maintenance planned on a regular schedule. 24/7 licensed maintenance provider for routine checks or emergencies. Tailored to the specific needs of your property.",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-      </svg>
-    ),
-  },
-  {
     id: "05",
-    title: "Property Handover",
-    subtitle: "From title transfer to keys",
-    description: "Assistance with property title transfer when buying or selling. Comprehensive snagging service carried out at handover. Engineering-based audit by engineers, architects and technical inspectors. Defect reports with images showing status before and after treatment.",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
-      </svg>
-    ),
-  },
-  {
-    id: "06",
-    title: "Property Marketing",
-    subtitle: "Maximum exposure, faster lets",
-    description: "Listings created and managed to drive serious lead generation. Promoted across Google Ads, Instagram, Facebook, X and email campaigns. UHD photography, professional films and 360° virtual tours. Syndicated to Property Finder, Bayut and Dubizzle.",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <polygon points="3 11 22 2 13 21 11 13 3 11" />
-      </svg>
-    ),
-  },
-  {
-    id: "07",
-    title: "Performance Reporting",
-    subtitle: "Full transparency, always",
-    description: "Clear communication on the status of your listing or property. Maintenance reports delivered as work is completed. Payment proofs and recent transaction data. Market performance insights for your unit.",
+    title: "Landlord Reporting",
+    subtitle: "Monthly or quarterly reports covering income, expenses, maintenance, occupancy and property condition.",
+    description: "Stay fully informed with our comprehensive reporting. We provide regular updates on income, expenses, maintenance status, occupancy rates, and overall property condition.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -104,14 +81,36 @@ const SERVICES = [
     ),
   },
   {
-    id: "08",
-    title: "Rent Collection",
-    subtitle: "On time, every time",
-    description: "Never miss a rent collection again — we handle it for you. You choose the payment intervals, typically two or four cheques a year. Forward-dated cheques deposited into your account on schedule.",
+    id: "06",
+    title: "Vacant Property Management",
+    subtitle: "Property checks, utility coordination, access management, cleaning, maintenance and preparation for leasing.",
+    description: "When your property is vacant, we ensure it remains secure and pristine. We coordinate utilities, manage access, arrange cleaning, and prepare the property for the next leasing cycle.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 1v22" />
-        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        <polyline points="9 22 9 12 15 12 15 22" />
+      </svg>
+    ),
+  },
+  {
+    id: "07",
+    title: "Property Handover & Snagging",
+    subtitle: "Independent inspection, defect reports, handover coordination and follow-up on rectification.",
+    description: "We act as your independent representative during the handover process. Our team conducts thorough snagging inspections, compiles defect reports, and follows up with the developer on rectification.",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+      </svg>
+    ),
+  },
+  {
+    id: "08",
+    title: "Leasing & Renewal",
+    subtitle: "Rental market analysis, rent renewal recommendations, tenancy documentation and renewal coordination.",
+    description: "We provide data-driven rental market analysis to ensure your property is priced optimally. We offer renewal recommendations, handle the tenancy documentation, and coordinate the entire renewal process.",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <polygon points="3 11 22 2 13 21 11 13 3 11" />
       </svg>
     ),
   },
@@ -119,7 +118,7 @@ const SERVICES = [
 
 export default function WhatsIncluded() {
   const [openId, setOpenId] = useState(null);
-  const [isPopupOpen, setIsPopupOpen] = useState(false); // 👈 2. Add popup state
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
 
   const toggleService = (id) => {
     setOpenId(openId === id ? null : id);
@@ -135,13 +134,14 @@ export default function WhatsIncluded() {
             <div className="flex items-center gap-3 mb-5">
               <span className="h-[1px] w-8 bg-[#96683f]" />
               <span className={`${inter.className} text-[#96683f] text-[11px] md:text-[12px] font-bold uppercase tracking-[0.2em]`}>
-                What's Included
+                Our Services
               </span>
               <span className="h-[1px] w-8 bg-[#96683f]" />
             </div>
 
+            {/* 👈 3. Updated Heading */}
             <h2 className="font-[family-name:var(--font-playfair)] text-3xl md:text-5xl font-medium text-[#111827] leading-[1.15] tracking-tight mb-4">
-              Everything We <span className="italic text-[#96683f]">Handle For You</span>
+              Property Management <span className="italic text-[#96683f]">Services</span>
             </h2>
 
             <p className={`${inter.className} text-[#6b7280] text-[15px] md:text-base leading-relaxed`}>
@@ -175,10 +175,10 @@ export default function WhatsIncluded() {
 
                     {/* Text */}
                     <div className="flex-1">
-                      <h3 className="font-[family-name:var(--font-playfair)] text-[17px] md:text-lg font-semibold text-[#111827] mb-0.5">
+                      <h3 className="font-[family-name:var(--font-playfair)] text-[17px] md:text-[18px] font-semibold text-[#111827] mb-1">
                         {service.title}
                       </h3>
-                      <p className={`${inter.className} text-[#6b7280] text-[13px]`}>
+                      <p className={`${inter.className} text-[#6b7280] text-[13px] leading-snug`}>
                         {service.subtitle}
                       </p>
                     </div>
@@ -220,7 +220,7 @@ export default function WhatsIncluded() {
             })}
           </div>
 
-          {/* 👈 3. Add Popup Button below the grid */}
+          {/* Popup Button */}
           <div className="flex justify-center mt-16">
             <button 
               onClick={() => setIsPopupOpen(true)} 
@@ -235,7 +235,6 @@ export default function WhatsIncluded() {
         </div>
       </section>
 
-      {/* 👈 4. Render the Popup */}
       <Popup isOpen={isPopupOpen} onClose={() => setIsPopupOpen(false)} />
     </>
   );

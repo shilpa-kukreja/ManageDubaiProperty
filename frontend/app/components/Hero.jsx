@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Inter, Playfair_Display } from "next/font/google";
+import Popup from "./Popup"; // 👈 1. Import Popup
 
 // 1. Initialize Fonts
 const inter = Inter({
@@ -75,6 +76,7 @@ const CONTACT_LINKS = [
 
 export default function Hero() {
   const [currentImage, setCurrentImage] = useState(0);
+  const [isPopupOpen, setIsPopupOpen] = useState(false); // 👈 2. Add popup state
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -84,168 +86,167 @@ export default function Hero() {
   }, []);
 
   return (
-    /* Apply the font variables to the main wrapper */
-    <section
-      className={`${inter.variable} ${playfair.variable} relative min-h-screen flex items-center justify-center overflow-hidden bg-[#111827]`}
-    >
-      {/* ================= CAROUSEL BACKGROUND ================= */}
-      <div className="absolute inset-0 w-full h-full">
-        {HERO_IMAGES.map((src, index) => (
-          <div
-            key={src}
-            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-              index === currentImage ? "opacity-100" : "opacity-0"
-            }`}
-          >
-            <Image
-              src={src}
-              alt={`Dubai Property ${index + 1}`}
-              fill
-              priority={index === 0}
-              className="object-cover"
-              sizes="100vw"
-            />
-          </div>
-        ))}
-      </div>
-
-      {/* GRADIENT OVERLAYS */}
-      {/* <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/70 z-0" /> */}
-
-      {/* ================= MIDDLE CONTENT ================= */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8 pt-40 pb-20">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-12">
-          {/* Left Side: Heading + Subtext */}
-          <div className="max-w-4xl">
-            <div className="flex items-center gap-3 mb-6">
-              <span className="w-8 h-[1px] bg-[#96683f]" />
-              <span
-                className={`${inter.className} text-[#96683f] text-[11px] md:text-[12px] font-bold uppercase tracking-[0.25em]`}
-              >
-                Professional Property Management Services in &middot; Dubai
-              </span>
-            </div>
-            {/* Main Heading using Playfair Display */}
-            <h1 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl lg:text-[4rem] font-medium text-white leading-[1.1] tracking-tight max-w-4xl mb-6">
-              Your Property,{" "} <br/>
-              <span className="italic text-white">
-                 Our Responsibility
-              </span>
-            </h1>
-
-            {/* Subtext */}
-            <p
-              className={`${inter.className} text-white/70 text-[15px] md:text-lg leading-relaxed max-w-2xl mb-10`}
+    <>
+      {/* Apply the font variables to the main wrapper */}
+      <section
+        className={`${inter.variable} ${playfair.variable} relative min-h-screen flex items-center justify-center overflow-hidden bg-[#111827]`}
+      >
+        {/* ================= CAROUSEL BACKGROUND ================= */}
+        <div className="absolute inset-0 w-full h-full">
+          {HERO_IMAGES.map((src, index) => (
+            <div
+              key={src}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                index === currentImage ? "opacity-100" : "opacity-0"
+              }`}
             >
-              Own a property in Dubai but don't have the time to manage it
-              yourself? Our professional Dubai property management services make
-              property ownership simple, convenient and stress-free. 
-            </p>
+              <Image
+                src={src}
+                alt={`Dubai Property ${index + 1}`}
+                fill
+                priority={index === 0}
+                className="object-cover"
+                sizes="100vw"
+              />
+            </div>
+          ))}
+        </div>
 
-            {/* Contact Buttons Row */}
-            <div className="flex flex-wrap items-center gap-4 mb-16">
-              {CONTACT_LINKS.map((contact) => (
-                <a
-                  key={contact.label}
-                  href={contact.href}
-                  className={`${inter.className} group inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-[13px] md:text-[14px] font-semibold transition-all duration-300 ${
-                    contact.primary
-                      ? "bg-[#96683f] text-white hover:bg-[#855b36] shadow-lg"
-                      : "bg-white/10 border border-white/20 text-white backdrop-blur-md hover:bg-white/20 hover:border-white/40"
-                  }`}
+        {/* ================= MIDDLE CONTENT ================= */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8 pt-40 pb-20">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-12">
+            {/* Left Side: Heading + Subtext */}
+            <div className="max-w-4xl">
+              <div className="flex items-center gap-3 mb-6">
+                <span className="w-8 h-[1px] bg-[#96683f]" />
+                <span
+                  className={`${inter.className} text-[#96683f] text-[11px] md:text-[12px] font-bold uppercase tracking-[0.25em]`}
                 >
-                  <span
-                    className={`${contact.primary ? "text-white" : "text-[#96683f]"}`}
-                  >
-                    {contact.icon}
-                  </span>
-                  {contact.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
+                  Professional Property Management Services in &middot; Dubai
+                </span>
+              </div>
+              {/* Main Heading using Playfair Display */}
+              <h1 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl lg:text-[4rem] font-medium text-white leading-[1.1] tracking-tight max-w-4xl mb-6">
+                Your Property,{" "} <br />
+                <span className="italic text-white">
+                  Our Responsibility
+                </span>
+              </h1>
 
-      {/* ================= FLOATING BOTTOM BOOKING BAR ================= */}
-      <div className="absolute bottom-0 left-0 right-0 z-20 hidden lg:flex w-full h-[80px] bg-[#111827]/30 backdrop-blur-md border-t border-white/10">
-        {/* Location */}
-        <div className="flex-1 flex flex-col justify-center px-8 border-r border-white/10 cursor-pointer group hover:bg-[#b07e50]/10 transition-colors">
-          {/* Changed to Playfair Display */}
-          <span className="font-[family-name:var(--font-playfair)] text-[13px] tracking-wide text-[#e1c8b4] mb-1 font-medium">
-           Dubai Property Management
-          </span>
-          <div
-            className={`flex justify-between items-center text-white text-[16px] font-medium ${inter.className}`}
-          >
-            <span>19+ Years of Experience</span>
-          </div>
-        </div>
-
-        {/* Property Type */}
-        <div className="flex-1 flex flex-col justify-center px-8 border-r border-white/10 cursor-pointer group hover:bg-[#b07e50]/10 transition-colors">
-          {/* Changed to Playfair Display */}
-          <span className="font-[family-name:var(--font-playfair)] text-[13px] tracking-wide text-[#e1c8b4] mb-1 font-medium">
-            Fully Compliant Property Management
-          </span>
-          <div
-            className={`flex justify-between items-center text-white text-[16px] font-medium ${inter.className}`}
-          >
-            <div className="flex items-center gap-2">
-              <svg
-                className="w-4 h-4 text-[#e1c8b4]"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
+              {/* Subtext */}
+              <p
+                className={`${inter.className} text-white/70 text-[15px] md:text-lg leading-relaxed max-w-2xl mb-10`}
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-                />
-              </svg>
-              <span>RERA Registered – 1162</span>
+                Own a property in Dubai but don't have the time to manage it
+                yourself? Our professional Dubai property management services make
+                property ownership simple, convenient and stress-free. 
+              </p>
+
+              {/* Contact Buttons Row */}
+              <div className="flex flex-wrap items-center gap-4 mb-16">
+                {CONTACT_LINKS.map((contact) => (
+                  <a
+                    key={contact.label}
+                    href={contact.href}
+                    className={`${inter.className} group inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-[13px] md:text-[14px] font-semibold transition-all duration-300 ${
+                      contact.primary
+                        ? "bg-[#96683f] text-white hover:bg-[#855b36] shadow-lg"
+                        : "bg-white/10 border border-white/20 text-white backdrop-blur-md hover:bg-white/20 hover:border-white/40"
+                    }`}
+                  >
+                    <span
+                      className={`${contact.primary ? "text-white" : "text-[#96683f]"}`}
+                    >
+                      {contact.icon}
+                    </span>
+                    {contact.label}
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Service */}
-        <div className="flex-1 flex flex-col justify-center px-8 border-r border-white/10 cursor-pointer group hover:bg-[#b07e50]/10 transition-colors">
-          {/* Changed to Playfair Display */}
-          <span className="font-[family-name:var(--font-playfair)] text-[13px] tracking-wide text-[#e1c8b4] mb-1 font-medium">
-            Professional Maintenance Support
-          </span>
-          <div
-            className={`flex justify-between items-center text-white text-[16px] font-medium ${inter.className}`}
-          >
-            <span>24/7 Tenant Support</span>
+        {/* ================= FLOATING BOTTOM BOOKING BAR ================= */}
+        <div className="absolute bottom-0 left-0 right-0 z-20 hidden lg:flex w-full h-[80px] bg-[#111827]/30 backdrop-blur-md border-t border-white/10">
+          {/* Location */}
+          <div className="flex-1 flex flex-col justify-center px-8 border-r border-white/10 cursor-pointer group hover:bg-[#b07e50]/10 transition-colors">
+            <span className="font-[family-name:var(--font-playfair)] text-[13px] tracking-wide text-[#e1c8b4] mb-1 font-medium">
+              Dubai Property Management
+            </span>
+            <div
+              className={`flex justify-between items-center text-white text-[16px] font-medium ${inter.className}`}
+            >
+              <span>19+ Years of Experience</span>
+            </div>
+          </div>
+
+          {/* Property Type */}
+          <div className="flex-1 flex flex-col justify-center px-8 border-r border-white/10 cursor-pointer group hover:bg-[#b07e50]/10 transition-colors">
+            <span className="font-[family-name:var(--font-playfair)] text-[13px] tracking-wide text-[#e1c8b4] mb-1 font-medium">
+              Fully Compliant Property Management
+            </span>
+            <div
+              className={`flex justify-between items-center text-white text-[16px] font-medium ${inter.className}`}
+            >
+              <div className="flex items-center gap-2">
+                <svg
+                  className="w-4 h-4 text-[#e1c8b4]"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+                  />
+                </svg>
+                <span>RERA Registered – 1162</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Service */}
+          <div className="flex-1 flex flex-col justify-center px-8 border-r border-white/10 cursor-pointer group hover:bg-[#b07e50]/10 transition-colors">
+            <span className="font-[family-name:var(--font-playfair)] text-[13px] tracking-wide text-[#e1c8b4] mb-1 font-medium">
+              Professional Maintenance Support
+            </span>
+            <div
+              className={`flex justify-between items-center text-white text-[16px] font-medium ${inter.className}`}
+            >
+              <span>24/7 Tenant Support</span>
+            </div>
+          </div>
+
+          {/* Budget */}
+          <div className="flex-1 flex flex-col justify-center px-8 border-r border-white/10 cursor-pointer group hover:bg-[#b07e50]/10 transition-colors">
+            <span className="font-[family-name:var(--font-playfair)] text-[13px] tracking-wide text-[#e1c8b4] mb-1 font-medium">
+              119 Google reviews
+            </span>
+            <div
+              className={`flex justify-between items-center text-white text-[16px] font-medium ${inter.className}`}
+            >
+              <span>4.5-Star Rating</span>
+            </div>
+          </div>
+
+          {/* Action Button */}
+          <div className="w-[200px]">
+            {/* 👈 3. Changed to button and added onClick */}
+            <button
+              onClick={() => setIsPopupOpen(true)}
+              className={`${inter.className} w-full h-full bg-[#b07e50] text-white text-[16px] font-semibold hover:bg-[#96683f] transition-colors duration-300`}
+            >
+              Get Started
+            </button>
           </div>
         </div>
+      </section>
 
-        {/* Budget */}
-        <div className="flex-1 flex flex-col justify-center px-8 border-r border-white/10 cursor-pointer group hover:bg-[#b07e50]/10 transition-colors">
-          {/* Changed to Playfair Display */}
-          <span className="font-[family-name:var(--font-playfair)] text-[13px] tracking-wide text-[#e1c8b4] mb-1 font-medium">
-            119 Google reviews
-          </span>
-          <div
-            className={`flex justify-between items-center text-white text-[16px] font-medium ${inter.className}`}
-          >
-            <span>4.5-Star Rating</span>
-          </div>
-        </div>
-
-        {/* Action Button */}
-        <div className="w-[200px]">
-          <button
-            href="/contact"
-            className={`${inter.className} w-full h-full bg-[#b07e50] text-white text-[16px] font-semibold hover:bg-[#96683f] transition-colors duration-300`}
-          >
-            Get Started
-          </button>
-        </div>
-      </div>
-    </section>
+      {/* 👈 4. Render Popup */}
+      <Popup isOpen={isPopupOpen} onClose={() => setIsPopupOpen(false)} />
+    </>
   );
 }
