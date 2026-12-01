@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -57,82 +56,60 @@ export default function SnaggingParallaxSection() {
             className="w-full h-full bg-fixed bg-center bg-cover"
             style={{ backgroundImage: "url('/image/image banner.png')" }}
           >
-            {/* Dark Overlay */}
-            <div className="absolute inset-0 bg-[#0a0a0a]/50" />
+            {/* Slightly darkened overlay to make centered text pop */}
+            <div className="absolute inset-0 bg-[#0a0a0a]/60" />
           </div>
         </div>
 
-        {/* ================= CONTENT ================= */}
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full">
+        {/* ================= CENTERED CONTENT ================= */}
+        <div className="relative z-10 max-w-4xl mx-auto px-6 lg:px-8 w-full">
           <div
-            className={`flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-20 transition-all duration-1000 ease-out transform ${
+            className={`flex flex-col items-center text-center transition-all duration-1000 ease-out transform ${
               isVisible
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 translate-y-12"
             }`}
           >
-
-            {/* LEFT SIDE: Editorial Content */}
-            <div className="flex-1 max-w-4xl">
-              {/* Eyebrow */}
-              <div className="flex items-center gap-3 mb-6">
-                <span className="w-8 h-[1px] bg-[#96683f]" />
-                <span className={`${inter.className} text-white text-[12px] font-bold uppercase tracking-[0.2em]`}>
-                  Professional Property Management
-                </span>
-              </div>
-
-              {/* Heading */}
-              <h2 className="font-[family-name:var(--font-playfair)] text-3xl md:text-5xl font-medium text-white leading-[1.15] tracking-tight mb-6">
-                Your Dubai Property, <br className="hidden md:block" />
-                <span className="italic">
-                  In Trusted Local Hands
-                </span>
-              </h2>
-
-              {/* Paragraph */}
-              <p className={`${inter.className} text-white/70 text-[15px] md:text-[16px] leading-[1.8] max-w-2xl`}>
-                Whether you own a residential or commercial property, our
-                dedicated Dubai team takes care of every detail. From tenant
-                management and rent collection to property maintenance and
-                regular inspections, we provide reliable local support and
-                transparent communication, keeping you connected to your
-                investment wherever you are in the world.
-              </p>
+            {/* Eyebrow */}
+            <div className="flex items-center justify-center gap-3 mb-6">
+              <span className="w-8 h-[1px] bg-[#96683f]" />
+              <span className={`${inter.className} text-[#96683f] text-[11px] md:text-[12px] font-bold uppercase tracking-[0.2em]`}>
+                Professional Property Management
+              </span>
+              <span className="w-8 h-[1px] bg-[#96683f]" />
             </div>
 
-            {/* RIGHT SIDE: Premium Price Box */}
-            <div className="w-full lg:w-auto shrink-0">
-              <div className="bg-white/[0.03] border border-white/10 backdrop-blur-md rounded-2xl p-8 md:p-10 text-center flex flex-col items-center justify-center min-w-[260px]">
+            {/* Heading */}
+            <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl lg:text-6xl font-medium text-white leading-[1.15] tracking-tight mb-10">
+              Your Dubai Property, <br className="hidden md:block" />
+              <span className="italic text-white">In Trusted Local Hands</span>
+            </h2>
 
-                {/* Price */}
-                {/* <p className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl font-semibold text-white/50 mb-8">
-                  Dubai Property Management
-                </p> */}
+            {/* Paragraph */}
+            {/* <p className={`${inter.className} text-white/80 text-[15px] md:text-[17px] leading-[1.8] max-w-3xl mx-auto mb-10`}>
+              Whether you own a residential or commercial property, our
+              dedicated Dubai team takes care of every detail. From tenant
+              management and rent collection to property maintenance and
+              regular inspections, we provide reliable local support and
+              transparent communication, keeping you connected to your
+              investment wherever you are in the world.
+            </p> */}
 
-                {/* Subtext */}
-                {/* <p className={`${inter.className} text-white/50 text-[11px] md:text-[12px] uppercase tracking-[0.2em] font-medium mb-8`}>
-                  Per Sq. Ft.
-                </p> */}
-
-                {/* Button to trigger Popup */}
-                <button
-                  onClick={() => setIsPopupOpen(true)}
-                  className={`${inter.className} group relative w-full flex items-center justify-center gap-2 bg-[#96683f] hover:bg-[#855b36] text-white py-3.5 px-6 rounded-sm text-[12px] font-bold uppercase tracking-widest transition-all duration-300`}
-                >
-                  Get a Consultation
-                  <svg
-                    className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-
+            {/* Centered Button */}
+            <button
+              onClick={() => setIsPopupOpen(true)}
+              className={`${inter.className} group relative inline-flex items-center justify-center gap-2 bg-[#96683f] hover:bg-[#855b36] text-white py-4 px-10 rounded-sm text-[13px] font-bold uppercase tracking-widest transition-all duration-300 hover:-translate-y-1 shadow-lg`}
+            >
+              Get a Consultation
+              <svg
+                className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </button>
           </div>
         </div>
       </section>

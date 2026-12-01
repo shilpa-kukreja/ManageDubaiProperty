@@ -21,12 +21,10 @@ const inter = Inter({
 
 export default function CTASection() {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
-
+  
   return (
     <>
-      <section
-        className={`${playfair.variable} ${inter.variable} py-20 bg-white relative overflow-hidden`}
-      >
+      <section className={`${playfair.variable} ${inter.variable} py-12 bg-white relative overflow-hidden`}>
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           {/* Floating Premium Panel */}
           <div className="relative bg-[#151310] rounded-3xl overflow-hidden shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)] border border-white/5">
@@ -34,7 +32,7 @@ export default function CTASection() {
             <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#96683f]/15 blur-[120px] rounded-full pointer-events-none translate-x-1/3 -translate-y-1/3" />
             <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#96683f]/10 blur-[100px] rounded-full pointer-events-none -translate-x-1/3 translate-y-1/3" />
 
-            <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between p-10 md:p-16 gap-12">
+            <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between p-10 md:p-14 gap-12">
               {/* Left Side: Editorial Text */}
               <div className="flex-1 max-w-2xl">
                 <div className="inline-flex items-center gap-3 mb-6">
@@ -42,23 +40,19 @@ export default function CTASection() {
                   <span
                     className={`${inter.className} text-[#96683f] text-[12px] font-bold uppercase tracking-[0.2em]`}
                   >
-                    Dubai Property Management
+                    Get in Touch
                   </span>
                 </div>
 
                 {/* 2. Applied Playfair Display with an italic accent */}
-                <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl lg:text-[3.5rem] font-medium text-white leading-[1.1] tracking-tight mb-6">
-                  Ready to <br className="hidden md:block" />
-                  hand over the{" "}
-                  <span className="italic text-[#96683f]">keys?</span>
+                <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl font-medium text-white leading-[1.1] tracking-tight mb-6">
+                  Leave the Heavy  <span className="italic text-[#96683f]">Lifting to Us</span>
                 </h2>
 
                 <p
                   className={`${inter.className} text-white/60 text-[16px] leading-[1.75] max-w-xl`}
                 >
-                  Need professional property management services in Dubai you
-                  can trust? Connect with our experienced property management
-                  team to discuss your requirements.
+                  Book a free consultation and receive fees shaped around your property, along with a team that treats it as the valuable asset it is. Share what you own and we’ll explain exactly how we would run it for you.
                 </p>
               </div>
 
@@ -73,7 +67,7 @@ export default function CTASection() {
                 >
                   {/* Shine effect */}
                   <div className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
-
+                  
                   <div className="relative z-10 flex items-center gap-3">
                     <svg
                       width="18"
@@ -96,11 +90,7 @@ export default function CTASection() {
                     stroke="currentColor"
                     strokeWidth="2"
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M17 8l4 4m0 0l-4 4m4-4H3"
-                    />
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
                 </a>
 
@@ -135,11 +125,7 @@ export default function CTASection() {
                     stroke="currentColor"
                     strokeWidth="2"
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M17 8l4 4m0 0l-4 4m4-4H3"
-                    />
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
                 </a>
 
@@ -175,11 +161,7 @@ export default function CTASection() {
                     stroke="currentColor"
                     strokeWidth="2"
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M17 8l4 4m0 0l-4 4m4-4H3"
-                    />
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
                 </button>
               </div>

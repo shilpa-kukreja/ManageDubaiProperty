@@ -252,7 +252,7 @@ export default function Popup({ isOpen, onClose }) {
             </button>
             
             {/* Native Email Fallback Link */}
-            <div className="text-center mt-4">
+            {/* <div className="text-center mt-4">
               <p className={`${inter.className} text-[12px] text-[#6b7280]`}>
                 Prefer email?{" "}
                 <a 
@@ -262,7 +262,7 @@ export default function Popup({ isOpen, onClose }) {
                   Send us a message directly
                 </a>
               </p>
-            </div>
+            </div> */}
           </form>
         </div>
       </div>

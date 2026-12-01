@@ -35,7 +35,7 @@ const TESTIMONIALS = [
     quote:
       "Living outside the UAE, I wanted a team that could manage my property without constant supervision. They took care of the documentation, property improvements, and tenant placement efficiently. The entire experience has been smooth and professionally handled.",
     author: "Sarah Williams",
-    role: "Overseas Property Owner, Dubai Marina",
+    role: "Property Owner, Dubai Marina",
     initials: "SW",
   },
   {

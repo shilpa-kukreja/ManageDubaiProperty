@@ -22,7 +22,7 @@ const PROCESS_STEPS = [
     step: "01",
     title: "Initial Consultation",
     description:
-      "We begin by understanding your property, management requirements and expectations. Whether you live in Dubai or overseas, our team helps you identify the right management approach for your property.",
+      "We begin by understanding your property, management requirements and expectations. Whether you live in Dubai, our team helps you identify the right management approach for your property.",
     image: "/process/11.jpg",
   },
   {
@@ -102,7 +102,7 @@ export default function ProcessSection() {
   return (
     <section
       ref={sectionRef}
-      className={`${playfair.variable} ${inter.variable} relative w-full bg-white py-9 md:py-12 overflow-hidden`}
+      className={`${playfair.variable} ${inter.variable} relative w-full bg-white py-9 md:py-20 overflow-hidden`}
     >
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10">
 
