@@ -198,9 +198,9 @@ export default function ServicesSection() {
               <div className="relative z-20 p-6 md:p-8 w-full flex flex-col h-full justify-end">
                 
                 {/* Number (Top Right) */}
-                <span className="absolute top-6 right-6 font-[family-name:var(--font-playfair)] text-4xl font-medium text-white/30 group-hover:text-[#96683f] transition-colors duration-500">
+                {/* <span className="absolute top-6 right-6 font-[family-name:var(--font-playfair)] text-4xl font-medium text-white/30 group-hover:text-[#96683f] transition-colors duration-500">
                   {service.id}
-                </span>
+                </span> */}
 
                 {/* Icon (Only visible on hover) */}
                 <div className="text-[#96683f] opacity-0 -translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 mb-4">
