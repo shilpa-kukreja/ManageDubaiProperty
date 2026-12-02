@@ -4,13 +4,14 @@ import AboutBanner from "./components/AboutBanner";
 import WhoWeAre from "./components/WhoWeAre";
 import CoreValues from "./components/CoreValues";
 import OurStory from "./components/OurStory";
-import CTA from "./components/CTA"
+import CTA from "./components/CTA";
 import WhyChooseUs from "./components/WhyChooseUs";
 import Stats from "./components/Stats";
 
 export const metadata = {
   title: "About Us — Dubai Homes",
-  description: "Learn more about Dubai Homes, your trusted partner for premium property management in Dubai.",
+  description:
+    "Learn more about Dubai Homes, your trusted partner for premium property management in Dubai.",
 };
 
 export default function AboutPage() {
@@ -19,13 +20,13 @@ export default function AboutPage() {
       <Navbar />
       <main className="min-h-screen bg-[#ffffff]">
         <AboutBanner />
-      
+
         <OurStory />
-          <Stats/>
+        <Stats />
         <CoreValues />
-        <WhyChooseUs/>
+        <WhyChooseUs />
       </main>
-      <CTA/>
+      {/* <CTA/> */}
       <Footer />
     </>
   );

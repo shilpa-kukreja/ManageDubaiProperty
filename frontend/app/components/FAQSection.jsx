@@ -114,17 +114,21 @@ export default function PremiumFAQSection() {
 
   return (
     <>
+                          <div className=" h-[1px] w-full bg-[#111111]/12" />
+
       <section
         id="faq"
-        className={`${playfair.variable} ${inter.variable} ${plusJakarta.variable} relative w-full bg-[#F7F5F0] py-12 md:py-16 overflow-hidden scroll-mt-20`}
+        className={`${playfair.variable} ${inter.variable} ${plusJakarta.variable} relative w-full bg-[#F7F5F0] py-8 md:py-12 overflow-hidden scroll-mt-20`}
       >
+
+
         {/* Subtle Architectural Hairline Grid */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.035]"
+          className="pointer-events-none absolute inset-0 opacity-[0.04]"
           style={{
             backgroundImage:
-              "linear-gradient(to right, #96683f 1px, transparent 1px), linear-gradient(to bottom, #96683f 1px, transparent 1px)",
+              "linear-gradient(to right, #D4AF37 1px, transparent 1px), linear-gradient(to bottom, #D4AF37 1px, transparent 1px)",
             backgroundSize: "64px 64px",
           }}
         />
@@ -134,21 +138,21 @@ export default function PremiumFAQSection() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-8 border-b border-[#111111]/10">
             <div>
               <div className="inline-flex items-center gap-3 mb-3">
-                <span className="h-[1px] w-8 bg-[#96683f]" />
-                <span className="font-[family-name:var(--font-plus-jakarta)] text-[#96683f] text-[11px] font-bold uppercase tracking-[0.24em]">
+                <span className="h-[1px] w-8 bg-[#D4AF37]" />
+                <span className="font-[family-name:var(--font-plus-jakarta)] text-[#C59B27] text-[11px] font-bold uppercase tracking-[0.24em]">
                   Landlord Advisory Dossier
                 </span>
               </div>
 
               <h2 className="font-[family-name:var(--font-playfair)] text-3xl sm:text-4xl lg:text-[3rem] font-medium text-[#111111] leading-[1.1] tracking-tight">
                 Answers Before You{" "}
-                <span className="italic text-[#96683f]">Hand Over the Keys.</span>
+                <span className="italic text-[#D4AF37]">Hand Over the Keys.</span>
               </h2>
             </div>
 
             {/* Instant Search Input */}
-            <div className="relative w-full lg:w-[320px]">
-              <Search className="w-4 h-4 text-[#96683f] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            {/* <div className="relative w-full lg:w-[320px]">
+              <Search className="w-4 h-4 text-[#C59B27] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
@@ -157,7 +161,7 @@ export default function PremiumFAQSection() {
                   setActiveIndex(0);
                 }}
                 placeholder="Search Ejari, fees, overseas..."
-                className="w-full bg-white border border-[#111111]/15 focus:border-[#96683f] pl-10 pr-9 py-2.5 text-xs sm:text-sm font-[family-name:var(--font-inter)] text-[#111111] placeholder:text-[#888888] focus:outline-none transition-colors"
+                className="w-full bg-white border border-[#111111]/15 focus:border-[#D4AF37] pl-10 pr-9 py-2.5 text-xs sm:text-sm font-[family-name:var(--font-inter)] text-[#111111] placeholder:text-[#888888] focus:outline-none transition-colors"
               />
               {searchQuery && (
                 <button
@@ -169,11 +173,11 @@ export default function PremiumFAQSection() {
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
-            </div>
+            </div> */}
           </div>
 
           {/* Category Filter Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+          {/* <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
             <div className="flex flex-wrap gap-2">
               {CATEGORIES.map((cat) => {
                 const selected = activeCategory === cat;
@@ -187,8 +191,8 @@ export default function PremiumFAQSection() {
                     }}
                     className={`px-3.5 py-1.5 text-xs font-[family-name:var(--font-plus-jakarta)] font-semibold uppercase tracking-wider border transition-all cursor-pointer ${
                       selected
-                        ? "bg-[#111111] text-white border-[#111111]"
-                        : "bg-white/75 text-[#555555] border-[#111111]/12 hover:border-[#96683f] hover:text-[#111111]"
+                        ? "bg-[#111112] text-[#E5C356] border-[#D4AF37]"
+                        : "bg-white/80 text-[#555555] border-[#111111]/12 hover:border-[#D4AF37] hover:text-[#111111]"
                     }`}
                   >
                     {cat}
@@ -200,11 +204,11 @@ export default function PremiumFAQSection() {
             <span className="font-[family-name:var(--font-plus-jakarta)] text-[11px] uppercase tracking-[0.18em] text-[#777777]">
               Showing {filteredFaqs.length} of {FAQS.length} Briefs
             </span>
-          </div>
+          </div> */}
 
           {/* ================= UNIQUE DUAL-PANE DOSSIER SHOWCASE ================= */}
           {filteredFaqs.length === 0 ? (
-            <div className="bg-white border border-[#111111]/10 p-10 text-center">
+            <div className="bg-white border border-[#D4AF37]/30 p-10 text-center">
               <p className="font-[family-name:var(--font-playfair)] text-2xl text-[#111111] mb-2">
                 No matching questions found.
               </p>
@@ -214,7 +218,7 @@ export default function PremiumFAQSection() {
               <button
                 type="button"
                 onClick={() => setIsPopupOpen(true)}
-                className="inline-flex items-center gap-2 bg-[#111111] text-white px-5 py-2.5 text-xs font-[family-name:var(--font-plus-jakarta)] font-semibold uppercase tracking-widest cursor-pointer"
+                className="inline-flex items-center gap-2 bg-[#D4AF37] hover:bg-[#E5C356] text-black px-5 py-2.5 text-xs font-[family-name:var(--font-plus-jakarta)] font-bold uppercase tracking-widest transition-colors cursor-pointer"
               >
                 <span>Ask Our Team</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -231,8 +235,8 @@ export default function PremiumFAQSection() {
                       key={faq.id}
                       className={`border transition-all duration-300 ${
                         isSelected
-                          ? "bg-[#111113] text-white border-[#D4AF37] shadow-[0_18px_40px_-15px_rgba(0,0,0,0.28)]"
-                          : "bg-white/80 hover:bg-white text-[#111111] border-[#111111]/10 hover:border-[#96683f]/50"
+                          ? "bg-[#111112] text-white border-[#D4AF37] shadow-[0_18px_40px_-15px_rgba(0,0,0,0.28)]"
+                          : "bg-white/85 hover:bg-white text-[#111111] border-[#111111]/12 hover:border-[#D4AF37]"
                       }`}
                     >
                       <button
@@ -243,7 +247,7 @@ export default function PremiumFAQSection() {
                         <div className="flex items-center gap-4 min-w-0">
                           <span
                             className={`font-[family-name:var(--font-playfair)] italic text-xl shrink-0 transition-colors ${
-                              isSelected ? "text-[#D4AF37]" : "text-[#96683f]/65"
+                              isSelected ? "text-[#E5C356]" : "text-[#C59B27]"
                             }`}
                           >
                             {faq.id}
@@ -261,7 +265,7 @@ export default function PremiumFAQSection() {
                           className={`w-4 h-4 shrink-0 transition-transform duration-300 ${
                             isSelected
                               ? "text-[#D4AF37] rotate-45"
-                              : "text-[#999999]"
+                              : "text-[#888888]"
                           }`}
                         />
                       </button>
@@ -272,8 +276,8 @@ export default function PremiumFAQSection() {
                           <p className="font-[family-name:var(--font-inter)] text-xs sm:text-sm text-white/75 leading-relaxed mt-2">
                             {faq.answer}
                           </p>
-                          <div className="mt-3 flex items-center gap-2 text-[11px] text-[#E6C77A] font-[family-name:var(--font-plus-jakarta)]">
-                            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                          <div className="mt-3 flex items-center gap-2 text-[11px] text-[#E5C356] font-[family-name:var(--font-plus-jakarta)]">
+                            <CheckCircle2 className="w-3.5 h-3.5 shrink-0 text-[#D4AF37]" />
                             <span>{faq.keyTakeaway}</span>
                           </div>
                         </div>
@@ -284,11 +288,7 @@ export default function PremiumFAQSection() {
               </div>
 
               {/* RIGHT PANE (6 COLS): FLOATING LUXURY ADVISOR BRIEF OVER ARCHITECTURAL PHOTO */}
-              <div className="hidden lg:block lg:col-span-6 relative min-h-[460px] bg-[#111113] border border-[#D4AF37]/30 overflow-hidden shadow-[0_28px_70px_-20px_rgba(0,0,0,0.35)]">
-                {/* Gold Corner Accents */}
-                {/* <span className="pointer-events-none absolute top-0 left-0 z-30 w-7 h-7 border-t-2 border-l-2 border-[#D4AF37]" />
-                <span className="pointer-events-none absolute bottom-0 right-0 z-30 w-7 h-7 border-b-2 border-r-2 border-[#D4AF37]" /> */}
-
+              <div className="hidden lg:block lg:col-span-6 relative min-h-[460px] bg-[#111112] border border-[#D4AF37]/35 overflow-hidden shadow-[0_28px_70px_-20px_rgba(0,0,0,0.35)]">
                 {/* Architectural Background Image */}
                 <Image
                   src="/faq/image.avif"
@@ -300,20 +300,20 @@ export default function PremiumFAQSection() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0D] via-[#0B0B0D]/75 to-[#0B0B0D]/35" />
 
                 {/* Oversized Watermark Number */}
-                <div
+                {/* <div
                   aria-hidden="true"
-                  className="pointer-events-none select-none absolute top-3 right-6 font-[family-name:var(--font-playfair)] text-[7rem] font-semibold leading-none text-white/[0.07]"
+                  className="pointer-events-none select-none absolute top-3 right-6 font-[family-name:var(--font-playfair)] text-[7rem] font-semibold leading-none text-[#E5C356]/[0.08]"
                 >
                   {activeFaq.id}
-                </div>
+                </div> */}
 
                 {/* Foreground Glassmorphic Brief */}
                 <div className="relative z-20 h-full p-8 flex flex-col justify-between text-white">
                   {/* Top Pill */}
                   <div className="flex items-center justify-between gap-3">
-                    <div className="inline-flex items-center gap-2 bg-black/60 backdrop-blur-md border border-[#D4AF37]/35 px-3.5 py-1.5">
+                    <div className="inline-flex items-center gap-2 bg-black/65 backdrop-blur-md border border-[#D4AF37]/40 px-3.5 py-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
-                      <span className="font-[family-name:var(--font-plus-jakarta)] text-[10px] font-bold uppercase tracking-[0.2em] text-[#E6C77A]">
+                      <span className="font-[family-name:var(--font-plus-jakarta)] text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5C356]">
                         {activeFaq.tag}
                       </span>
                     </div>
@@ -335,9 +335,9 @@ export default function PremiumFAQSection() {
                     </p>
 
                     {/* Key Takeaway Highlight Box */}
-                    <div className="flex items-center gap-3 bg-white/[0.06] backdrop-blur-md border border-[#D4AF37]/30 px-4 py-3">
+                    <div className="flex items-center gap-3 bg-white/[0.06] backdrop-blur-md border border-[#D4AF37]/35 px-4 py-3">
                       <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                      <span className="font-[family-name:var(--font-plus-jakarta)] text-xs font-semibold text-[#E6C77A]">
+                      <span className="font-[family-name:var(--font-plus-jakarta)] text-xs font-semibold text-[#E5C356]">
                         {activeFaq.keyTakeaway}
                       </span>
                     </div>

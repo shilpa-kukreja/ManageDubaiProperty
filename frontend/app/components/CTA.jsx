@@ -54,7 +54,7 @@ export default function CTASection() {
     <>
       <section
         id="contact"
-        className={`${playfair.variable} ${inter.variable} ${plusJakarta.variable} py-12 md:py-16 bg-white relative overflow-hidden`}
+        className={`${playfair.variable} ${inter.variable} ${plusJakarta.variable} py-8 md:py-12 bg-[#F7F5F0] relative overflow-hidden`}
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           {/* Floating Architectural Concierge Panel */}

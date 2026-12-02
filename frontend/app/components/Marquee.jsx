@@ -39,12 +39,12 @@ export default function MarqueeSection() {
   return (
     <section
       aria-label="Dubai Property Management Highlights"
-      className={`${playfair.variable} ${inter.variable} ${plusJakarta.variable} relative w-full bg-[#FAF8F5] text-[#111111] py-10 md:py-14 border-y border-[#96683f]/20 overflow-hidden select-none`}
+      className={`${playfair.variable} ${inter.variable} ${plusJakarta.variable} relative w-full bg-[#F7F5F0] text-[#111111] py-10 md:py-14 border-y border-[#D4AF37]/30 overflow-hidden select-none`}
     >
-      {/* Warm Bronze Ambient Glow */}
+      {/* Champagne Gold Ambient Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[220px] bg-[#96683f]/[0.07] blur-[110px] rounded-full"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[220px] bg-[#D4AF37]/[0.08] blur-[110px] rounded-full"
       />
 
       {/* Subtle Architectural Micro-Grid */}
@@ -53,35 +53,10 @@ export default function MarqueeSection() {
         className="pointer-events-none absolute inset-0 opacity-[0.04]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #96683f 1px, transparent 1px), linear-gradient(to bottom, #96683f 1px, transparent 1px)",
+            "linear-gradient(to right, #D4AF37 1px, transparent 1px), linear-gradient(to bottom, #D4AF37 1px, transparent 1px)",
           backgroundSize: "56px 56px",
         }}
       />
-
-      {/* Top Architectural Credential Bar */}
-      {/* <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 mb-6 md:mb-8">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#111111]/10">
-          <div className="inline-flex items-center gap-2">
-            <Sparkles className="w-3.5 h-3.5 text-[#96683f]" />
-            <span className="font-[family-name:var(--font-plus-jakarta)] text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.26em] text-[#96683f]">
-              Dubai Prime Stewardship Standard
-            </span>
-          </div>
-
-          <div className="inline-flex items-center gap-3.5 text-[10px] sm:text-[11px] font-[family-name:var(--font-plus-jakarta)] font-semibold uppercase tracking-[0.2em] text-[#555555]">
-            <span>Downtown</span>
-            <span className="text-[#96683f]">•</span>
-            <span>Marina</span>
-            <span className="text-[#96683f]">•</span>
-            <span>Palm Jumeirah</span>
-            <span className="hidden sm:inline text-[#96683f]">•</span>
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-[#111111]">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#96683f]" />
-              RERA 1162
-            </span>
-          </div>
-        </div>
-      </div> */}
 
       {/* Edge-Faded Kinetic Track Wrapper */}
       <div
@@ -105,22 +80,22 @@ export default function MarqueeSection() {
                   <span
                     className={`font-[family-name:var(--font-playfair)] text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight transition-colors duration-300 cursor-default ${
                       item.italic
-                        ? "italic text-[#96683f]"
-                        : "text-[#111111] hover:text-[#96683f]"
+                        ? "italic text-[#C59B27]"
+                        : "text-[#111111] hover:text-[#C59B27]"
                     }`}
                   >
                     {item.text}
                   </span>
 
-                  {/* Architectural Bronze Diamond Separator */}
-                  <span className="mx-6 sm:mx-10 inline-flex items-center justify-center w-2.5 h-2.5 rotate-45 border border-[#96683f] bg-[#96683f]/15" />
+                  {/* Architectural Gold Diamond Separator */}
+                  <span className="mx-6 sm:mx-10 inline-flex items-center justify-center w-2.5 h-2.5 rotate-45 border border-[#D4AF37] bg-[#D4AF37]/15" />
                 </div>
               )
             )}
           </div>
         </div>
 
-        {/* ================= ROW 2: Outlined Architectural Ribbon + Bronze Tags (Moves Right) ================= */}
+        {/* ================= ROW 2: Outlined Architectural Ribbon + Gold Tags (Moves Right) ================= */}
         <div className="group flex whitespace-nowrap overflow-hidden">
           <div className="flex w-max animate-marquee-right group-hover:[animation-play-state:paused] items-center">
             {[...ROW_TWO, ...ROW_TWO, ...ROW_TWO, ...ROW_TWO].map(
@@ -132,14 +107,14 @@ export default function MarqueeSection() {
                   <span
                     className="font-[family-name:var(--font-plus-jakarta)] text-2xl sm:text-4xl md:text-5xl font-bold uppercase tracking-[0.12em] transition-all duration-300 cursor-default text-transparent group-hover/item:text-[#111111]"
                     style={{
-                      WebkitTextStroke: "1.2px rgba(150, 104, 63, 0.55)",
+                      WebkitTextStroke: "1.2px rgba(212, 175, 55, 0.65)",
                     }}
                   >
                     {item.text}
                   </span>
 
-                  {/* Micro Bronze Pill Tag Separator */}
-                  <span className="mx-5 sm:mx-8 inline-flex items-center px-2.5 py-0.5 border border-[#96683f]/35 bg-[#96683f]/[0.08] font-[family-name:var(--font-plus-jakarta)] text-[10px] font-bold tracking-[0.2em] text-[#96683f]">
+                  {/* Micro Gold Pill Tag Separator */}
+                  <span className="mx-5 sm:mx-8 inline-flex items-center px-2.5 py-0.5 border border-[#D4AF37]/45 bg-[#D4AF37]/[0.1] font-[family-name:var(--font-plus-jakarta)] text-[10px] font-bold tracking-[0.2em] text-[#C59B27]">
                     {item.badge}
                   </span>
                 </div>

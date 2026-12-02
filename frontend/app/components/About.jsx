@@ -145,7 +145,7 @@ export default function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className={`${plusJakarta.variable} ${inter.variable} ${playfair.variable} relative w-full py-12 md:py-16 bg-[#F7F5F0] text-[#111111] overflow-hidden`}
+      className={`${plusJakarta.variable} ${inter.variable} ${playfair.variable} relative w-full pt-12 md:pt-16 bg-[#F7F5F0] text-[#111111] overflow-hidden`}
     >
       {/* Subtle Architectural Hairline Grid */}
       <div
@@ -271,13 +271,12 @@ export default function AboutSection() {
                 {/* Architectural Photo Frame (5 Cols) */}
                 <div className="md:col-span-5 relative min-h-[240px] md:min-h-[345px] overflow-hidden bg-[#1B1B1D] group">
                   <Image
-                    src="/about/about.png"
+                    src="/about/home.jpeg"
                     alt="Dubai luxury property skyline"
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, 30vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
                 </div>
 
                 {/* Interactive "Owner Stewardship Pass" (7 Cols) */}
@@ -367,6 +366,8 @@ export default function AboutSection() {
           </div>
         </div>
       </div>
+
+      {/* ================= FULL-WIDTH BOTTOM BORDER ================= */}
     </section>
   );
 }

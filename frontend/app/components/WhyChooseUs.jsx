@@ -135,15 +135,15 @@ export default function OverviewSection() {
       <section
         id="why-choose-us"
         ref={sectionRef}
-        className={`${playfair.variable} ${inter.variable} ${plusJakarta.variable} relative py-12 md:py-16 bg-[#FAF8F5] text-[#111111] overflow-hidden`}
+        className={`${playfair.variable} ${inter.variable} ${plusJakarta.variable} relative py-12 md:py-16 bg-[#F7F5F0] text-[#111111] overflow-hidden`}
       >
         {/* Subtle Architectural Hairline Grid */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.035]"
+          className="pointer-events-none absolute inset-0 opacity-[0.04]"
           style={{
             backgroundImage:
-              "linear-gradient(to right, #96683f 1px, transparent 1px), linear-gradient(to bottom, #96683f 1px, transparent 1px)",
+              "linear-gradient(to right, #D4AF37 1px, transparent 1px), linear-gradient(to bottom, #D4AF37 1px, transparent 1px)",
             backgroundSize: "64px 64px",
           }}
         />
@@ -160,18 +160,18 @@ export default function OverviewSection() {
             >
               <div>
                 <div className="inline-flex items-center gap-2.5 mb-4">
-                  <span className="h-[1px] w-8 bg-[#96683f]" />
-                  <span className="font-[family-name:var(--font-plus-jakarta)] text-[#96683f] text-[11px] font-bold uppercase tracking-[0.24em]">
+                  <span className="h-[1px] w-8 bg-[#D4AF37]" />
+                  <span className="font-[family-name:var(--font-plus-jakarta)] text-[#C59B27] text-[11px] font-bold uppercase tracking-[0.24em]">
                     Why Choose Us • RERA 1162
                   </span>
                 </div>
 
                 <h2 className="font-[family-name:var(--font-playfair)] text-3xl sm:text-4xl lg:text-[2.85rem] font-medium text-[#111111] leading-[1.1] mb-4 tracking-tight">
                   Your Dubai Property Deserves{" "}
-                  <span className="italic text-[#96683f]">Expert Care.</span>
+                  <span className="italic text-[#D4AF37]">Expert Care.</span>
                 </h2>
 
-                <p className="font-[family-name:var(--font-inter)] text-[#555555] text-sm sm:text-[15px] leading-relaxed mb-6">
+                <p className="font-[family-name:var(--font-inter)] text-[#4A4E54] text-sm sm:text-[15px] leading-relaxed mb-6">
                   Managing a property from abroad should never be complicated.
                   With local expertise, dedicated support, and transparent
                   communication, we protect your asset and peace of mind from
@@ -179,14 +179,14 @@ export default function OverviewSection() {
                 </p>
 
                 {/* Compact Live Highlight Strip Synced With Selected Card */}
-                <div className="bg-[#111113] text-white p-4 sm:p-5 border border-[#D4AF37]/30 mb-6 relative overflow-hidden">
+                <div className="bg-[#111112] text-white p-4 sm:p-5 border border-[#D4AF37]/35 mb-6 relative overflow-hidden">
                   <span className="pointer-events-none absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#D4AF37]" />
                   <div className="flex items-center justify-between gap-2 mb-1.5">
                     <span className="inline-flex items-center gap-1.5 font-[family-name:var(--font-plus-jakarta)] text-[10px] font-bold uppercase tracking-[0.2em] text-[#D4AF37]">
                       <Sparkles className="w-3 h-3" />
                       {activeFeature.tagline}
                     </span>
-                    <span className="font-[family-name:var(--font-playfair)] italic text-sm text-white/50">
+                    <span className="font-[family-name:var(--font-playfair)] italic text-sm text-[#E6C77A]/70">
                       {activeFeature.id} / 04
                     </span>
                   </div>
@@ -194,7 +194,7 @@ export default function OverviewSection() {
                     <span className="font-[family-name:var(--font-playfair)] text-lg text-white">
                       {activeFeature.title}
                     </span>
-                    <span className="font-[family-name:var(--font-playfair)] text-2xl text-[#E6C77A] shrink-0">
+                    <span className="font-[family-name:var(--font-playfair)] text-2xl text-[#E5C356] shrink-0">
                       <AnimatedStat
                         key={activeIdx}
                         target={activeFeature.metricValue}
@@ -204,7 +204,7 @@ export default function OverviewSection() {
                       />
                     </span>
                   </div>
-                  <p className="font-[family-name:var(--font-inter)] text-xs text-white/60 mt-1">
+                  <p className="font-[family-name:var(--font-inter)] text-xs text-white/65 mt-1">
                     {activeFeature.metricLabel}
                   </p>
                 </div>
@@ -218,20 +218,20 @@ export default function OverviewSection() {
                   className="group relative flex h-[48px] w-[270px] [perspective:1000px] cursor-pointer"
                 >
                   <div className="relative h-full w-full transition-transform duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateX(180deg)]">
-                    <div className="absolute inset-0 flex items-center justify-center gap-2 rounded-sm bg-[#111113] [backface-visibility:hidden] font-[family-name:var(--font-plus-jakarta)] text-[11px] font-bold uppercase tracking-[0.18em] text-[#E6C77A] border border-[#D4AF37]/40">
+                    <div className="absolute inset-0 flex items-center justify-center gap-2 bg-[#111112] [backface-visibility:hidden] font-[family-name:var(--font-plus-jakarta)] text-[11px] font-bold uppercase tracking-[0.18em] text-[#E5C356] border border-[#D4AF37]/45">
                       <span>Book a Property Consultation</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </div>
 
-                    <div className="absolute inset-0 flex items-center justify-center gap-2 rounded-sm bg-[#96683f] [backface-visibility:hidden] [transform:rotateX(180deg)] font-[family-name:var(--font-plus-jakarta)] text-[11px] font-bold uppercase tracking-[0.18em] text-white">
+                    <div className="absolute inset-0 flex items-center justify-center gap-2 bg-[#D4AF37] [backface-visibility:hidden] [transform:rotateX(180deg)] font-[family-name:var(--font-plus-jakarta)] text-[11px] font-bold uppercase tracking-[0.18em] text-black">
                       <span>Start Free Assessment</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </div>
                   </div>
                 </button>
 
-                <span className="inline-flex items-center gap-1.5 text-xs font-[family-name:var(--font-plus-jakarta)] text-[#666666]">
-                  <ShieldCheck className="w-4 h-4 text-[#96683f]" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-[family-name:var(--font-plus-jakarta)] text-[#555555]">
+                  <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
                   <span>No Obligation</span>
                 </span>
               </div>
@@ -255,13 +255,13 @@ export default function OverviewSection() {
                     onMouseEnter={() => setActiveIdx(index)}
                     className={`group relative p-5 sm:p-6 border transition-all duration-300 cursor-pointer flex flex-col justify-between ${
                       isSelected
-                        ? "bg-white border-[#96683f] shadow-[0_20px_45px_-18px_rgba(150,104,63,0.25)] -translate-y-0.5"
-                        : "bg-white/75 hover:bg-white border-[#111111]/10 hover:border-[#96683f]/50"
+                        ? "bg-white border-[#D4AF37] shadow-[0_20px_45px_-18px_rgba(212,175,55,0.28)] -translate-y-0.5"
+                        : "bg-white/80 hover:bg-white border-[#111111]/12 hover:border-[#D4AF37]/60"
                     }`}
                   >
                     {/* Gold Top Accent Bar */}
                     <span
-                      className={`absolute top-0 left-0 h-[2px] bg-[#96683f] transition-all duration-500 ${
+                      className={`absolute top-0 left-0 h-[2px] bg-[#D4AF37] transition-all duration-500 ${
                         isSelected ? "w-full" : "w-0 group-hover:w-1/2"
                       }`}
                     />
@@ -269,7 +269,7 @@ export default function OverviewSection() {
                     <div>
                       {/* Top Row: Icon + Animated Stat */}
                       <div className="flex items-start justify-between gap-4 mb-4">
-                        <div className="w-12 h-12 flex items-center justify-center bg-[#FAF8F5] border border-[#96683f]/20 p-2 shrink-0">
+                        <div className="w-12 h-12 flex items-center justify-center bg-[#F7F5F0] border border-[#D4AF37]/35 p-2 shrink-0">
                           <Image
                             src={feature.iconSrc}
                             alt={feature.title}
@@ -279,8 +279,8 @@ export default function OverviewSection() {
                           />
                         </div>
 
-                        <div className="text-right">
-                          <div className="font-[family-name:var(--font-playfair)] text-2xl font-semibold text-[#96683f] leading-none">
+                        {/* <div className="text-right">
+                          <div className="font-[family-name:var(--font-playfair)] text-2xl font-semibold text-[#C59B27] leading-none">
                             <AnimatedStat
                               target={feature.metricValue}
                               suffix={feature.metricSuffix}
@@ -291,25 +291,25 @@ export default function OverviewSection() {
                           <span className="font-[family-name:var(--font-plus-jakarta)] text-[9px] uppercase tracking-[0.16em] text-[#888888]">
                             {feature.id}
                           </span>
-                        </div>
+                        </div> */}
                       </div>
 
                       <h3 className="font-[family-name:var(--font-playfair)] text-lg sm:text-xl font-semibold text-[#111111] mb-2">
                         {feature.title}
                       </h3>
 
-                      <p className="font-[family-name:var(--font-inter)] text-[#555555] text-xs sm:text-sm leading-relaxed">
+                      <p className="font-[family-name:var(--font-inter)] text-[#4A4E54] text-xs sm:text-sm leading-relaxed">
                         {feature.description}
                       </p>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-[#111111]/8 flex items-center justify-between text-[11px] font-[family-name:var(--font-plus-jakarta)] font-semibold uppercase tracking-[0.14em]">
-                      <span className="text-[#96683f]">{feature.tagline}</span>
+                    <div className="mt-4 pt-3 border-t border-[#111111]/10 flex items-center justify-between text-[11px] font-[family-name:var(--font-plus-jakarta)] font-semibold uppercase tracking-[0.14em]">
+                      <span className="text-[#C59B27]">{feature.tagline}</span>
                       <ArrowUpRight
                         className={`w-3.5 h-3.5 transition-transform duration-300 ${
                           isSelected
-                            ? "text-[#96683f] translate-x-0.5 -translate-y-0.5"
-                            : "text-[#999999]"
+                            ? "text-[#D4AF37] translate-x-0.5 -translate-y-0.5"
+                            : "text-[#888888]"
                         }`}
                       />
                     </div>
@@ -319,6 +319,7 @@ export default function OverviewSection() {
             </div>
           </div>
         </div>
+
       </section>
 
       <Popup

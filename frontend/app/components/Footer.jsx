@@ -35,10 +35,10 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 const EXPLORE_LINKS = [
   { name: "Home", href: "/" },
-  { name: "About Us", href: "/#about" },
+  { name: "About Us", href: "/about" },
   { name: "How It Works", href: "/#process" },
   { name: "Services", href: "/#services" },
-  { name: "Contact", href: "/#contact" },
+  { name: "Contact", href: "/contact" },
 ];
 
 export default function Footer() {
@@ -106,7 +106,7 @@ export default function Footer() {
   return (
     <footer
       ref={footerRef}
-      className={`${playfair.variable} ${inter.variable} ${plusJakarta.variable} relative bg-[#0D0D0F] text-white pt-14 sm:pt-20 pb-24 lg:pb-10 overflow-hidden border-t border-[#D4AF37]/25 selection:bg-[#D4AF37] selection:text-black`}
+      className={`${playfair.variable} ${inter.variable} ${plusJakarta.variable} relative bg-[#0D0D0F] text-white pt-14 sm:pt-12 pb-12 lg:pb-10 overflow-hidden border-t border-[#D4AF37]/25 selection:bg-[#D4AF37] selection:text-black`}
     >
       {/* Top Champagne Gold Accent Hairline */}
       <div
@@ -128,17 +128,12 @@ export default function Footer() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10">
         {/* ================= TOP SECTION: NEWSLETTER ================= */}
         <div
-          className={`flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8 pb-12 border-b border-white/10 transition-all duration-700 ease-out ${
+          className={`flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8 pb-8 border-b border-white/10 transition-all duration-700 ease-out ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-3 mb-3">
-              <span className="w-7 h-[1px] bg-[#D4AF37]" />
-              <span className="font-[family-name:var(--font-plus-jakarta)] text-[10px] font-bold uppercase tracking-[0.24em] text-[#D4AF37]">
-                Dubai Landlord Briefing
-              </span>
-            </div>
+            
 
             <h2 className="font-[family-name:var(--font-playfair)] text-3xl sm:text-4xl font-medium tracking-tight leading-[1.15] mb-3">
               Stay <span className="italic text-[#D4AF37]">Informed.</span>

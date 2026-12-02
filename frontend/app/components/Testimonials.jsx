@@ -137,7 +137,7 @@ export default function Testimonials() {
       onMouseLeave={() => setIsPaused(false)}
       onFocusCapture={() => setIsPaused(true)}
       onBlurCapture={() => setIsPaused(false)}
-      className={`${playfair.variable} ${inter.variable} ${plusJakarta.variable} py-16 md:py-24 bg-[#F7F5F0] text-[#111111] overflow-hidden relative selection:bg-[#D4AF37] selection:text-black`}
+      className={`${playfair.variable} ${inter.variable} ${plusJakarta.variable} py-8 md:py-12 bg-[#F7F5F0] text-[#111111] overflow-hidden relative selection:bg-[#D4AF37] selection:text-black`}
     >
       {/* Subtle Architectural Hairline Grid */}
       <div
@@ -163,23 +163,23 @@ export default function Testimonials() {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
-          <div className="inline-flex items-center gap-3 mb-4">
+          {/* <div className="inline-flex items-center gap-3 mb-4">
             <span className="w-8 h-[1px] bg-[#D4AF37]" />
             <span className="font-[family-name:var(--font-plus-jakarta)] text-[#D4AF37] text-[11px] font-bold uppercase tracking-[0.24em]">
               Client Testimonials • 4.5★ Across 119+ Reviews
             </span>
             <span className="w-8 h-[1px] bg-[#D4AF37]" />
-          </div>
+          </div> */}
 
           <h2 className="font-[family-name:var(--font-playfair)] text-3xl sm:text-4xl lg:text-[3.25rem] font-medium text-[#111111] leading-[1.12] tracking-tight mb-3">
             Trusted by Property Owners{" "}
             <span className="italic text-[#D4AF37]">Worldwide.</span>
           </h2>
 
-          <p className="font-[family-name:var(--font-inter)] text-[#4A4A4A] text-sm sm:text-[15px] leading-relaxed max-w-lg">
+          {/* <p className="font-[family-name:var(--font-inter)] text-[#4A4A4A] text-sm sm:text-[15px] leading-relaxed max-w-lg">
             Local and overseas landlords rely on our Dubai team for transparent
             reporting, rapid maintenance, and dependable rental returns.
-          </p>
+          </p> */}
         </div>
 
         {/* ---------- AUTO-ADVANCE GOLD PROGRESS TRACK ---------- */}
@@ -338,6 +338,8 @@ export default function Testimonials() {
           </button>
         </div>
       </div>
+            <div className="mt-12 md:mt-16 h-[1px] w-full bg-[#111111]/12" />
+
     </section>
   );
 }

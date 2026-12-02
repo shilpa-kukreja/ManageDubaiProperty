@@ -33,10 +33,10 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/#about" },
+  { label: "About", href: "/about" },
   { label: "Process", href: "/#process" },
   { label: "Services", href: "/#services" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
@@ -65,9 +65,9 @@ export default function Navbar() {
     <div
       className={`${playfair.variable} ${inter.variable} ${plusJakarta.variable}`}
     >
-      {/* FIXED ARCHITECTURAL HEADER */}
+      {/* STICKY ARCHITECTURAL HEADER — sits in flow, no overlap */}
       <header
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+        className={`sticky z-50 top-0 inset-x-0 transition-all duration-300 ${
           scrolled
             ? "bg-[#F7F5F0]/95 backdrop-blur-md border-b border-[#111111]/12 shadow-[0_12px_35px_-15px_rgba(0,0,0,0.12)]"
             : "bg-[#F7F5F0]/90 backdrop-blur-sm border-b border-[#111111]/10"

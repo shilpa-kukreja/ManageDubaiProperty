@@ -135,11 +135,15 @@ export default function ServicesSection() {
 
   return (
     <>
+
       <section
         id="services"
         ref={sectionRef}
         className={`${playfair.variable} ${inter.variable} ${plusJakarta.variable} relative w-full bg-[#F7F5F0] text-[#111111] py-16 md:py-24 overflow-hidden`}
       >
+                  <div className=" h-[1px] w-full bg-[#111111]/12 mb-10" />
+
+        
         {/* Subtle Architectural Hairline Grid matching AboutSection */}
         <div
           aria-hidden="true"
@@ -252,7 +256,7 @@ export default function ServicesSection() {
                       {service.tag}
                     </span>
 
-                    <span
+                    {/* <span
                       className={`font-[family-name:var(--font-playfair)] italic text-xl transition-colors duration-300 ${
                         isExpanded
                           ? "text-[#D4AF37]"
@@ -260,7 +264,7 @@ export default function ServicesSection() {
                       }`}
                     >
                       {service.id}
-                    </span>
+                    </span> */}
                   </div>
 
                   {/* Bottom Content Container */}

@@ -50,7 +50,7 @@ export default function SnaggingParallaxSection() {
     <>
       <section
         ref={sectionRef}
-        className={`${playfair.variable} ${inter.variable} ${plusJakarta.variable} relative w-full overflow-hidden py-24 md:py-32 flex items-center justify-center bg-[#0A0A0C] border-y border-[#D4AF37]/25`}
+        className={`${playfair.variable} ${inter.variable} ${plusJakarta.variable} relative w-full overflow-hidden py-12 md:py-16 flex items-center justify-center bg-[#0A0A0C] border-y border-[#D4AF37]/25`}
       >
         {/* ================= PARALLAX BACKGROUND ================= */}
         <div className="absolute inset-0 w-full h-full">
@@ -155,14 +155,14 @@ export default function SnaggingParallaxSection() {
             </div>
 
             {/* RERA Credential Pill */}
-            <div
+            {/* <div
               className={`mt-8 inline-flex items-center gap-2 text-[11px] font-[family-name:var(--font-plus-jakarta)] uppercase tracking-[0.18em] text-[#E6C77A]/85 transition-all duration-700 delay-400 ${
                 isVisible ? "opacity-100" : "opacity-0"
               }`}
             >
               <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
               <span>RERA Registered #1162 • 19+ Years in Dubai</span>
-            </div>
+            </div> */}
           </div>
         </div>
       </section>
