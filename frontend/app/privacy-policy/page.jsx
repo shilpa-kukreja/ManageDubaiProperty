@@ -45,7 +45,7 @@ export default function PrivacyPolicyPage() {
 
       {/* Main Content */}
       <section className="py-20 relative">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto px-6 lg:px-8">
           
           <div className={`${inter.className} space-y-8 text-[#4b5563] text-[15px] md:text-[16px] leading-[1.8]`}>
             

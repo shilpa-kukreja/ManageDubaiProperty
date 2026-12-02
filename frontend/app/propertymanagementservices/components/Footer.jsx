@@ -130,7 +130,7 @@ export default function Footer() {
                 <circle cx="14" cy="19" r="1.5" />
               </svg>
               <span className="font-[family-name:var(--font-playfair)] text-xl tracking-wide font-semibold mt-1">
-                Dubai Homes
+                Manage Dubai Property
               </span>
             </Link>
             <p
@@ -338,7 +338,7 @@ export default function Footer() {
         <div
           className={`${inter.className} pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-3 text-[12px] text-white/40`}
         >
-          <p>© {currentYear} Dubai Homes. All rights reserved.</p>
+          <p>© {currentYear} Manage Dubai Property. All rights reserved.</p>
           <p>Dubai, United Arab Emirates</p>
         </div>
       </div>

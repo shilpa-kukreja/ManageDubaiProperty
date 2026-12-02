@@ -83,7 +83,7 @@ export default function Navbar() {
               </svg>
             </div>
             <span className={`${FONT_HEADING} font-semibold text-[19px] text-[#111827] tracking-[-0.01em]`}>
-              Dubai<span className="text-[#b07e50]">Homes</span>
+              Manage<span className="text-[#b07e50]">Dubai</span>Property
             </span>
           </Link>
 
