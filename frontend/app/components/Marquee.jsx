@@ -39,7 +39,7 @@ export default function MarqueeSection() {
   return (
     <section
       aria-label="Dubai Property Management Highlights"
-      className={`${playfair.variable} ${inter.variable} ${plusJakarta.variable} relative w-full bg-[#F7F5F0] text-[#111111] py-10 md:py-14 border-y border-[#D4AF37]/30 overflow-hidden select-none`}
+      className={`${playfair.variable} ${inter.variable} ${plusJakarta.variable} relative w-full bg-[#F7F5F0] text-[#111111] py-6 md:py-8 border-y border-[#D4AF37]/30 overflow-hidden select-none`}
     >
       {/* Champagne Gold Ambient Glow */}
       <div
@@ -60,7 +60,7 @@ export default function MarqueeSection() {
 
       {/* Edge-Faded Kinetic Track Wrapper */}
       <div
-        className="relative z-10 space-y-4 md:space-y-6"
+        className="relative z-10 space-y-2 md:space-y-3"
         style={{
           maskImage:
             "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
@@ -69,7 +69,7 @@ export default function MarqueeSection() {
         }}
       >
         {/* ================= ROW 1: Editorial Serif Ribbon (Moves Left) ================= */}
-        <div className="group flex whitespace-nowrap overflow-hidden">
+        <div className="group flex whitespace-nowrap overflow-hidden pb-3 md:pb-4">
           <div className="flex w-max animate-marquee-left group-hover:[animation-play-state:paused] items-center">
             {[...ROW_ONE, ...ROW_ONE, ...ROW_ONE, ...ROW_ONE].map(
               (item, index) => (
@@ -78,7 +78,7 @@ export default function MarqueeSection() {
                   className="inline-flex items-center transition-transform duration-300 hover:scale-[1.03]"
                 >
                   <span
-                    className={`font-[family-name:var(--font-playfair)] text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight transition-colors duration-300 cursor-default ${
+                    className={`font-[family-name:var(--font-playfair)] text-2xl sm:text-4xl md:text-5xl font-normal tracking-tight leading-snug transition-colors duration-300 cursor-default ${
                       item.italic
                         ? "italic text-[#C59B27]"
                         : "text-[#111111] hover:text-[#C59B27]"
@@ -88,7 +88,7 @@ export default function MarqueeSection() {
                   </span>
 
                   {/* Architectural Gold Diamond Separator */}
-                  <span className="mx-6 sm:mx-10 inline-flex items-center justify-center w-2.5 h-2.5 rotate-45 border border-[#D4AF37] bg-[#D4AF37]/15" />
+                  <span className="mx-5 sm:mx-8 inline-flex items-center justify-center w-2 h-2 rotate-45 border border-[#D4AF37] bg-[#D4AF37]/15" />
                 </div>
               )
             )}
@@ -105,7 +105,7 @@ export default function MarqueeSection() {
                   className="inline-flex items-center group/item"
                 >
                   <span
-                    className="font-[family-name:var(--font-plus-jakarta)] text-2xl sm:text-4xl md:text-5xl font-bold uppercase tracking-[0.12em] transition-all duration-300 cursor-default text-transparent group-hover/item:text-[#111111]"
+                    className="font-[family-name:var(--font-plus-jakarta)] text-xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.12em] leading-none transition-all duration-300 cursor-default text-transparent group-hover/item:text-[#111111]"
                     style={{
                       WebkitTextStroke: "1.2px rgba(212, 175, 55, 0.65)",
                     }}
@@ -114,7 +114,7 @@ export default function MarqueeSection() {
                   </span>
 
                   {/* Micro Gold Pill Tag Separator */}
-                  <span className="mx-5 sm:mx-8 inline-flex items-center px-2.5 py-0.5 border border-[#D4AF37]/45 bg-[#D4AF37]/[0.1] font-[family-name:var(--font-plus-jakarta)] text-[10px] font-bold tracking-[0.2em] text-[#C59B27]">
+                  <span className="mx-4 sm:mx-7 inline-flex items-center px-2.5 py-0.5 border border-[#D4AF37]/45 bg-[#D4AF37]/[0.1] font-[family-name:var(--font-plus-jakarta)] text-[10px] font-bold tracking-[0.2em] text-[#C59B27]">
                     {item.badge}
                   </span>
                 </div>

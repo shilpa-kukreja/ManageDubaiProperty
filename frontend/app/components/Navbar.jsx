@@ -78,42 +78,117 @@ export default function Navbar() {
 
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <div className="flex h-[76px] items-center justify-between gap-4">
-            {/* ---- Brand Signature ---- */}
-            <Link href="/" className="flex items-center gap-3 group shrink-0">
-              <div className="w-9 h-9 bg-[#111112] border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] group-hover:bg-[#96683f] group-hover:text-white group-hover:border-[#96683f] transition-colors duration-300">
-                <svg
-                  width="18"
-                  height="20"
-                  viewBox="0 0 24 28"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M12 2L2 10V26H22V10L12 2Z"
-                    stroke="currentColor"
-                    strokeWidth="1.9"
-                    strokeLinecap="square"
-                  />
-                  <path
-                    d="M8 26V16H16V26"
-                    stroke="currentColor"
-                    strokeWidth="1.9"
-                    strokeLinecap="square"
-                  />
-                </svg>
-              </div>
+           {/* ---- Bespoke Luxury Animated Brand Signature ---- */}
+<Link
+  href="/"
+  aria-label="Manage Dubai Property Home"
+  className="flex items-center gap-3 group shrink-0 focus:outline-none"
+>
+  {/* Architectural Crest Badge */}
+  <div className="relative w-9 h-9 bg-[#111112] border border-[#D4AF37]/45 flex items-center justify-center text-[#E5C356] overflow-hidden shadow-[0_10px_24px_-8px_rgba(17,17,18,0.45)] transition-all duration-300 group-hover:border-[#E5C356] group-hover:shadow-[0_10px_28px_-6px_rgba(212,175,55,0.35)]">
+    {/* Subtle Inner Hairline Frame */}
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-[2px] border border-[#D4AF37]/20"
+    />
 
-              <div className="flex flex-col">
-                <span className="font-[family-name:var(--font-playfair)] font-semibold text-[18px] sm:text-[20px] leading-none text-[#111111] tracking-tight">
-                  Manage<span className="italic text-[#96683f]">Dubai</span>
-                  Property
-                </span>
-                <span className="font-[family-name:var(--font-plus-jakarta)] text-[9px] font-bold uppercase tracking-[0.22em] text-[#666666] mt-1">
-                  Private Asset Stewardship • RERA 1162
-                </span>
-              </div>
-            </Link>
+    {/* Continuous Diagonal Champagne Light Sweep */}
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-y-0 -left-full w-1/2 bg-gradient-to-r from-transparent via-[#E5C356]/35 to-transparent skew-x-[-24deg] animate-[maisonSweep_4.2s_cubic-bezier(0.22,1,0.36,1)_infinite]"
+    />
 
+    {/* Corner Architectural Tick Breathing Loop */}
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute top-0 right-0 w-2 h-2 border-t border-r border-[#E5C356]/70 animate-[maisonGlow_3.2s_ease-in-out_infinite]"
+    />
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute bottom-0 left-0 w-2 h-2 border-b border-l border-[#E5C356]/70 animate-[maisonGlow_3.2s_ease-in-out_1.6s_infinite]"
+    />
+
+    {/* Architectural Crest SVG */}
+    <svg
+      width="17"
+      height="19"
+      viewBox="0 0 24 28"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="relative z-10 animate-[maisonDrift_4.6s_ease-in-out_infinite]"
+    >
+      <path
+        d="M12 2.5L3 9.8V25.5H21V9.8L12 2.5Z"
+        stroke="currentColor"
+        strokeWidth="1.65"
+        strokeLinejoin="miter"
+      />
+      <path
+        d="M12 6.8L6.5 11.4V25.5"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        strokeOpacity="0.55"
+      />
+      <path
+        d="M9.5 25.5V16.5H14.5V25.5"
+        stroke="currentColor"
+        strokeWidth="1.65"
+      />
+      <line
+        x1="12"
+        y1="10.5"
+        x2="12"
+        y2="13.5"
+        stroke="#E5C356"
+        strokeWidth="1.5"
+        className="animate-[maisonGlow_3.2s_ease-in-out_infinite]"
+      />
+    </svg>
+  </div>
+
+  {/* Wordmark & RERA Credential */}
+  <div className="flex flex-col">
+    <span className="font-[family-name:var(--font-playfair)] font-semibold text-[16px] sm:text-[18px] leading-none text-[#111111] tracking-[-0.015em]">
+      Manage{" "}
+      <span className="italic font-medium bg-gradient-to-r from-[#B88B1E] via-[#E5C356] to-[#B88B1E] bg-[length:220%_auto] bg-clip-text text-transparent animate-[maisonGoldSheen_5s_linear_infinite]">
+        Dubai
+      </span>{" "}
+      Property
+    </span>
+
+    <div className="flex items-center gap-1.5 mt-1">
+      <span className="w-2.5 h-[1px] bg-[#D4AF37]" />
+      <span className="font-[family-name:var(--font-plus-jakarta)] text-[8px] font-bold uppercase tracking-[0.22em] text-[#5C5F66]">
+        Private Asset Stewardship • RERA 1162
+      </span>
+    </div>
+  </div>
+
+  <style
+    dangerouslySetInnerHTML={{
+      __html: `
+        @keyframes maisonSweep {
+          0% { left: -65%; opacity: 0; }
+          15% { opacity: 1; }
+          65% { left: 135%; opacity: 1; }
+          66%, 100% { left: 135%; opacity: 0; }
+        }
+        @keyframes maisonGlow {
+          0%, 100% { opacity: 0.35; }
+          50% { opacity: 1; }
+        }
+        @keyframes maisonDrift {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-1px); }
+        }
+        @keyframes maisonGoldSheen {
+          0% { background-position: 0% center; }
+          100% { background-position: 220% center; }
+        }
+      `,
+    }}
+  />
+</Link>
             {/* ---- Desktop Navigation ---- */}
             <nav aria-label="Primary" className="hidden lg:flex items-center gap-7">
               {NAV_LINKS.map((link) => {
