@@ -3,13 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Plus_Jakarta_Sans, Inter, Playfair_Display } from "next/font/google";
-import {
-  ShieldCheck,
-  ArrowUpRight,
-  KeyRound,
-  Sparkles,
-  Building2,
-} from "lucide-react";
+import { ArrowUpRight, KeyRound, Sparkles } from "lucide-react";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -49,7 +43,6 @@ function AnimatedCounter({
     const animate = (timestamp) => {
       if (!startTime) startTime = timestamp;
       const progress = Math.min((timestamp - startTime) / duration, 1);
-      // Cubic ease-out for luxury smooth deceleration
       const eased = 1 - Math.pow(1 - progress, 3);
       setCount(eased * target);
 
@@ -160,7 +153,7 @@ export default function AboutSection() {
         className="pointer-events-none absolute inset-0 opacity-[0.04]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #8A6236 1px, transparent 1px), linear-gradient(to bottom, #8A6236 1px, transparent 1px)",
+            "linear-gradient(to right, #D4AF37 1px, transparent 1px), linear-gradient(to bottom, #D4AF37 1px, transparent 1px)",
           backgroundSize: "64px 64px",
         }}
       />
@@ -176,15 +169,15 @@ export default function AboutSection() {
             }`}
           >
             <div className="inline-flex items-center gap-2.5 mb-4">
-              <span className="h-[1px] w-8 bg-[#96683f]" />
-              <span className="font-[family-name:var(--font-plus-jakarta)] text-[11px] font-bold tracking-[0.24em] uppercase text-[#96683f]">
+              <span className="h-[1px] w-8 bg-[#D4AF37]" />
+              <span className="font-[family-name:var(--font-plus-jakarta)] text-[11px] font-bold tracking-[0.24em] uppercase text-[#C59B27]">
                 About Us • RERA 1162
               </span>
             </div>
 
             <h2 className="font-[family-name:var(--font-playfair)] text-3xl sm:text-4xl lg:text-[2.85rem] font-medium leading-[1.1] tracking-tight text-[#111111] mb-4">
               Your Dubai Property,{" "}
-              <span className="italic text-[#96683f]">
+              <span className="italic text-[#C59B27]">
                 Run Like a Private Asset.
               </span>
             </h2>
@@ -213,7 +206,7 @@ export default function AboutSection() {
               </div>
 
               <div>
-                <div className="font-[family-name:var(--font-playfair)] text-2xl sm:text-3xl font-semibold text-[#96683f]">
+                <div className="font-[family-name:var(--font-playfair)] text-2xl sm:text-3xl font-semibold text-[#C59B27]">
                   <AnimatedCounter
                     target={119}
                     suffix="+"
@@ -245,18 +238,11 @@ export default function AboutSection() {
             <div className="flex flex-wrap items-center gap-4">
               <a
                 href="#contact"
-                className="group inline-flex items-center gap-2.5 bg-[#111111] hover:bg-[#96683f] text-white px-6 py-3.5 font-[family-name:var(--font-plus-jakarta)] text-xs font-semibold uppercase tracking-[0.18em] transition-colors duration-300"
+                className="group inline-flex items-center gap-2.5 bg-[#111111] hover:bg-[#D4AF37] text-white hover:text-black px-6 py-3.5 font-[family-name:var(--font-plus-jakarta)] text-xs font-bold uppercase tracking-[0.18em] transition-colors duration-300"
               >
                 <span>Get Free Assessment</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
-
-              {/* <a
-                href="#services"
-                className="font-[family-name:var(--font-plus-jakarta)] text-xs font-semibold uppercase tracking-[0.16em] text-[#111111] hover:text-[#96683f] underline underline-offset-4 transition-colors"
-              >
-                See All Services
-              </a> */}
             </div>
           </div>
 
@@ -281,10 +267,6 @@ export default function AboutSection() {
                 }}
               />
 
-              {/* Gold Corner Accents */}
-              {/* <span className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-[#D4AF37]" />
-              <span className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-[#D4AF37]" /> */}
-
               <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
                 {/* Architectural Photo Frame (5 Cols) */}
                 <div className="md:col-span-5 relative min-h-[240px] md:min-h-[345px] overflow-hidden bg-[#1B1B1D] group">
@@ -296,24 +278,6 @@ export default function AboutSection() {
                     sizes="(max-width: 768px) 100vw, 30vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-
-                  {/* <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-black/65 backdrop-blur-md border border-white/15 px-2.5 py-1 text-[10px] font-[family-name:var(--font-plus-jakarta)] uppercase tracking-[0.16em] text-[#E6C77A]">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
-                    <span>RERA Reg. 1162</span>
-                  </div> */}
-
-                  {/* Floating Mini Experience Counter inside Photo */}
-                  {/* <div className="absolute bottom-3 left-3 right-3 bg-black/65 backdrop-blur-md border border-white/10 p-3">
-                    <div className="flex items-center justify-between">
-                      <span className="font-[family-name:var(--font-plus-jakarta)] text-[10px] uppercase tracking-[0.18em] text-[#E6C77A]">
-                        Prime Coverage
-                      </span>
-                      <Building2 className="w-3.5 h-3.5 text-[#D4AF37]" />
-                    </div>
-                    <p className="font-[family-name:var(--font-playfair)] text-sm text-white mt-1">
-                      Downtown • Marina • Palm • Business Bay
-                    </p>
-                  </div> */}
                 </div>
 
                 {/* Interactive "Owner Stewardship Pass" (7 Cols) */}

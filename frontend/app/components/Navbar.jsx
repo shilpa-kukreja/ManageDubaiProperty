@@ -3,26 +3,57 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Playfair_Display, Inter, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  ArrowUpRight,
+  Menu,
+  X,
+  ShieldCheck,
+  MessageSquare,
+  PhoneCall,
+} from "lucide-react";
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-playfair",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-inter",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-plus-jakarta",
+});
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
+  { label: "About", href: "/#about" },
+  { label: "Process", href: "/#process" },
   { label: "Services", href: "/#services" },
-  // { label: "Properties", href: "/#properties" },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact", href: "/#contact" },
 ];
-
-const FONT_HEADING = "[font-family:var(--font-inter),system-ui,sans-serif]";
-const FONT_BODY = "[font-family:var(--font-inter),system-ui,sans-serif]";
-
-const SHADOW_PREMIUM = "[box-shadow:0_4px_20px_rgba(176,126,80,0.08)]";
-const EASE = "ease-[cubic-bezier(0.25,1,0.5,1)]";
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
-  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 24);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Lock body scroll when mobile drawer is open
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
@@ -31,20 +62,28 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <>
-      {/* 👈 1. Full-width fixed header with white background */}
-      <header className="fixed top-0 inset-x-0 z-50 bg-white border-b border-[#e5e7eb] ${SHADOW_PREMIUM}">
-        
-        {/* 👈 2. max-w-7xl container to align content with the rest of the site */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex h-[72px] items-center justify-between">
-            
-            {/* ---- Logo ---- */}
-            <Link href="/" className="flex items-center gap-2 group shrink-0">
-              <div className="text-[#b07e50] group-hover:text-[#96683f] transition-colors duration-300">
+    <div
+      className={`${playfair.variable} ${inter.variable} ${plusJakarta.variable}`}
+    >
+      {/* FIXED ARCHITECTURAL HEADER */}
+      <header
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? "bg-[#F7F5F0]/95 backdrop-blur-md border-b border-[#111111]/12 shadow-[0_12px_35px_-15px_rgba(0,0,0,0.12)]"
+            : "bg-[#F7F5F0]/90 backdrop-blur-sm border-b border-[#111111]/10"
+        }`}
+      >
+        {/* Top Champagne Gold Accent Hairline */}
+        <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#96683f] to-transparent opacity-70" />
+
+        <div className="max-w-7xl mx-auto px-6 md:px-10">
+          <div className="flex h-[76px] items-center justify-between gap-4">
+            {/* ---- Brand Signature ---- */}
+            <Link href="/" className="flex items-center gap-3 group shrink-0">
+              <div className="w-9 h-9 bg-[#111112] border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] group-hover:bg-[#96683f] group-hover:text-white group-hover:border-[#96683f] transition-colors duration-300">
                 <svg
-                  width="28"
-                  height="32"
+                  width="18"
+                  height="20"
                   viewBox="0 0 24 28"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
@@ -52,83 +91,93 @@ export default function Navbar() {
                   <path
                     d="M12 2L2 10V26H22V10L12 2Z"
                     stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                    strokeWidth="1.9"
+                    strokeLinecap="square"
                   />
                   <path
                     d="M8 26V16H16V26"
                     stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                    strokeWidth="1.9"
+                    strokeLinecap="square"
                   />
                 </svg>
               </div>
-              <span
-                className={`${FONT_HEADING} font-semibold text-[19px] text-[#111827] tracking-[-0.01em]`}
-              >
-                Manage<span className="text-[#b07e50]">Dubai</span>Property
-              </span>
+
+              <div className="flex flex-col">
+                <span className="font-[family-name:var(--font-playfair)] font-semibold text-[18px] sm:text-[20px] leading-none text-[#111111] tracking-tight">
+                  Manage<span className="italic text-[#96683f]">Dubai</span>
+                  Property
+                </span>
+                <span className="font-[family-name:var(--font-plus-jakarta)] text-[9px] font-bold uppercase tracking-[0.22em] text-[#666666] mt-1">
+                  Private Asset Stewardship • RERA 1162
+                </span>
+              </div>
             </Link>
 
-            {/* ---- Desktop Nav ---- */}
-            <ul className="hidden lg:flex items-center gap-2">
+            {/* ---- Desktop Navigation ---- */}
+            <nav aria-label="Primary" className="hidden lg:flex items-center gap-7">
               {NAV_LINKS.map((link) => {
-                const active = pathname === link.href;
+                const isActive =
+                  pathname === link.href ||
+                  (link.href === "/" && pathname === "/");
                 return (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className={`relative px-4 py-2 rounded-lg ${FONT_BODY} text-[14px] font-bold transition-colors duration-300 ${
-                        active
-                          ? "text-[#96683f] bg-[#faf7f3]"
-                          : "text-[#4b5563] hover:text-[#96683f] hover:bg-[#faf7f3]"
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`group relative py-2 font-[family-name:var(--font-plus-jakarta)] text-[11px] font-bold uppercase tracking-[0.18em] transition-colors duration-300 ${
+                      isActive
+                        ? "text-[#96683f]"
+                        : "text-[#111111]/75 hover:text-[#96683f]"
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    <span
+                      className={`absolute bottom-0 left-0 h-[1.5px] bg-[#96683f] transition-all duration-300 ${
+                        isActive ? "w-full" : "w-0 group-hover:w-full"
                       }`}
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
+                    />
+                  </Link>
                 );
               })}
-            </ul>
+            </nav>
 
-            {/* ---- Desktop CTA ---- */}
+            {/* ---- Desktop Actions ---- */}
             <div className="hidden lg:flex items-center gap-3 shrink-0">
-              <Link
-                href="/contact"
-                className={`${FONT_BODY} inline-flex items-center justify-center h-[42px] px-5 rounded-lg bg-[#b07e50] text-white text-[14px] font-semibold hover:bg-[#96683f] transition-colors duration-300`}
+              <a
+                href="https://wa.me/971555099157?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20Dubai%20property%20management."
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat on WhatsApp"
+                className="inline-flex items-center justify-center h-[42px] px-3.5 border border-[#111111]/15 bg-white/70 hover:border-[#96683f] text-[#111111] hover:text-[#96683f] font-[family-name:var(--font-plus-jakarta)] text-[11px] font-semibold uppercase tracking-[0.14em] gap-2 transition-colors duration-300"
               >
-                Book a Consultation
+                <MessageSquare className="w-3.5 h-3.5 text-[#96683f]" />
+                <span>WhatsApp</span>
+              </a>
+
+              <Link
+                href="/#contact"
+                className="group inline-flex items-center justify-center gap-2 h-[42px] px-5 bg-[#111112] hover:bg-[#96683f] text-white font-[family-name:var(--font-plus-jakarta)] text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors duration-300"
+              >
+                <span>Free Assessment</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF37] group-hover:text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
 
-            {/* ---- Mobile Toggle ---- */}
+            {/* ---- Mobile Menu Button ---- */}
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#faf7f3] text-[#b07e50] hover:bg-[#f0e7dc] transition-colors duration-300"
               aria-label="Open menu"
+              aria-expanded={mobileOpen}
+              className="lg:hidden inline-flex h-10 w-10 items-center justify-center border border-[#111111]/15 bg-white text-[#111111] hover:border-[#96683f] hover:text-[#96683f] transition-colors duration-300 cursor-pointer"
             >
-              <svg
-                className="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth="2.5"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              </svg>
+              <Menu className="h-5 w-5" />
             </button>
           </div>
         </div>
       </header>
 
-      {/* ============ MOBILE DRAWER ============ */}
+      {/* ============ MOBILE OBSIDIAN CONCIERGE DRAWER ============ */}
       <div
         className={`fixed inset-0 z-[60] lg:hidden transition-opacity duration-300 ${
           mobileOpen
@@ -138,110 +187,106 @@ export default function Navbar() {
       >
         {/* Backdrop */}
         <div
-          className="absolute inset-0 bg-[#111827]/40 backdrop-blur-sm"
+          className="absolute inset-0 bg-black/70 backdrop-blur-sm"
           onClick={() => setMobileOpen(false)}
         />
 
-        {/* Panel */}
+        {/* Dark Architectural Panel matching Process & CTA sections */}
         <aside
-          className={`absolute right-0 top-0 h-full w-[85%] max-w-sm bg-white [box-shadow:0_25px_50px_-12px_rgba(0,0,0,0.25)] flex flex-col transition-transform duration-500 ${EASE} will-change-transform ${
-            mobileOpen
-              ? "[transform:translate3d(0,0,0)]"
-              : "[transform:translate3d(100%,0,0)]"
+          className={`absolute right-0 top-0 h-full w-[86%] max-w-sm bg-[#0E0E10] text-white border-l border-[#D4AF37]/25 shadow-2xl flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] will-change-transform ${
+            mobileOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
+          {/* Corner Gold Accent */}
+          <span className="pointer-events-none absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-[#D4AF37]" />
+
           {/* Drawer Header */}
-          <div className="flex items-center justify-between px-6 h-[72px] border-b border-[#f3f4f6]">
+          <div className="flex items-center justify-between px-6 h-[76px] border-b border-white/10">
             <Link
               href="/"
-              className="flex items-center gap-2"
               onClick={() => setMobileOpen(false)}
+              className="flex flex-col"
             >
-              <div className="text-[#b07e50]">
-                <svg
-                  width="24"
-                  height="28"
-                  viewBox="0 0 24 28"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M12 2L2 10V26H22V10L12 2Z"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M8 26V16H16V26"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
-              <span
-                className={`${FONT_HEADING} font-semibold text-[17px] text-[#111827] tracking-[-0.01em]`}
-              >
-                Manage<span className="text-[#b07e50]">Dubai</span>Property
+              <span className="font-[family-name:var(--font-playfair)] font-semibold text-[18px] text-white leading-none">
+                Manage<span className="italic text-[#D4AF37]">Dubai</span>
+                Property
+              </span>
+              <span className="font-[family-name:var(--font-plus-jakarta)] text-[9px] font-bold uppercase tracking-[0.2em] text-[#D4AF37]/80 mt-1">
+                RERA Registered #1162
               </span>
             </Link>
+
             <button
+              type="button"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#faf7f3] text-[#b07e50] hover:bg-[#f0e7dc] transition-colors duration-300"
               aria-label="Close menu"
+              className="inline-flex h-10 w-10 items-center justify-center border border-white/15 bg-white/[0.04] text-white hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors cursor-pointer"
             >
-              <svg
-                className="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth="2.5"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
+              <X className="h-5 w-5" />
             </button>
           </div>
 
           {/* Drawer Links */}
-          <ul className="flex-1 overflow-y-auto px-4 py-6 space-y-1">
-            {NAV_LINKS.map((link) => {
-              const active = pathname === link.href;
-              return (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={`flex items-center justify-between rounded-lg px-4 py-3.5 ${FONT_BODY} text-[15px] font-medium transition-colors duration-300 ${
-                      active
-                        ? "bg-[#faf7f3] text-[#96683f]"
-                        : "text-[#4b5563] hover:bg-[#faf7f3] hover:text-[#96683f]"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              );
-            })}
+          <ul className="flex-1 overflow-y-auto px-6 py-8 space-y-2">
+            {NAV_LINKS.map((link, index) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="group flex items-center justify-between py-3.5 border-b border-white/10 hover:border-[#D4AF37]/60 transition-colors"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <span className="font-[family-name:var(--font-playfair)] italic text-sm text-[#D4AF37]">
+                      0{index + 1}
+                    </span>
+                    <span className="font-[family-name:var(--font-playfair)] text-xl text-white group-hover:text-[#D4AF37] transition-colors">
+                      {link.label}
+                    </span>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-white/40 group-hover:text-[#D4AF37] transition-colors" />
+                </Link>
+              </li>
+            ))}
           </ul>
 
-          {/* Drawer Footer CTA */}
-          <div className="border-t border-[#f3f4f6] p-6">
+          {/* Drawer Footer Concierge Actions */}
+          <div className="border-t border-white/10 p-6 bg-[#141417] space-y-3">
+            <div className="flex items-center gap-2 text-[10px] font-[family-name:var(--font-plus-jakarta)] uppercase tracking-[0.18em] text-white/55 mb-1">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <span>Dubai Owner Desk • Direct Access</span>
+            </div>
+
             <Link
-              href="/contact"
+              href="/#contact"
               onClick={() => setMobileOpen(false)}
-              className={`${FONT_BODY} flex items-center justify-center h-[50px] w-full rounded-lg bg-[#b07e50] text-white text-[14px] font-semibold hover:bg-[#96683f] transition-colors duration-300`}
+              className="flex items-center justify-center gap-2 h-[48px] w-full bg-[#D4AF37] hover:bg-[#E5C356] text-black font-[family-name:var(--font-plus-jakarta)] text-xs font-bold uppercase tracking-[0.16em] transition-colors"
             >
-              Book a Consultation
+              <span>Get Free Assessment</span>
+              <ArrowUpRight className="w-4 h-4" />
             </Link>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <a
+                href="https://wa.me/971555099157?text=Hello%2C%20I%20would%20like%20a%20property%20management%20consultation."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1.5 h-[42px] border border-white/15 bg-white/[0.03] hover:border-[#D4AF37]/50 text-white font-[family-name:var(--font-plus-jakarta)] text-[11px] font-semibold uppercase tracking-wider transition-colors"
+              >
+                <MessageSquare className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <span>WhatsApp</span>
+              </a>
+
+              <a
+                href="tel:+971555099157"
+                className="flex items-center justify-center gap-1.5 h-[42px] border border-white/15 bg-white/[0.03] hover:border-[#D4AF37]/50 text-white font-[family-name:var(--font-plus-jakarta)] text-[11px] font-semibold uppercase tracking-wider transition-colors"
+              >
+                <PhoneCall className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <span>Call Desk</span>
+              </a>
+            </div>
           </div>
         </aside>
       </div>
-    </>
+    </div>
   );
 }
