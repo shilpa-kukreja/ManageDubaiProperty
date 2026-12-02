@@ -135,16 +135,14 @@ export default function ServicesSection() {
 
   return (
     <>
-
       <section
         id="services"
         ref={sectionRef}
         className={`${playfair.variable} ${inter.variable} ${plusJakarta.variable} relative w-full bg-[#F7F5F0] text-[#111111] py-16 md:py-24 overflow-hidden`}
       >
-                  <div className=" h-[1px] w-full bg-[#111111]/12 mb-10" />
+        <div className="h-[1px] w-full bg-[#111111]/12 mb-10" />
 
-        
-        {/* Subtle Architectural Hairline Grid matching AboutSection */}
+        {/* Subtle Architectural Hairline Grid */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.04]"
@@ -225,9 +223,9 @@ export default function ServicesSection() {
                     />
                   </div>
 
-                  {/* Base Vignette Overlay */}
+                  {/* Lightened Base Vignette — only enough for text legibility */}
                   <div
-                    className={`absolute inset-0 bg-gradient-to-t from-[#0A0A0C]/95 via-[#0A0A0C]/45 to-black/25 z-10 transition-opacity duration-500 ${
+                    className={`absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent z-10 transition-opacity duration-500 ${
                       isExpanded ? "opacity-0" : "group-hover:opacity-0"
                     }`}
                   />
@@ -250,25 +248,8 @@ export default function ServicesSection() {
                     }`}
                   />
 
-                  {/* Top Metadata Bar */}
-                  <div className="relative z-20 p-6 flex items-center justify-between">
-                    <span className="font-[family-name:var(--font-plus-jakarta)] text-[10px] font-bold uppercase tracking-[0.2em] text-[#E6C77A] bg-black/55 backdrop-blur-md border border-white/15 px-2.5 py-1">
-                      {service.tag}
-                    </span>
-
-                    {/* <span
-                      className={`font-[family-name:var(--font-playfair)] italic text-xl transition-colors duration-300 ${
-                        isExpanded
-                          ? "text-[#D4AF37]"
-                          : "text-white/45 group-hover:text-[#D4AF37]"
-                      }`}
-                    >
-                      {service.id}
-                    </span> */}
-                  </div>
-
                   {/* Bottom Content Container */}
-                  <div className="relative z-20 p-6 w-full flex flex-col justify-end">
+                  <div className="relative z-20 p-6 w-full flex flex-col justify-end mt-auto">
                     {/* Icon Badge */}
                     <div
                       className={`w-10 h-10 flex items-center justify-center border mb-4 transition-all duration-500 ${
