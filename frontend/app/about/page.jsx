@@ -5,7 +5,8 @@ import WhoWeAre from "./components/WhoWeAre";
 import CoreValues from "./components/CoreValues";
 import OurStory from "./components/OurStory";
 import CTA from "./components/CTA"
-import WhyChooseUs from "./components/WhyChooseUs"
+import WhyChooseUs from "./components/WhyChooseUs";
+import Stats from "./components/Stats";
 
 export const metadata = {
   title: "About Us — Dubai Homes",
@@ -18,7 +19,9 @@ export default function AboutPage() {
       <Navbar />
       <main className="min-h-screen bg-[#ffffff]">
         <AboutBanner />
+      
         <OurStory />
+          <Stats/>
         <CoreValues />
         <WhyChooseUs/>
       </main>

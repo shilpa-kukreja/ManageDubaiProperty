@@ -11,6 +11,7 @@ import FAQSection from "./components/FAQSection";
 import Footer from "./components/Footer";
 import ImageSection from "./components/ImageSection";
 import About from "./components/About";
+import Marquee from "./components/Marquee";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
 
       <Services />
       <HowItWorks />
+      <Marquee/>
       <WhyChooseUs />
       {/* <WhatsIncluded /> */}
 

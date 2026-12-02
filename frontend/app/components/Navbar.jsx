@@ -16,37 +16,11 @@ const FONT_HEADING = "[font-family:var(--font-inter),system-ui,sans-serif]";
 const FONT_BODY = "[font-family:var(--font-inter),system-ui,sans-serif]";
 
 const SHADOW_PREMIUM = "[box-shadow:0_4px_20px_rgba(176,126,80,0.08)]";
-
 const EASE = "ease-[cubic-bezier(0.25,1,0.5,1)]";
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
-
-  const isHome = pathname === "/";
-
-  // On non-home pages the navbar should always be full-width (no floating pill).
-  // On the home page it floats until the user scrolls, then snaps full-width.
-  const fullWidth = !isHome || scrolled;
-
-  // rAF-throttled scroll listener
-  useEffect(() => {
-    let raf = 0;
-    const onScroll = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        setScrolled(window.scrollY > 20);
-        raf = 0;
-      });
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
 
   // Lock body scroll when mobile menu is open
   useEffect(() => {
@@ -58,103 +32,99 @@ export default function Navbar() {
 
   return (
     <>
-      <header
-        className={`fixed top-0 inset-x-0 z-50 flex justify-center transition-[padding] duration-500 ${EASE} ${
-          fullWidth ? "pt-0" : "pt-4 sm:pt-6 px-4"
-        }`}
-      >
-        <div
-          className={`relative flex h-[72px] w-full items-center justify-between transition-[border-radius,box-shadow,background-color,border-color,padding] duration-500 ${EASE} will-change-[border-radius,box-shadow] ${
-            fullWidth
-              ? `rounded-none border-b border-[#e5e7eb] bg-white/95 backdrop-blur-xl px-4 sm:px-80 ${SHADOW_PREMIUM}`
-              : `max-w-7xl rounded-md border border-[#f0e7dc] bg-white px-4 sm:px-6 ${SHADOW_PREMIUM}`
-          }`}
-        >
-          {/* ---- Logo ---- */}
-          <Link href="/" className="flex items-center gap-2 group shrink-0">
-            <div className="text-[#b07e50] group-hover:text-[#96683f] transition-colors duration-300">
+      {/* 👈 1. Full-width fixed header with white background */}
+      <header className="fixed top-0 inset-x-0 z-50 bg-white border-b border-[#e5e7eb] ${SHADOW_PREMIUM}">
+        
+        {/* 👈 2. max-w-7xl container to align content with the rest of the site */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex h-[72px] items-center justify-between">
+            
+            {/* ---- Logo ---- */}
+            <Link href="/" className="flex items-center gap-2 group shrink-0">
+              <div className="text-[#b07e50] group-hover:text-[#96683f] transition-colors duration-300">
+                <svg
+                  width="28"
+                  height="32"
+                  viewBox="0 0 24 28"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M12 2L2 10V26H22V10L12 2Z"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M8 26V16H16V26"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+              <span
+                className={`${FONT_HEADING} font-semibold text-[19px] text-[#111827] tracking-[-0.01em]`}
+              >
+                Manage<span className="text-[#b07e50]">Dubai</span>Property
+              </span>
+            </Link>
+
+            {/* ---- Desktop Nav ---- */}
+            <ul className="hidden lg:flex items-center gap-2">
+              {NAV_LINKS.map((link) => {
+                const active = pathname === link.href;
+                return (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className={`relative px-4 py-2 rounded-lg ${FONT_BODY} text-[14px] font-bold transition-colors duration-300 ${
+                        active
+                          ? "text-[#96683f] bg-[#faf7f3]"
+                          : "text-[#4b5563] hover:text-[#96683f] hover:bg-[#faf7f3]"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+
+            {/* ---- Desktop CTA ---- */}
+            <div className="hidden lg:flex items-center gap-3 shrink-0">
+              <Link
+                href="/contact"
+                className={`${FONT_BODY} inline-flex items-center justify-center h-[42px] px-5 rounded-lg bg-[#b07e50] text-white text-[14px] font-semibold hover:bg-[#96683f] transition-colors duration-300`}
+              >
+                Book a Consultation
+              </Link>
+            </div>
+
+            {/* ---- Mobile Toggle ---- */}
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#faf7f3] text-[#b07e50] hover:bg-[#f0e7dc] transition-colors duration-300"
+              aria-label="Open menu"
+            >
               <svg
-                width="28"
-                height="32"
-                viewBox="0 0 24 28"
+                className="h-5 w-5"
                 fill="none"
-                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth="2.5"
               >
                 <path
-                  d="M12 2L2 10V26H22V10L12 2Z"
-                  stroke="currentColor"
-                  strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                />
-                <path
-                  d="M8 26V16H16V26"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+                  d="M4 6h16M4 12h16M4 18h16"
                 />
               </svg>
-            </div>
-            <span
-              className={`${FONT_HEADING} font-semibold text-[19px] text-[#111827] tracking-[-0.01em]`}
-            >
-              Manage<span className="text-[#b07e50]">Dubai</span>Property
-            </span>
-          </Link>
-
-          {/* ---- Desktop Nav ---- */}
-          <ul className="hidden lg:flex items-center gap-1">
-            {NAV_LINKS.map((link) => {
-              const active = pathname === link.href;
-              return (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className={`relative px-4 py-2 rounded-lg ${FONT_BODY} text-[14px] font-bold transition-colors duration-300 ${
-                      active
-                        ? "text-[#96683f] bg-[#faf7f3]"
-                        : "text-[#4b5563] hover:text-[#96683f] hover:bg-[#faf7f3]"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-
-          {/* ---- Desktop CTA (flat) ---- */}
-          <div className="hidden lg:flex items-center gap-3 shrink-0">
-            <Link
-              href="/contact"
-              className={`${FONT_BODY} inline-flex items-center justify-center h-[42px] px-5 rounded-lg bg-[#b07e50] text-white text-[14px] font-semibold hover:bg-[#96683f] transition-colors duration-300`}
-            >
-              Book a Consultation
-            </Link>
+            </button>
           </div>
-
-          {/* ---- Mobile Toggle ---- */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen(true)}
-            className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#faf7f3] text-[#b07e50] hover:bg-[#f0e7dc] transition-colors duration-300"
-            aria-label="Open menu"
-          >
-            <svg
-              className="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth="2.5"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            </svg>
-          </button>
         </div>
       </header>
 
@@ -214,7 +184,7 @@ export default function Navbar() {
               <span
                 className={`${FONT_HEADING} font-semibold text-[17px] text-[#111827] tracking-[-0.01em]`}
               >
-                Dubai<span className="text-[#b07e50]">Homes</span>
+                Manage<span className="text-[#b07e50]">Dubai</span>Property
               </span>
             </Link>
             <button
