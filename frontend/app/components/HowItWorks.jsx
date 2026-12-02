@@ -1,205 +1,372 @@
-
 "use client";
 
 import Image from "next/image";
-import { Playfair_Display, Inter } from "next/font/google";
-import { useState, useEffect } from "react";
+import { Playfair_Display, Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { useState, useEffect, useRef } from "react";
+import {
+  ArrowRight,
+  ArrowLeft,
+  CheckCircle2,
+  Clock,
+  Sparkles,
+} from "lucide-react";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-playfair"
+  variable: "--font-playfair",
 });
 
 const inter = Inter({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
-  variable: "--font-inter"
+  variable: "--font-inter",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-plus-jakarta",
 });
 
 const PROCESS_STEPS = [
   {
     step: "01",
+    shortTitle: "Consultation",
     title: "Initial Consultation",
+    timeline: "Day 1 • Free Strategy Call",
+    deliverable: "Custom Rental Yield & Management Roadmap",
     description:
-      "We begin by understanding your property, management requirements and expectations. Whether you live in Dubai, our team helps you identify the right management approach for your property.",
+      "We begin by understanding your property, management requirements, and expectations. Whether you live in Dubai or overseas, our team tailors the ideal management plan for your asset.",
     image: "/process/11.jpg",
   },
   {
     step: "02",
+    shortTitle: "Assessment",
     title: "Property Assessment",
+    timeline: "Day 2–3 • On-Site Audit",
+    deliverable: "HD Condition Report & Market Valuation",
     description:
-      "Our team evaluates your property's location, condition and overall requirements to understand its management needs and identify areas that require attention.",
+      "Our ground specialists evaluate your property's location, condition, and readiness—benchmarking rental value and identifying any touch-ups needed to command top market rent.",
     image: "/process/12.jpg",
   },
   {
     step: "03",
+    shortTitle: "Tenant Placement",
     title: "Tenant Management",
+    timeline: "Week 1–2 • Verified Leasing",
+    deliverable: "KYC Screening, Lease & Ejari Registration",
     description:
-      "We assist with tenant sourcing, enquiries, screening and tenancy coordination to help ensure a smooth and professional rental experience for property owners.",
+      "We handle premium listing exposure across Bayut, Property Finder & Dubizzle, viewings, strict tenant screening, and complete Ejari/DLD tenancy documentation.",
     image: "/process/13.jpg",
   },
   {
     step: "04",
+    shortTitle: "Rent Collection",
     title: "Rent Collection",
+    timeline: "Scheduled • Zero-Stress Payouts",
+    deliverable: "Direct Bank Transfers & Monthly Statements",
     description:
-      "We coordinate rental payments, monitor collection schedules and provide clear financial updates, helping you stay informed about your property's rental income wherever you are.",
+      "We coordinate rental cheques and transfers, monitor collection schedules, and deliver transparent monthly financial statements—wherever you are in the world.",
     image: "/process/14.avif",
   },
   {
     step: "05",
+    shortTitle: "Maintenance",
     title: "Maintenance & Inspections",
+    timeline: "24/7 • Proactive Care",
+    deliverable: "Time-Stamped Inspection Photos & Vetted Repairs",
     description:
-      "We coordinate property maintenance, arrange necessary repairs and conduct regular inspections to help keep your Dubai property in excellent condition.",
+      "We coordinate rapid-response repairs, preventive AC & engineering checks, and periodic inspections so your Dubai property stays in pristine condition.",
     image: "/process/15.jpg",
   },
   {
     step: "06",
+    shortTitle: "Ongoing Care",
     title: "Ongoing Property Management",
+    timeline: "365 Days • Complete Stewardship",
+    deliverable: "Dedicated Local Manager & Renewal Strategy",
     description:
-      "Our team takes care of day-to-day property management, tenant communication, rental coordination and ongoing property care, keeping you updated while we manage your property locally.",
+      "From day-to-day tenant communication to timely lease renewals and asset oversight, our local team protects your property and maximizes long-term returns.",
     image: "/process/16.jpg",
   },
 ];
 
 export default function ProcessSection() {
   const [isVisible, setIsVisible] = useState(false);
-  const [sectionElement, setSectionElement] = useState(null);
   const [activeStep, setActiveStep] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const sectionRef = useRef(null);
 
-  const sectionRef = (node) => {
-    if (node) setSectionElement(node);
-  };
-
-  // Intersection Observer for reveal animation
   useEffect(() => {
-    if (!sectionElement) return;
+    const node = sectionRef.current;
+    if (!node) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) setIsVisible(true);
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(node);
+        }
       },
-      { threshold: 0.1 }
+      { threshold: 0.15 }
     );
 
-    observer.observe(sectionElement);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
-    return () => observer.unobserve(sectionElement);
-  }, [sectionElement]);
-
-  // Auto-play logic
+  // Smooth auto-advance every 4.5s (pauses on hover so user can read)
   useEffect(() => {
-    // Only auto-play if the section is visible
-    if (!isVisible) return;
+    if (!isVisible || isPaused) return;
 
     const timer = setInterval(() => {
       setActiveStep((prev) => (prev + 1) % PROCESS_STEPS.length);
-    }, 2000);
+    }, 4500);
 
     return () => clearInterval(timer);
-  }, [isVisible, activeStep]);
+  }, [isVisible, isPaused, activeStep]);
+
+  const handlePrev = () => {
+    setActiveStep((prev) =>
+      prev === 0 ? PROCESS_STEPS.length - 1 : prev - 1
+    );
+  };
+
+  const handleNext = () => {
+    setActiveStep((prev) => (prev + 1) % PROCESS_STEPS.length);
+  };
+
+  const current = PROCESS_STEPS[activeStep];
 
   return (
     <section
+      id="process"
       ref={sectionRef}
-      className={`${playfair.variable} ${inter.variable} relative w-full bg-white py-9 md:py-20 overflow-hidden`}
+      className={`${playfair.variable} ${inter.variable} ${plusJakarta.variable} relative w-full bg-[#0D0D0F] text-white py-12 md:py-16 overflow-hidden`}
     >
+      {/* Subtle Champagne Gold Ambient Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-1/4 w-[460px] h-[460px] rounded-full bg-[#D4AF37]/[0.06] blur-[130px]"
+      />
+
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10">
-
-        {/* Section Header */}
-        <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-gray-200 pb-8">
+        {/* ---------- COMPACT EDITORIAL HEADER ---------- */}
+        <div
+          className={`flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 transition-all duration-700 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          }`}
+        >
           <div>
-                          <span className="h-[1px] w-8 bg-[#96683f]" />
+            <div className="inline-flex items-center gap-3 mb-3">
+              <span className="h-[1px] w-8 bg-[#D4AF37]" />
+              <span className="font-[family-name:var(--font-plus-jakarta)] text-[11px] font-bold tracking-[0.25em] uppercase text-[#D4AF37]">
+                Seamless 6-Stage Journey
+              </span>
+            </div>
 
-            <span className="font-[family-name:var(--font-inter)] text-[11px] font-bold tracking-[0.25em] uppercase text-[#96683f] mb-3 block">
-              Our Property Management Process
-            </span>
-
-            <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl lg:text-[3.5rem] font-medium text-[#111827] leading-[1.1] tracking-tight">
-              How Our Dubai Property Management Process Works
+            <h2 className="font-[family-name:var(--font-playfair)] text-3xl sm:text-4xl lg:text-[3rem] font-normal text-white leading-[1.1] tracking-tight">
+              How We Manage Your{" "}
+              <span className="italic text-[#D4AF37]">Dubai Asset.</span>
             </h2>
           </div>
 
-          <p className="font-[family-name:var(--font-inter)] text-gray-500 text-[15px] max-w-md leading-relaxed">
-            From the initial consultation to ongoing property care, we make
-            managing your Dubai property simple and hassle-free, whether
-            you live locally or anywhere around the world.
+          <p className="font-[family-name:var(--font-inter)] text-white/60 text-sm sm:text-[15px] max-w-md leading-relaxed">
+            A transparent, end-to-end stewardship framework built for effortless
+            ownership—whether you reside in Dubai or anywhere in the world.
           </p>
         </div>
 
-        {/* Immersive Image Viewer */}
+        {/* ---------- INTERACTIVE 6-STAGE ARCHITECTURAL STEP RAIL ---------- */}
         <div
-          className={`relative w-full h-[500px] md:h-[550px] rounded-sm overflow-hidden shadow-2xl group transition-all duration-1000 ${
-            isVisible
-              ? "opacity-100 translate-y-0"
-              : "opacity-0 translate-y-12"
+          className={`grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-6 transition-all duration-700 delay-100 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
+          {PROCESS_STEPS.map((item, idx) => {
+            const isActive = idx === activeStep;
+            return (
+              <button
+                key={item.step}
+                type="button"
+                onClick={() => setActiveStep(idx)}
+                className={`group relative text-left px-3.5 py-3 border transition-all duration-300 cursor-pointer overflow-hidden ${
+                  isActive
+                    ? "bg-white/[0.08] border-[#D4AF37]"
+                    : "bg-white/[0.02] border-white/10 hover:border-white/25 hover:bg-white/[0.04]"
+                }`}
+              >
+                {/* Top Active Gold Indicator Line */}
+                <span
+                  className={`absolute top-0 left-0 h-[2px] bg-[#D4AF37] transition-all duration-500 ${
+                    isActive ? "w-full" : "w-0 group-hover:w-1/3"
+                  }`}
+                />
 
-          {/* Image Backgrounds */}
-          {PROCESS_STEPS.map((step, index) => (
-            <div
-              key={step.step}
-              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-                activeStep === index
-                  ? "opacity-100 z-10"
-                  : "opacity-0 z-0"
-              }`}
-            >
-              <Image
-                src={step.image}
-                alt={step.title}
-                fill
-                className="object-cover"
-                sizes="100vw"
-              />
-            </div>
-          ))}
+                <div className="flex items-center justify-between mb-1">
+                  <span
+                    className={`font-[family-name:var(--font-playfair)] text-sm italic ${
+                      isActive ? "text-[#D4AF37]" : "text-white/40"
+                    }`}
+                  >
+                    {item.step}
+                  </span>
+                  {isActive && (
+                    <Sparkles className="w-3 h-3 text-[#D4AF37] animate-pulse" />
+                  )}
+                </div>
 
-          {/* Dark Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/40 to-transparent z-20 pointer-events-none" />
-
-          {/* Content Container at the Bottom */}
-          <div className="absolute bottom-0 left-0 w-full p-8 md:p-12 z-30 flex flex-col md:flex-row md:items-end justify-between gap-8">
-
-            {/* Text Content */}
-            <div className="max-w-2xl flex-1">
-              <div className="flex items-center gap-4 mb-4">
-                <span className="font-[family-name:var(--font-playfair)] text-[#96683f] text-3xl md:text-4xl font-medium italic">
-                  {PROCESS_STEPS[activeStep].step}
-                </span>
-
-                <div className="h-[1px] w-12 bg-[#96683f]" />
-              </div>
-
-              <h3 className="font-[family-name:var(--font-playfair)] text-3xl md:text-4xl lg:text-5xl font-semibold text-white mb-4 leading-tight">
-                {PROCESS_STEPS[activeStep].title}
-              </h3>
-
-              <p className="font-[family-name:var(--font-inter)] text-gray-300 text-[15px] md:text-base leading-relaxed max-w-xl">
-                {PROCESS_STEPS[activeStep].description}
-              </p>
-            </div>
-
-            {/* Step Navigation */}
-            <div className="flex flex-wrap gap-3 md:gap-4 shrink-0">
-              {PROCESS_STEPS.map((step, index) => (
-                <button
-                  key={step.step}
-                  onClick={() => setActiveStep(index)}
-                  className={`flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full text-sm md:text-base font-medium font-[family-name:var(--font-inter)] transition-all duration-300 backdrop-blur-md ${
-                    activeStep === index
-                      ? "bg-[#96683f] text-white border-transparent"
-                      : "bg-white/10 text-white/70 border border-white/20 hover:bg-white/20 hover:text-white"
+                <div
+                  className={`font-[family-name:var(--font-plus-jakarta)] text-xs font-semibold truncate ${
+                    isActive ? "text-white" : "text-white/65 group-hover:text-white"
                   }`}
                 >
-                  {step.step}
+                  {item.shortTitle}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* ---------- MAIN CINEMATIC STAGE (COMPACT & HIGH-IMPACT) ---------- */}
+        <div
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          className={`relative w-full min-h-[430px] md:min-h-[470px] border border-white/15 bg-[#141417] overflow-hidden shadow-[0_30px_80px_-20px_rgba(0,0,0,0.75)] transition-all duration-700 delay-200 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          }`}
+        >
+          {/* Gold Corner Brackets */}
+          {/* <span className="pointer-events-none absolute top-0 left-0 z-30 w-7 h-7 border-t-2 border-l-2 border-[#D4AF37]" />
+          <span className="pointer-events-none absolute bottom-0 right-0 z-30 w-7 h-7 border-b-2 border-r-2 border-[#D4AF37]" /> */}
+
+          {/* Crossfading Photos with Subtle Ken Burns Motion */}
+          {PROCESS_STEPS.map((step, index) => {
+            const isCurrent = activeStep === index;
+            return (
+              <div
+                key={step.step}
+                className={`absolute inset-0 transition-all duration-1000 ease-out ${
+                  isCurrent
+                    ? "opacity-100 scale-100 z-10"
+                    : "opacity-0 scale-105 z-0 pointer-events-none"
+                }`}
+              >
+                <Image
+                  src={step.image}
+                  alt={step.title}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1280px) 100vw, 1280px"
+                  priority={index === 0}
+                />
+              </div>
+            );
+          })}
+
+          {/* Layered Luxury Vignette Overlay */}
+          <div className="absolute inset-0 z-20 bg-gradient-to-r from-[#0A0A0C]/95 via-[#0A0A0C]/70 to-[#0A0A0C]/20 pointer-events-none" />
+          <div className="absolute inset-0 z-20 bg-gradient-to-t from-[#0A0A0C] via-transparent to-black/30 pointer-events-none" />
+
+          {/* Oversized Watermark Step Number */}
+          {/* <div
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute top-4 right-6 md:right-10 z-20 font-[family-name:var(--font-playfair)] text-[6rem] md:text-[9.5rem] font-semibold leading-none text-white/[0.08]"
+          >
+            {current.step}
+          </div> */}
+
+          {/* Foreground Content Grid */}
+          <div className="relative z-30 h-full min-h-[430px] md:min-h-[470px] p-6 sm:p-10 md:p-12 flex flex-col justify-between">
+            {/* Top Row: Timeline Pill & Prev/Next Controls */}
+            <div className="flex items-center justify-between gap-4">
+              {/* <div className="inline-flex items-center gap-2 bg-black/60 backdrop-blur-md border border-[#D4AF37]/35 px-3.5 py-1.5">
+                <Clock className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <span className="font-[family-name:var(--font-plus-jakarta)] text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E6C77A]">
+                  {current.timeline}
+                </span>
+              </div> */}
+
+              {/* Prev / Next Arrows */}
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Previous step"
+                  className="w-10 h-10 flex items-center justify-center bg-black/55 hover:bg-[#D4AF37] text-white hover:text-black border border-white/20 hover:border-[#D4AF37] backdrop-blur-md transition-colors cursor-pointer"
+                >
+                  <ArrowLeft className="w-4 h-4" />
                 </button>
-              ))}
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Next step"
+                  className="w-10 h-10 flex items-center justify-center bg-black/55 hover:bg-[#D4AF37] text-white hover:text-black border border-white/20 hover:border-[#D4AF37] backdrop-blur-md transition-colors cursor-pointer"
+                >
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Bottom Row: Step Story + Owner Deliverable Card */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mt-12">
+              {/* Left Narrative (7 Cols) */}
+              <div className="lg:col-span-7">
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="font-[family-name:var(--font-playfair)] italic text-2xl sm:text-3xl text-[#D4AF37]">
+                    Stage {current.step}
+                  </span>
+                  <span className="h-[1px] w-10 bg-[#D4AF37]/60" />
+                  <span className="font-[family-name:var(--font-plus-jakarta)] text-xs uppercase tracking-[0.18em] text-white/55">
+                    of 06
+                  </span>
+                </div>
+
+                <h3 className="font-[family-name:var(--font-playfair)] text-3xl sm:text-4xl lg:text-[2.65rem] font-medium text-white leading-tight mb-3">
+                  {current.title}
+                </h3>
+
+                <p className="font-[family-name:var(--font-inter)] text-white/75 text-sm sm:text-[15px] leading-relaxed max-w-xl">
+                  {current.description}
+                </p>
+              </div>
+
+              {/* Right Glassmorphic Deliverable Proof Card (5 Cols) */}
+              <div className="lg:col-span-5 bg-[#121215]/90 backdrop-blur-xl border border-[#D4AF37]/30 p-5">
+                <div className="flex items-center gap-2 text-[10px] font-[family-name:var(--font-plus-jakarta)] font-bold uppercase tracking-[0.2em] text-[#D4AF37] mb-2">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>What You Receive</span>
+                </div>
+                <p className="font-[family-name:var(--font-playfair)] text-lg text-white leading-snug mb-3">
+                  {current.deliverable}
+                </p>
+
+                {/* Step Progress Dots */}
+                <div className="flex items-center justify-between pt-3 border-t border-white/10">
+                  <div className="flex items-center gap-1.5">
+                    {PROCESS_STEPS.map((_, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setActiveStep(idx)}
+                        aria-label={`Go to step ${idx + 1}`}
+                        className={`h-1.5 transition-all duration-300 cursor-pointer ${
+                          idx === activeStep
+                            ? "w-7 bg-[#D4AF37]"
+                            : "w-2 bg-white/25 hover:bg-white/50"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <span className="font-[family-name:var(--font-plus-jakarta)] text-[10px] uppercase tracking-widest text-white/45">
+                    {isPaused ? "Paused" : "Auto-Guided"}
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-
       </div>
     </section>
   );
