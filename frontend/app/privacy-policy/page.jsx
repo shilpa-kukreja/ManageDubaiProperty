@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Playfair_Display, Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { ShieldCheck, Lock, Mail, Phone, ArrowUpRight } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
@@ -17,149 +17,266 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-plus-jakarta",
+});
+
+const DISCLOSURE_ITEMS = [
+  {
+    title: "Agents & Advisory Team",
+    body: "We may share your information with our experienced team of Manage Dubai Property specialists to contact you regarding property management, leasing, advisory, and related services.",
+  },
+  {
+    title: "Business Transfers",
+    body: "If a portion or all of our business is sold or restructured, client information may transfer as an asset in accordance with applicable UAE laws and personal data regulations.",
+  },
+  {
+    title: "Affiliated Businesses",
+    body: "Where you indicate interest in services offered by affiliated businesses or partners, we may share relevant details with those entities.",
+  },
+  {
+    title: "Protection of the Company and Others",
+    body: "We disclose information when required by law, RERA/DLD regulations, terms enforcement, or to protect the rights, property, or safety of Manage Dubai Property, its team, and others.",
+  },
+  {
+    title: "With Your Consent",
+    body: "Outside of the cases above, we notify you prior to third-party sharing and give you the choice to opt out.",
+  },
+];
+
 export default function PrivacyPolicyPage() {
   return (
     <>
-    <Navbar/>
-    <main className={`${playfair.variable} ${inter.variable} bg-[#fcfbf9] min-h-screen`}>
-      
-      {/* Hero Header Section */}
-      <section className="relative pt-32 pb-20 bg-[#151310] overflow-hidden">
-        {/* Ambient Background Glow */}
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#96683f]/10 blur-[120px] rounded-full pointer-events-none translate-x-1/3 -translate-y-1/3" />
-        
-        <div className="relative z-10 max-w-4xl mx-auto px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-3 mb-6">
-            <span className="w-8 h-[1px] bg-[#96683f]" />
-            <span className={`${inter.className} text-[#96683f] text-[12px] font-bold uppercase tracking-[0.2em]`}>
-              Legal Information
-            </span>
-            <span className="w-8 h-[1px] bg-[#96683f]" />
+      <Navbar />
+      <main
+        className={`${playfair.variable} ${inter.variable} ${plusJakarta.variable} bg-[#F7F5F0] text-[#111112] min-h-screen`}
+      >
+        {/* ================= COMPACT OBSIDIAN HERO ================= */}
+        <section className="relative pt-12 pb-12 md:pt-12 md:pb-12 bg-[#111112] text-white overflow-hidden border-b border-[#D4AF37]/25">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 right-1/4 w-[480px] h-[260px] bg-[#D4AF37]/10 blur-[110px] rounded-full"
+          />
+
+          <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
+            <div className="inline-flex items-center gap-2.5 mb-3">
+              <span className="w-6 h-[1px] bg-[#D4AF37]" />
+              <span className="font-[family-name:var(--font-plus-jakarta)] text-[#E5C356] text-[10px] font-bold uppercase tracking-[0.24em]">
+                Legal &amp; Governance
+              </span>
+              <span className="w-6 h-[1px] bg-[#D4AF37]" />
+            </div>
+
+            <h1 className="font-[family-name:var(--font-playfair)] text-3xl sm:text-5xl font-normal text-white tracking-tight">
+              Privacy <span className="italic text-[#E5C356]">Policy</span>
+            </h1>
+
+            <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 px-4 py-1.5 bg-white/[0.04] border border-[#D4AF37]/25 text-[10px] font-[family-name:var(--font-plus-jakarta)] font-semibold uppercase tracking-[0.18em] text-[#E5C356]">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
+                RERA Reg. #1162
+              </span>
+              <span className="text-white/25">•</span>
+              <span>19+ Years Experience</span>
+              <span className="text-white/25">•</span>
+              <span>Dubai, UAE</span>
+            </div>
           </div>
-          
-          <h1 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl lg:text-6xl font-medium text-white tracking-tight">
-            Privacy <span className="italic text-[#96683f]">Policy</span>
-          </h1>
-        </div>
-      </section>
+        </section>
 
-      {/* Main Content */}
-      <section className="py-20 relative">
-        <div className="max-w-5xl mx-auto px-6 lg:px-8">
-          
-          <div className={`${inter.className} space-y-8 text-[#4b5563] text-[15px] md:text-[16px] leading-[1.8]`}>
-            
-            <p className="text-lg text-[#111827] font-medium leading-relaxed">
-              Manage Dubai Properties is committed to protecting the privacy of the users of its web site.
-            </p>
+        {/* ================= COMPACT POLICY BODY ================= */}
+        <section className="py-12 md:py-16">
+          <div className="max-w-4xl mx-auto px-6 font-[family-name:var(--font-inter)] space-y-8 text-[#4A4A4F] text-[14px] sm:text-[15px] leading-[1.75]">
+            {/* Summary Overview Card */}
+            <div className="bg-white p-6 sm:p-7 border border-[#D4AF37]/25 shadow-[0_10px_28px_-18px_rgba(17,17,18,0.14)] space-y-4">
+              <p className="font-[family-name:var(--font-playfair)] text-lg sm:text-xl text-[#111112] font-medium">
+                Manage Dubai Property is committed to safeguarding client and
+                visitor privacy across our digital channels.
+              </p>
 
-            <p>
-              This statement discloses our privacy practices. The purpose of this statement is to inform you:
-            </p>
+              <p>
+                This policy outlines what information we collect, how we use and
+                protect it, when disclosures may occur, and how you can review
+                or update your details:
+              </p>
 
-            <ul className="list-none space-y-3 pl-0 border-l-2 border-[#96683f]/30 pl-6">
-              <li className="relative">
-                What kinds of information we collect from users of the Manage Dubai Properties website at www.managedubaiproperties.com and how such information is collected;
-              </li>
-              <li>How the information is used by us;</li>
-              <li>Whether we disclose any user information to third parties;</li>
-              <li>How you can access, update or delete any information that we collect about you.</li>
-              <li>The security procedures which we use to protect your personal information.</li>
-            </ul>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 border-l-2 border-[#D4AF37] pl-4 text-xs sm:text-[13px] text-[#111112]/85">
+                <li>Information collected on our website</li>
+                <li>Internal &amp; service-related usage</li>
+                <li>Third-party disclosure boundaries</li>
+                <li>Access, correction &amp; deletion requests</li>
+                <li className="sm:col-span-2">
+                  Security safeguards &amp; periodic policy updates
+                </li>
+              </ul>
 
-            <p>
-              By using the Web Site, you signify your assent to the Manage Dubai Properties Privacy Policy. We reserve the right to change, modify, add, or remove portions of our Privacy Policy at any time. If so, any such changes will be posted on this page. Please check this page periodically for changes. Your continued use of this Web Site following the posting of changes to the Manage Dubai Properties Privacy Policy will mean you accept those changes.
-            </p>
+              <p className="text-xs text-[#666666] pt-1">
+                Continued use of this website after any posted updates indicates
+                acceptance of the revised policy.
+              </p>
+            </div>
 
             {/* Section 1 */}
-            <div className="pt-6">
-              <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-semibold text-[#111827] mb-4">
+            <div className="pt-6 border-t border-[#111112]/10">
+              <span className="font-[family-name:var(--font-plus-jakarta)] text-[10px] font-bold uppercase tracking-[0.22em] text-[#C59B27]">
+                01 / Collection
+              </span>
+              <h2 className="font-[family-name:var(--font-playfair)] text-xl sm:text-2xl font-medium text-[#111112] mt-0.5 mb-2.5">
                 How We Collect Information
               </h2>
               <p>
-                Generally, you can visit the Web Site without revealing any personal information. Like many websites, our web servers collect the Internet Protocol addresses, but not the e-mail addresses, of visitors. This information can measure the number of visits, average time spent on the site, pages viewed, and other such statistics. In addition, in order for us to provide certain services to you, you may be asked for information that identifies you, including your name, e-mail address, mailing address, telephone number, fax etc. You may also elect to provide such information to us by sending or responding to e-mails regarding certain listings or services offered on our Web Site. Additionally, you may ask us to store information concerning the type, price, location and features of properties that you are interested in.
+                You may browse our website without sharing personal details. Our
+                servers log technical data such as IP addresses, visit counts,
+                page views, and session durations to measure site performance.
+                When you inquire about property management, leasing, or
+                advisory services—or save property preferences—we may collect your
+                name, email address, phone number, mailing details, and property
+                requirements.
               </p>
             </div>
 
             {/* Section 2 */}
-            <div className="pt-6">
-              <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-semibold text-[#111827] mb-4">
-                How We Use and Disclose Your Information
+            <div className="pt-6 border-t border-[#111112]/10">
+              <span className="font-[family-name:var(--font-plus-jakarta)] text-[10px] font-bold uppercase tracking-[0.22em] text-[#C59B27]">
+                02 / Usage
+              </span>
+              <h2 className="font-[family-name:var(--font-playfair)] text-xl sm:text-2xl font-medium text-[#111112] mt-0.5 mb-2.5">
+                How We Use Your Information
               </h2>
-              <p className="mb-4">
-                We collect, generate, retain and use your Personal Information for our own internal purposes in connection with the facilitation, recording and processing of any requests, communications, or interactions you may have with our Web Site. We also automatically collect and store statistics and other information about you and your online activities on an aggregated, non-personally identifiable basis and in a manner that may allow us or our affiliated or related entities to improve our services to you.
+              <p className="mb-3">
+                We use Personal Information internally to respond to inquiries,
+                coordinate property management workflows, and maintain records of
+                communications. Aggregated, non-identifying analytics help us and
+                our affiliated entities improve platform performance.
               </p>
               <p>
-                In addition, your Personal Information may be also be used by us to provide you with information regarding our products and services. For example, we may use your e-mail address to send you special announcements and notifications of new real estate listings, services or promotions that may be of interest to you.
+                With your inquiry or preference submission, we may also share
+                relevant updates, portfolio insights, or service notifications
+                tailored to your real estate interests.
               </p>
             </div>
 
             {/* Section 3 */}
-            <div className="pt-6">
-              <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-semibold text-[#111827] mb-4">
+            <div className="pt-6 border-t border-[#111112]/10">
+              <span className="font-[family-name:var(--font-plus-jakarta)] text-[10px] font-bold uppercase tracking-[0.22em] text-[#C59B27]">
+                03 / Cookies
+              </span>
+              <h2 className="font-[family-name:var(--font-playfair)] text-xl sm:text-2xl font-medium text-[#111112] mt-0.5 mb-2.5">
                 Cookies
               </h2>
               <p>
-                Cookies are small pieces of information that are stores by your browser on your computer's hard drive. Cookies allow web sites to recognize you when you return and can keep track of information specific to you. Consistent with standard practices in the Internet industry, you may occasionally receive cookies from third parties to which you link from our Web Site. We do not control these third party cookies, and they are not subject to this Privacy Policy. If you prefer, you may set your browser to ask for your permission before your receive a cookie.
+                Browser cookies help recognize returning visitors and retain
+                session or display preferences. Linked third-party services may
+                set their own cookies outside our control and subject to their
+                own policies. You can manage or block cookies anytime in your
+                browser settings.
               </p>
             </div>
 
             {/* Section 4 */}
-            <div className="pt-6">
-              <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-semibold text-[#111827] mb-4">
+            <div className="pt-6 border-t border-[#111112]/10">
+              <span className="font-[family-name:var(--font-plus-jakarta)] text-[10px] font-bold uppercase tracking-[0.22em] text-[#C59B27]">
+                04 / Disclosure
+              </span>
+              <h2 className="font-[family-name:var(--font-playfair)] text-xl sm:text-2xl font-medium text-[#111112] mt-0.5 mb-2.5">
                 Information Sharing and Disclosure
               </h2>
-              <p className="mb-6">
-                Information about our customers is important to our business, and we are not in the business of selling it to others. We share customer information only with our related or affiliated entities and or in the circumstances described below:
+              <p className="mb-4">
+                We do not sell client personal data. Information is shared only
+                with affiliated entities or in the following circumstances:
               </p>
 
-              <div className="space-y-6">
-                <div className="bg-white p-6 rounded-xl border border-[#e5e7eb]">
-                  <h3 className="font-[family-name:var(--font-playfair)] text-lg font-semibold text-[#111827] mb-2">Agents</h3>
-                  <p>We may share your information with our experienced team of Manage Dubai Properties Agents, who may use this information to contact you about our sales, leasing, financing and other services.</p>
-                </div>
-
-                <div className="bg-white p-6 rounded-xl border border-[#e5e7eb]">
-                  <h3 className="font-[family-name:var(--font-playfair)] text-lg font-semibold text-[#111827] mb-2">Business Transfers</h3>
-                  <p>Over time, it is possible that a portion or all of our business may be sold. Customer information is generally one of the transferred assets. In the unlikely event that substantially all of our asserts are acquired, your customer information may be transferred, subject to all applicable laws and governmental regulations regarding the transfer and sale of such personal data.</p>
-                </div>
-
-                <div className="bg-white p-6 rounded-xl border border-[#e5e7eb]">
-                  <h3 className="font-[family-name:var(--font-playfair)] text-lg font-semibold text-[#111827] mb-2">Affiliated Businesses</h3>
-                  <p>To the extent that you have provided information indicating that services of our affiliated businesses might be useful to you, we may share such information with such businesses.</p>
-                </div>
-
-                <div className="bg-white p-6 rounded-xl border border-[#e5e7eb]">
-                  <h3 className="font-[family-name:var(--font-playfair)] text-lg font-semibold text-[#111827] mb-2">Protection of the Company and Others</h3>
-                  <p>We release personal information when we believe such release is necessary to comply with law; enforce our Terms and Conditions of Use; or protect the rights, property, or safety of Manage Dubai Properties, its and their officers, directors, employees, agents, and others.</p>
-                </div>
-
-                <div className="bg-white p-6 rounded-xl border border-[#e5e7eb]">
-                  <h3 className="font-[family-name:var(--font-playfair)] text-lg font-semibold text-[#111827] mb-2">With Your Consent</h3>
-                  <p>Other than as set out above, you will receive notice when your Personal Information may be shared with third parties, and you will have the opportunity to elect not to share such information.</p>
-                </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                {DISCLOSURE_ITEMS.map((item, idx) => (
+                  <div
+                    key={item.title}
+                    className={`bg-white p-4 sm:p-5 border border-[#D4AF37]/25 hover:border-[#D4AF37]/60 transition-colors ${
+                      idx === DISCLOSURE_ITEMS.length - 1 ? "md:col-span-2" : ""
+                    }`}
+                  >
+                    <div className="flex items-center gap-2 mb-1.5">
+                      <span className="font-[family-name:var(--font-plus-jakarta)] text-[10px] font-bold tracking-[0.2em] text-[#C59B27]">
+                        0{idx + 1}
+                      </span>
+                      <h3 className="font-[family-name:var(--font-playfair)] text-base font-semibold text-[#111112]">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <p className="text-xs sm:text-[13px] text-[#4A4A4F] leading-relaxed">
+                      {item.body}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
 
             {/* Section 5 */}
-            <div className="pt-6">
-              <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-semibold text-[#111827] mb-4">
-                Data Security
+            <div className="pt-6 border-t border-[#111112]/10">
+              <span className="font-[family-name:var(--font-plus-jakarta)] text-[10px] font-bold uppercase tracking-[0.22em] text-[#C59B27]">
+                05 / Security
+              </span>
+              <h2 className="font-[family-name:var(--font-playfair)] text-xl sm:text-2xl font-medium text-[#111112] mt-0.5 mb-2.5 flex items-center gap-2">
+                <Lock className="w-4 h-4 text-[#C59B27] shrink-0" />
+                <span>Data Security</span>
               </h2>
-              <p className="mb-4">
-                Data security is critical to us and thus all Personal Information is held in a secured database. While it is impossible to guarantee the complete security of any computer system and the data contained therein, our vendors are required to maintain and implement robust security policies and procedures that combine with available technologies in accordance with prevailing industry standards, all of which are designed to protect the confidentiality, integrity, and availability of your Personal Information. To the extent we are provided with social security numbers or personal financial information, we comply with all applicable regulations regarding the confidentiality and safe disposal of such information.
+              <p className="mb-3">
+                We store Personal Information in protected systems and require
+                vendors to follow industry-standard security controls for
+                confidentiality, integrity, and availability. While no online
+                system can guarantee absolute security, we apply applicable legal
+                and regulatory standards when handling client and financial
+                details.
               </p>
-              <p>
-                We use Google APIs, including the YouTube Data API, to power features of our platform. For more information on how Google collects and processes data, please see the Google Privacy Policy.
+              <p className="text-xs sm:text-[13px]">
+                Where Google APIs or embedded services are used on our site, data
+                handling is also governed by the{" "}
+                <a
+                  href="https://policies.google.com/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-0.5 text-[#111112] font-medium underline decoration-[#D4AF37] underline-offset-4 hover:text-[#C59B27]"
+                >
+                  Google Privacy Policy
+                  <ArrowUpRight className="w-3 h-3" />
+                </a>
+                .
               </p>
             </div>
 
+            {/* Compact Obsidian Contact Strip */}
+            <div className="bg-[#111112] text-white p-5 sm:p-6 border border-[#D4AF37]/35 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div>
+                <p className="font-[family-name:var(--font-plus-jakarta)] text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5C356]">
+                  Privacy &amp; Data Requests
+                </p>
+                <p className="font-[family-name:var(--font-playfair)] text-lg sm:text-xl text-white mt-0.5">
+                  Questions or data update requests? Reach our Dubai desk.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2.5 shrink-0">
+                <a
+                  href="mailto:managedubaiproperty@gmail.com"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#D4AF37] hover:bg-[#E5C356] text-[#111112] font-[family-name:var(--font-plus-jakarta)] text-[11px] font-bold uppercase tracking-[0.14em] transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  Email
+                </a>
+                <a
+                  href="tel:+971555099157"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-white/20 hover:border-[#D4AF37] text-white font-[family-name:var(--font-plus-jakarta)] text-[11px] font-semibold transition-colors"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#E5C356]" />
+                  +971 55 509 9157
+                </a>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
-    </main>
-    <Footer/>
+        </section>
+      </main>
+      <Footer />
     </>
-    
   );
 }
