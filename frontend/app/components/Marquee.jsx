@@ -21,6 +21,7 @@ const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
 });
 
+
 const ROW_ONE = [
   { text: "Expert Management", italic: false },
   { text: "Dubai Expertise", italic: true },
@@ -29,11 +30,12 @@ const ROW_ONE = [
 ];
 
 const ROW_TWO = [
-  { text: "RERA Licensed 1162", badge: "DLD" },
+  { text: "Dedicated Property Experts", badge: "DPM" },
   { text: "Zero-Vacancy Leasing", badge: "ROI" },
   { text: "24/7 Concierge Care", badge: "UAE" },
   { text: "Transparent Reporting", badge: "100%" },
 ];
+
 
 export default function MarqueeSection() {
   return (

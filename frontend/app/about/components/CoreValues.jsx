@@ -41,8 +41,8 @@ const VALUES = [
     code: "03",
     title: "Dubai Market Mastery",
     description:
-      "Backed by 19+ years in Dubai and RERA Registration #1162, our guidance reflects real-time community rental benchmarks and DLD regulations.",
-    Icon: MapPin,
+      "Backed by 10+ years of Dubai property market experience, our guidance is shaped by local rental trends, community insights, and a deep understanding of the city's real estate landscape.",
+  Icon: MapPin,
   },
   {
     code: "04",

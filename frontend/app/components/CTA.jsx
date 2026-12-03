@@ -101,11 +101,13 @@ export default function CTASection() {
                   <span className="italic text-[#D4AF37]">Lifting to Us.</span>
                 </h2>
 
+
                 <p className="font-[family-name:var(--font-inter)] text-white/65 text-sm sm:text-[15px] leading-relaxed max-w-xl mb-6">
                   Book a complimentary property consultation and receive tailored
-                  management terms from a RERA-licensed team that treats your
-                  Dubai real estate as its own capital.
+                  management solutions from an experienced Dubai property management
+                  team that treats your real estate investment with the utmost care.
                 </p>
+
 
                 {/* Quick Property Type Tag Selector */}
                 <div className="mb-6">
@@ -120,11 +122,10 @@ export default function CTASection() {
                           key={type}
                           type="button"
                           onClick={() => setSelectedAsset(type)}
-                          className={`px-3.5 py-1.5 text-xs font-[family-name:var(--font-plus-jakarta)] font-semibold tracking-wide border transition-all cursor-pointer ${
-                            active
+                          className={`px-3.5 py-1.5 text-xs font-[family-name:var(--font-plus-jakarta)] font-semibold tracking-wide border transition-all cursor-pointer ${active
                               ? "bg-[#D4AF37] text-black border-[#D4AF37]"
                               : "bg-white/[0.03] text-white/70 border-white/12 hover:border-white/30 hover:text-white"
-                          }`}
+                            }`}
                         >
                           {type}
                         </button>
@@ -137,7 +138,7 @@ export default function CTASection() {
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-4 border-t border-white/10 text-xs text-white/60 font-[family-name:var(--font-inter)]">
                   <span className="inline-flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
-                    <span>RERA Registered #1162</span>
+                   <span>Trusted Property Management Experts</span>
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <Clock className="w-4 h-4 text-[#D4AF37]" />
@@ -197,7 +198,7 @@ export default function CTASection() {
                         Call Dubai Office
                       </span>
                       <span className="block font-[family-name:var(--font-inter)] text-[11px] text-white/55">
-                        +971 55 509 9157 • Direct Line
+                        +971 55 573 4830 • Direct Line
                       </span>
                     </div>
                   </div>

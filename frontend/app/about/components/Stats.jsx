@@ -23,20 +23,20 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 const STATS = [
   {
-    value: 2007,
+    value: 2016,
     suffix: "",
     label: "Established",
     isYear: true,
   },
   {
-    value: 19,
+    value: 10,
     suffix: "+",
     label: "Years in Dubai",
   },
   {
     value: 119,
     suffix: "+",
-    label: "Verified Google Reviews",
+    label: "Verified Client Reviews",
   },
   {
     value: "All",

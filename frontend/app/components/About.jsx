@@ -171,7 +171,7 @@ export default function AboutSection() {
             <div className="inline-flex items-center gap-2.5 mb-4">
               <span className="h-[1px] w-8 bg-[#D4AF37]" />
               <span className="font-[family-name:var(--font-plus-jakarta)] text-[11px] font-bold tracking-[0.24em] uppercase text-[#C59B27]">
-                About Us • RERA 1162
+                About Us 
               </span>
             </div>
 
@@ -215,7 +215,7 @@ export default function AboutSection() {
                   />
                 </div>
                 <div className="font-[family-name:var(--font-plus-jakarta)] text-[10px] uppercase tracking-[0.14em] text-[#666666] mt-0.5">
-                  Google Reviews
+                  Client Reviews
                 </div>
               </div>
 

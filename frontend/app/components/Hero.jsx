@@ -32,12 +32,14 @@ const HERO_SLIDES = [
   },
 ];
 
+
 const TRUST_BAR_ITEMS = [
-  { eyebrow: "Dubai Track Record", value: "19+ Years Experience", icon: Award },
-  { eyebrow: "Fully Compliant", value: "RERA Registered – 1162", icon: ShieldCheck },
+  { eyebrow: "Dubai Track Record", value: "10+ Years Experience", icon: Award },
+  { eyebrow: "Professional Management", value: "Dedicated Property Experts", icon: ShieldCheck },
   { eyebrow: "Ground Engineering", value: "24/7 Tenant & Asset Care", icon: Clock },
-  { eyebrow: "119 Google Reviews", value: "4.5-Star Owner Rating", icon: Star },
+  { eyebrow: "119 Client Reviews", value: "4.5-Star Owner Rating", icon: Star },
 ];
+
 
 export default function Hero() {
   const [currentImage, setCurrentImage] = useState(0);

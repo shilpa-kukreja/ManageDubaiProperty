@@ -57,52 +57,56 @@ function AnimatedStat({ target, suffix = "", duration = 1500, trigger = true }) 
   );
 }
 
+
 const FEATURES = [
   {
     id: "01",
     title: "Local Dubai Expertise",
-    tagline: "On-Ground RERA Authority",
+    tagline: "Deep Market Knowledge & Local Presence",
     description:
-      "Our local knowledge and on-ground presence ensure your property receives professional attention and reliable management.",
+      "With extensive experience in Dubai's property market, our local team understands rental trends, tenant expectations, and investment opportunities to help you make informed property decisions.",
     iconSrc: "/whychooseus/1.png",
     metricValue: 19,
     metricSuffix: "+ Yrs",
-    metricLabel: "Dubai Market Track Record",
+    metricLabel: "Dubai Market Experience",
   },
   {
     id: "02",
     title: "Complete Property Care",
-    tagline: "Zero-Gap Asset Stewardship",
+    tagline: "End-to-End Property Management",
     description:
-      "From tenant management and rent collection to maintenance, we take care of your property with attention to every detail.",
+      "From tenant sourcing and rent collection to property inspections and maintenance coordination, we manage every aspect of your property with professional care and attention.",
     iconSrc: "/whychooseus/2.png",
     metricValue: 24,
     metricSuffix: "/7",
-    metricLabel: "Maintenance & Care Desk",
+    metricLabel: "Tenant Support & Assistance",
   },
   {
     id: "03",
     title: "Transparent Communication",
-    tagline: "Clear Ledgers & Photo Proof",
+    tagline: "Honest Updates & Financial Clarity",
     description:
-      "Stay informed with regular updates, clear reporting and dedicated communication about your property's performance.",
+      "Stay connected with regular property updates, detailed financial statements, maintenance reports, and clear communication. We keep you informed about every important aspect of your investment.",
     iconSrc: "/whychooseus/3.png",
     metricValue: 100,
     metricSuffix: "%",
-    metricLabel: "Reporting Transparency",
+    metricLabel: "Transparent Reporting",
   },
-  {
-    id: "04",
-    title: "Management From Anywhere",
-    tagline: "UK • USA • India • Global",
-    description:
-      "Whether you live in the UK, USA, India or elsewhere, we make managing your Dubai property simple and hassle-free.",
-    iconSrc: "/whychooseus/4.png",
-    metricValue: 119,
-    metricSuffix: "+",
-    metricLabel: "Verified Owner Reviews",
-  },
+ 
+{
+  id: "04",
+  title: "Management From Anywhere",
+  tagline: "Your Dubai Property, Wherever You Are",
+  description:
+    "Whether you live in the UK, USA, India, or anywhere around the world, our dedicated local team handles your Dubai property remotely, giving you convenient management and complete peace of mind.",
+  iconSrc: "/whychooseus/4.png",
+  metricValue: 119,
+  metricSuffix: "+",
+  metricLabel: "Client Reviews & Testimonials",
+},
+
 ];
+
 
 export default function OverviewSection() {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -162,7 +166,7 @@ export default function OverviewSection() {
                 <div className="inline-flex items-center gap-2.5 mb-4">
                   <span className="h-[1px] w-8 bg-[#D4AF37]" />
                   <span className="font-[family-name:var(--font-plus-jakarta)] text-[#C59B27] text-[11px] font-bold uppercase tracking-[0.24em]">
-                    Why Choose Us • RERA 1162
+                    Why Choose Us 
                   </span>
                 </div>
 

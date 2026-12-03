@@ -23,14 +23,16 @@ const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
 });
 
+
 const CHECKLIST_ITEMS = [
-  "19+ years of hands-on Dubai property expertise",
+  "10+ years of hands-on Dubai property expertise",
   "Transparent terms and itemized financial reporting",
-  "Targeted tenant placement across top Dubai portals",
-  "High occupancy and returning landlord relationships",
-  "End-to-end support from onboarding to renewal",
-  "RERA Registered #1162 and full Ejari compliance",
+  "Targeted tenant placement across leading Dubai portals",
+  "Proactive vacancy management and long-term landlord relationships",
+  "End-to-end support from onboarding to lease renewal",
+  "Professional tenancy documentation and Ejari coordination",
 ];
+
 
 export default function WhyChooseUsSection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -172,9 +174,9 @@ export default function WhyChooseUsSection() {
                 <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-[10px] font-[family-name:var(--font-plus-jakarta)] uppercase tracking-[0.16em] text-white/55">
                   <span className="inline-flex items-center gap-1.5 text-[#E6C77A]">
                     <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
-                    RERA #1162
+                    Dubai Property Experts
                   </span>
-                  <span>+971 55 509 9157</span>
+                  <span>+971 55 573 4830</span>
                 </div>
               </div>
             </div>

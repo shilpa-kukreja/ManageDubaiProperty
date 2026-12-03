@@ -86,7 +86,7 @@ export default function AboutBanner() {
           <span className="w-8 h-[1px] bg-[#D4AF37]" />
           <span className="font-[family-name:var(--font-plus-jakarta)] text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.24em] text-[#E6C77A] inline-flex items-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
-            About Manage Dubai Property • RERA #1162
+            About Manage Dubai Property 
           </span>
           <span className="w-8 h-[1px] bg-[#D4AF37]" />
         </div>

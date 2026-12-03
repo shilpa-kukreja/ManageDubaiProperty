@@ -128,12 +128,11 @@ export default function Footer() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10">
         {/* ================= TOP SECTION: NEWSLETTER ================= */}
         <div
-          className={`flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8 pb-8 border-b border-white/10 transition-all duration-700 ease-out ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-          }`}
+          className={`flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8 pb-8 border-b border-white/10 transition-all duration-700 ease-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+            }`}
         >
           <div className="max-w-xl">
-            
+
 
             <h2 className="font-[family-name:var(--font-playfair)] text-3xl sm:text-4xl font-medium tracking-tight leading-[1.15] mb-3">
               Stay <span className="italic text-[#D4AF37]">Informed.</span>
@@ -201,9 +200,8 @@ export default function Footer() {
 
         {/* ================= MIDDLE SECTION: BRAND + ACCORDION COLUMNS ================= */}
         <div
-          className={`grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-10 py-6 lg:py-14 transition-all duration-700 delay-150 ease-out ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-          }`}
+          className={`grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-10 py-6 lg:py-14 transition-all duration-700 delay-150 ease-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+            }`}
         >
           {/* Column 1: Brand Signature (4 Cols) */}
           <div className="lg:col-span-4 flex flex-col items-start py-6 lg:py-0 border-b border-white/10 lg:border-none">
@@ -249,7 +247,7 @@ export default function Footer() {
 
             <div className="inline-flex items-center gap-2 bg-white/[0.04] border border-[#D4AF37]/30 px-3 py-1.5 text-[10px] font-[family-name:var(--font-plus-jakarta)] font-bold uppercase tracking-[0.18em] text-[#E6C77A]">
               <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span>RERA Registered #1162 • 19+ Yrs</span>
+              <span>Dubai Property Experts • 10+ Yrs</span>
             </div>
           </div>
 
@@ -265,18 +263,16 @@ export default function Footer() {
                 Explore
               </h3>
               <ChevronDown
-                className={`w-4 h-4 text-[#D4AF37] transition-transform duration-300 lg:hidden ${
-                  openSection === "explore" ? "rotate-180" : ""
-                }`}
+                className={`w-4 h-4 text-[#D4AF37] transition-transform duration-300 lg:hidden ${openSection === "explore" ? "rotate-180" : ""
+                  }`}
               />
             </button>
 
             <div
-              className={`grid transition-all duration-300 ease-out lg:block ${
-                openSection === "explore"
+              className={`grid transition-all duration-300 ease-out lg:block ${openSection === "explore"
                   ? "grid-rows-[1fr] pb-5"
                   : "grid-rows-[0fr] lg:grid-rows-[1fr]"
-              }`}
+                }`}
             >
               <ul className="overflow-hidden space-y-3">
                 {EXPLORE_LINKS.map((item) => (
@@ -305,18 +301,16 @@ export default function Footer() {
                 Dubai Desk
               </h3>
               <ChevronDown
-                className={`w-4 h-4 text-[#D4AF37] transition-transform duration-300 lg:hidden ${
-                  openSection === "contact" ? "rotate-180" : ""
-                }`}
+                className={`w-4 h-4 text-[#D4AF37] transition-transform duration-300 lg:hidden ${openSection === "contact" ? "rotate-180" : ""
+                  }`}
               />
             </button>
 
             <div
-              className={`grid transition-all duration-300 ease-out lg:block ${
-                openSection === "contact"
+              className={`grid transition-all duration-300 ease-out lg:block ${openSection === "contact"
                   ? "grid-rows-[1fr] pb-5"
                   : "grid-rows-[0fr] lg:grid-rows-[1fr]"
-              }`}
+                }`}
             >
               <ul className="overflow-hidden font-[family-name:var(--font-inter)] space-y-3.5 text-sm text-white/70">
                 <li className="flex items-start gap-2.5">
@@ -329,7 +323,7 @@ export default function Footer() {
                     className="inline-flex items-center gap-2.5 hover:text-[#D4AF37] transition-colors"
                   >
                     <PhoneCall className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                    <span>+971 55 509 9157</span>
+                    <span>+971 55 573 4830</span>
                   </a>
                 </li>
                 <li>
@@ -368,18 +362,16 @@ export default function Footer() {
                 Connect & Legal
               </h3>
               <ChevronDown
-                className={`w-4 h-4 text-[#D4AF37] transition-transform duration-300 lg:hidden ${
-                  openSection === "connect" ? "rotate-180" : ""
-                }`}
+                className={`w-4 h-4 text-[#D4AF37] transition-transform duration-300 lg:hidden ${openSection === "connect" ? "rotate-180" : ""
+                  }`}
               />
             </button>
 
             <div
-              className={`grid transition-all duration-300 ease-out lg:block ${
-                openSection === "connect"
+              className={`grid transition-all duration-300 ease-out lg:block ${openSection === "connect"
                   ? "grid-rows-[1fr] pb-5"
                   : "grid-rows-[0fr] lg:grid-rows-[1fr]"
-              }`}
+                }`}
             >
               <div className="overflow-hidden">
                 <div className="flex items-center gap-2.5 mb-6">
@@ -470,13 +462,12 @@ export default function Footer() {
 
         {/* ================= BOTTOM SECTION: COPYRIGHT ================= */}
         <div
-          className={`pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center text-center sm:text-left gap-3 font-[family-name:var(--font-inter)] text-xs text-white/45 transition-all duration-700 delay-300 ${
-            isVisible ? "opacity-100" : "opacity-0"
-          }`}
+          className={`pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center text-center sm:text-left gap-3 font-[family-name:var(--font-inter)] text-xs text-white/45 transition-all duration-700 delay-300 ${isVisible ? "opacity-100" : "opacity-0"
+            }`}
         >
           <p>© {currentYear} Manage Dubai Property. All Rights Reserved.</p>
           <p>
-            RERA-Licensed Property Management • Dubai, United Arab Emirates
+            Expert Property Management • Dubai, United Arab Emirates
           </p>
         </div>
       </div>

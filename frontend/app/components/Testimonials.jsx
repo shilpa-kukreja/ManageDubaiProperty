@@ -22,50 +22,52 @@ const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
 });
 
+
 const TESTIMONIALS = [
   {
     quote:
-      "Managing a property remotely can be challenging, but this team has made the entire process effortless. From regular property updates to handling maintenance requests, everything is managed with great attention to detail. Their reliable service gives me complete peace of mind.",
+      "Managing my Dubai property from the UK used to feel complicated, but their team has made everything remarkably straightforward. From tenant coordination to regular property updates and maintenance, everything is handled professionally. I have complete confidence knowing my investment is in good hands.",
     author: "Michael Chen",
-    role: "Commercial Landlord, DIFC",
+    role: "Property Investor, London, UK",
     initials: "MC",
   },
   {
     quote:
-      "What impressed me most was their organized approach and attention to every detail. I was kept informed throughout the entire process, from property inspections to tenant selection. Their professionalism has made managing my Dubai investment much easier.",
+      "I invested in Dubai real estate from the United States and needed a reliable team on the ground. Their organized approach to tenant sourcing, property inspections, and rental management has made ownership completely hassle-free. Communication is consistent, clear, and professional.",
     author: "James Anderson",
-    role: "Real Estate Investor, Downtown Dubai",
+    role: "Real Estate Investor, New York, USA",
     initials: "JA",
   },
   {
     quote:
-      "Living outside the UAE, I wanted a team that could manage my property without constant supervision. They took care of the documentation, property improvements, and tenant placement efficiently. The entire experience has been smooth and professionally handled.",
+      "Living in Canada while owning property in Dubai means I need a management team I can trust. They have handled tenant placement, documentation, and maintenance coordination with great attention to detail. Their regular updates make me feel connected to my investment.",
     author: "Sarah Williams",
-    role: "Property Owner, Dubai Marina",
+    role: "Overseas Property Owner, Toronto, Canada",
     initials: "SW",
   },
   {
     quote:
-      "I appreciate how quickly their team responds to every request. Whether it's routine maintenance or an unexpected repair, I always receive clear updates and practical solutions. Their honest communication and dependable service make a real difference.",
+      "What I value most is their responsiveness and transparency. Whenever a maintenance issue comes up, their team coordinates the necessary work and keeps me informed throughout. Managing my Dubai property from Australia has become much easier and more convenient.",
     author: "David Thompson",
-    role: "Villa Owner, Arabian Ranches",
+    role: "Property Investor, Sydney, Australia",
     initials: "DT",
   },
   {
     quote:
-      "Choosing the right property management company has made a significant difference to my investment experience. Their understanding of Dubai's rental market, professional tenant management, and consistent property care really stand out. I am extremely satisfied with their service.",
+      "As an investor based in India, I wanted dependable local support for my Dubai property. Their team manages rental requirements, tenant communication, and ongoing property care efficiently. I particularly appreciate their professional approach and timely updates.",
     author: "Robert Mitchell",
-    role: "Property Investor, Business Bay",
+    role: "Real Estate Investor, Mumbai, India",
     initials: "RM",
   },
   {
     quote:
-      "From marketing the property to managing tenant requirements, everything has been handled professionally. Their maintenance coordination and regular communication ensure my property stays in excellent condition. I would certainly recommend their services to property owners in Dubai.",
+      "Owning an investment property in Dubai while living in Germany requires reliable local management. From marketing and tenant selection to rental administration and property upkeep, their team has made the entire experience smooth and well-organized.",
     author: "Emily Carter",
-    role: "Residential Landlord, Palm Jumeirah",
+    role: "International Property Investor, Berlin, Germany",
     initials: "EC",
   },
 ];
+
 
 const AUTOSCROLL_TIME = 4500;
 

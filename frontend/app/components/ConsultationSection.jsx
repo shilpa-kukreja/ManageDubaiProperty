@@ -17,7 +17,7 @@ export default function ConsultationSection() {
     propertyType: "Apartment",
     message: ""
   });
-  
+
   const [status, setStatus] = useState("idle"); // idle, loading, success, error
 
   const handleChange = (e) => {
@@ -65,7 +65,7 @@ export default function ConsultationSection() {
     <section className="py-20 bg-[#fcf9f6] overflow-hidden relative border-t border-[#f3f4f6]">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-start">
-          
+
           {/* LEFT SIDE: Trust & Value Proposition */}
           <div className="flex-1 w-full">
             <div className="inline-flex mb-6">
@@ -73,11 +73,11 @@ export default function ConsultationSection() {
                 Free Consultation
               </span>
             </div>
-            
+
             <h2 className={`${jakarta.className} text-3xl md:text-4xl font-semibold text-[#111827] leading-tight mb-5`}>
               Ready to maximize your <br /> property's potential?
             </h2>
-            
+
             <p className={`${inter.className} text-[#4b5563] text-[15px] leading-relaxed mb-10 max-w-md`}>
               Whether you are an overseas investor or a local landlord, we provide end-to-end property management that guarantees peace of mind and maximum ROI.
             </p>
@@ -93,7 +93,9 @@ export default function ConsultationSection() {
                   </svg>
                 </div>
                 <div>
-                  <h4 className={`${jakarta.className} text-[#111827] font-semibold text-[14px] mb-1`}>RERA Certified & Fully Compliant</h4>
+                  <h4 className={`${jakarta.className} text-[#111827] font-semibold text-[14px] mb-1`}>
+                    Professional Property Management
+                  </h4>
                   <p className={`${inter.className} text-[#6b7280] text-[13px] leading-relaxed`}>Legally sound management with zero hidden fees.</p>
                 </div>
               </div>
@@ -131,34 +133,34 @@ export default function ConsultationSection() {
           {/* RIGHT SIDE: Premium Form */}
           <div className="flex-1 w-full max-w-lg mx-auto lg:mx-0">
             <div className="bg-[#ffffff] rounded-2xl p-8 border border-[#e5e7eb] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)]">
-              
+
               <h3 className={`${jakarta.className} text-xl font-semibold text-[#111827] mb-6`}>
                 Request a Call Back
               </h3>
 
               <form onSubmit={handleSubmit} className="space-y-4">
-                
+
                 {/* NEW: User Type Radio Buttons */}
                 <div className="mb-4">
                   <label className={`${inter.className} block text-[12px] font-medium text-[#374151] mb-2`}>I am a...</label>
                   <div className="flex gap-6">
                     <label className="flex items-center gap-2 cursor-pointer">
-                      <input 
-                        type="radio" 
-                        name="userType" 
-                        value="owner" 
-                        checked={formData.userType === "owner"} 
+                      <input
+                        type="radio"
+                        name="userType"
+                        value="owner"
+                        checked={formData.userType === "owner"}
                         onChange={handleChange}
                         className="w-4 h-4 text-[#b07e50] border-[#d1d5db] focus:ring-[#b07e50]"
                       />
                       <span className={`${inter.className} text-sm text-[#374151]`}>Property Owner</span>
                     </label>
                     <label className="flex items-center gap-2 cursor-pointer">
-                      <input 
-                        type="radio" 
-                        name="userType" 
-                        value="tenant" 
-                        checked={formData.userType === "tenant"} 
+                      <input
+                        type="radio"
+                        name="userType"
+                        value="tenant"
+                        checked={formData.userType === "tenant"}
                         onChange={handleChange}
                         className="w-4 h-4 text-[#b07e50] border-[#d1d5db] focus:ring-[#b07e50]"
                       />
@@ -170,13 +172,13 @@ export default function ConsultationSection() {
                 {/* Name */}
                 <div>
                   <label className={`${inter.className} block text-[12px] font-medium text-[#374151] mb-1.5`}>Full Name</label>
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     name="name"
                     required
                     value={formData.name}
                     onChange={handleChange}
-                    placeholder="John Doe" 
+                    placeholder="John Doe"
                     className={`${inter.className} w-full bg-[#ffffff] border border-[#d1d5db] rounded-md px-3.5 py-2.5 text-sm text-[#111827] placeholder-[#9ca3af] focus:outline-none focus:border-[#b07e50] focus:ring-1 focus:ring-[#b07e50] transition-all`}
                   />
                 </div>
@@ -185,25 +187,25 @@ export default function ConsultationSection() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className={`${inter.className} block text-[12px] font-medium text-[#374151] mb-1.5`}>Email</label>
-                    <input 
-                      type="email" 
+                    <input
+                      type="email"
                       name="email"
                       required
                       value={formData.email}
                       onChange={handleChange}
-                      placeholder="john@example.com" 
+                      placeholder="john@example.com"
                       className={`${inter.className} w-full bg-[#ffffff] border border-[#d1d5db] rounded-md px-3.5 py-2.5 text-sm text-[#111827] placeholder-[#9ca3af] focus:outline-none focus:border-[#b07e50] focus:ring-1 focus:ring-[#b07e50] transition-all`}
                     />
                   </div>
                   <div>
                     <label className={`${inter.className} block text-[12px] font-medium text-[#374151] mb-1.5`}>Phone</label>
-                    <input 
-                      type="tel" 
+                    <input
+                      type="tel"
                       name="phone"
                       required
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="+971 50 123 4567" 
+                      placeholder="+971 50 123 4567"
                       className={`${inter.className} w-full bg-[#ffffff] border border-[#d1d5db] rounded-md px-3.5 py-2.5 text-sm text-[#111827] placeholder-[#9ca3af] focus:outline-none focus:border-[#b07e50] focus:ring-1 focus:ring-[#b07e50] transition-all`}
                     />
                   </div>
@@ -213,7 +215,7 @@ export default function ConsultationSection() {
                 <div>
                   <label className={`${inter.className} block text-[12px] font-medium text-[#374151] mb-1.5`}>Property Type</label>
                   <div className="relative">
-                    <select 
+                    <select
                       name="propertyType"
                       value={formData.propertyType}
                       onChange={handleChange}
@@ -235,25 +237,25 @@ export default function ConsultationSection() {
                 {/* Message */}
                 <div>
                   <label className={`${inter.className} block text-[12px] font-medium text-[#374151] mb-1.5`}>Message</label>
-                  <textarea 
+                  <textarea
                     name="message"
                     rows="3"
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Tell us briefly about your property..." 
+                    placeholder="Tell us briefly about your property..."
                     className={`${inter.className} w-full bg-[#ffffff] border border-[#d1d5db] rounded-md px-3.5 py-2.5 text-sm text-[#111827] placeholder-[#9ca3af] focus:outline-none focus:border-[#b07e50] focus:ring-1 focus:ring-[#b07e50] transition-all resize-none`}
                   />
                 </div>
 
                 {/* Submit Button */}
-                <button 
+                <button
                   type="submit"
                   disabled={status === "loading"}
                   className={`w-full flex items-center justify-center h-[48px] mt-2 rounded-md bg-[#b07e50] hover:bg-[#96683f] transition-colors ${inter.className} text-[13px] font-semibold text-[#ffffff] disabled:opacity-70 disabled:cursor-not-allowed`}
                 >
                   {status === "loading" ? "Sending..." : "Submit Request"}
                 </button>
-                
+
                 <p className={`${inter.className} text-center text-[11px] text-[#9ca3af] mt-3`}>
                   We respect your privacy. No spam, guaranteed.
                 </p>

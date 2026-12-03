@@ -29,68 +29,70 @@ const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
 });
 
+
 const PROCESS_STEPS = [
   {
     step: "01",
-    shortTitle: "Consultation",
-    title: "Initial Consultation",
-    timeline: "Day 1 • Free Strategy Call",
-    deliverable: "Custom Rental Yield & Management Roadmap",
+    shortTitle: "Property Onboarding",
+    title: "Seamless Property Onboarding",
+    timeline: "Day 1 • Initial Consultation",
+    deliverable: "Property Profile & Management Agreement",
     description:
-      "We begin by understanding your property, management requirements, and expectations. Whether you live in Dubai or overseas, our team tailors the ideal management plan for your asset.",
+      "We begin by understanding your property, ownership details, investment goals, and management expectations. Whether you are based in Dubai or overseas, our team ensures a smooth onboarding experience tailored to your property's unique requirements.",
     image: "/process/11.jpg",
   },
   {
     step: "02",
-    shortTitle: "Assessment",
-    title: "Property Assessment",
-    timeline: "Day 2–3 • On-Site Audit",
-    deliverable: "HD Condition Report & Market Valuation",
+    shortTitle: "Rental Assessment",
+    title: "Detailed Rental Assessment",
+    timeline: "Day 2–3 • Property Evaluation",
+    deliverable: "Rental Valuation & Property Condition Report",
     description:
-      "Our ground specialists evaluate your property's location, condition, and readiness—benchmarking rental value and identifying any touch-ups needed to command top market rent.",
+      "Our property specialists assess your property's location, condition, amenities, and market demand. We evaluate comparable rental listings and recommend the right rental price to attract quality tenants while maximizing your property's earning potential.",
     image: "/process/12.jpg",
   },
   {
     step: "03",
-    shortTitle: "Tenant Placement",
-    title: "Tenant Management",
-    timeline: "Week 1–2 • Verified Leasing",
-    deliverable: "KYC Screening, Lease & Ejari Registration",
+    shortTitle: "Tenant Sourcing",
+    title: "Professional Tenant Sourcing",
+    timeline: "Week 1–2 • Marketing & Leasing",
+    deliverable: "Verified Tenant Profile & Signed Tenancy Contract",
     description:
-      "We handle premium listing exposure across Bayut, Property Finder & Dubizzle, viewings, strict tenant screening, and complete Ejari/DLD tenancy documentation.",
+      "We market your property across leading UAE real estate platforms, including Bayut, Property Finder, and Dubizzle. From handling enquiries and property viewings to tenant verification, negotiations, and lease documentation, we manage the entire tenant acquisition process.",
     image: "/process/13.jpg",
   },
   {
     step: "04",
-    shortTitle: "Rent Collection",
-    title: "Rent Collection",
-    timeline: "Scheduled • Zero-Stress Payouts",
-    deliverable: "Direct Bank Transfers & Monthly Statements",
+    shortTitle: "Contract Administration",
+    title: "Complete Contract Administration",
+    timeline: "Before Move-In • Legal Documentation",
+    deliverable: "Signed Tenancy Agreement & Ejari Registration",
     description:
-      "We coordinate rental cheques and transfers, monitor collection schedules, and deliver transparent monthly financial statements—wherever you are in the world.",
+      "We coordinate tenancy agreements, required documentation, Ejari registration, and move-in formalities. Our team ensures that all contractual obligations, payment terms, and tenancy requirements are properly documented for a smooth and compliant rental experience.",
     image: "/process/14.avif",
   },
   {
     step: "05",
-    shortTitle: "Maintenance",
-    title: "Maintenance & Inspections",
-    timeline: "24/7 • Proactive Care",
-    deliverable: "Time-Stamped Inspection Photos & Vetted Repairs",
+    shortTitle: "Rent Monitoring",
+    title: "Transparent Rent Monitoring",
+    timeline: "Monthly • Payment Tracking & Reporting",
+    deliverable: "Rent Collection Records & Financial Statements",
     description:
-      "We coordinate rapid-response repairs, preventive AC & engineering checks, and periodic inspections so your Dubai property stays in pristine condition.",
+      "We monitor rental payment schedules, coordinate cheque deposits and bank transfers, and follow up on outstanding payments. With transparent financial reporting and regular updates, you stay informed about your property's rental income wherever you are.",
     image: "/process/15.jpg",
   },
   {
     step: "06",
-    shortTitle: "Ongoing Care",
-    title: "Ongoing Property Management",
-    timeline: "365 Days • Complete Stewardship",
-    deliverable: "Dedicated Local Manager & Renewal Strategy",
+    shortTitle: "Maintenance Coordination",
+    title: "Proactive Property Maintenance",
+    timeline: "Ongoing • 24/7 Support",
+    deliverable: "Maintenance Reports & Inspection Records",
     description:
-      "From day-to-day tenant communication to timely lease renewals and asset oversight, our local team protects your property and maximizes long-term returns.",
+      "We coordinate routine inspections, emergency repairs, preventive maintenance, and trusted service providers to keep your property in excellent condition. From tenant maintenance requests to long-term asset care, our team protects your investment throughout the tenancy.",
     image: "/process/16.jpg",
   },
 ];
+
 
 export default function ProcessSection() {
   const [isVisible, setIsVisible] = useState(false);

@@ -144,9 +144,11 @@ export default function ContactPage() {
           <div className="relative z-10 max-w-7xl mx-auto h-full px-6 md:px-10 flex flex-col justify-end pb-8 sm:pb-12">
             <div className="inline-flex items-center gap-3 mb-2.5">
               <span className="w-8 h-[1px] bg-[#D4AF37]" />
+
               <span className="font-[family-name:var(--font-plus-jakarta)] text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.24em] text-[#D4AF37]">
-                RERA Registered #1162 • Dubai Desk
+                Property Management Experts • Dubai Desk
               </span>
+
             </div>
             <p className="font-[family-name:var(--font-playfair)] text-2xl sm:text-4xl text-white font-medium tracking-tight">
               Direct Stewardship for{" "}
@@ -156,16 +158,15 @@ export default function ContactPage() {
         </section>
 
         {/* ================= 2. FORM & CONTACT DETAILS ================= */}
-        
+
         <section className="py-14 md:py-20 relative z-10">
           <div className="max-w-7xl mx-auto px-6 md:px-10">
             {/* Section Header */}
             <div
-              className={`flex flex-col items-center text-center max-w-2xl mx-auto mb-12 md:mb-16 transition-all duration-700 ease-out ${
-                isVisible
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-6"
-              }`}
+              className={`flex flex-col items-center text-center max-w-2xl mx-auto mb-12 md:mb-16 transition-all duration-700 ease-out ${isVisible
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-6"
+                }`}
             >
               <div className="inline-flex items-center gap-3 mb-4">
                 <span className="w-8 h-[1px] bg-[#D4AF37]" />
@@ -189,11 +190,10 @@ export default function ContactPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
               {/* LEFT SIDE: Architectural Inquiry Form (7 Cols) */}
               <div
-                className={`lg:col-span-7 transition-all duration-700 delay-100 ease-out ${
-                  isVisible
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-8"
-                }`}
+                className={`lg:col-span-7 transition-all duration-700 delay-100 ease-out ${isVisible
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-8"
+                  }`}
               >
                 <div className="h-full bg-white border border-[#111111]/12 p-7 sm:p-10 shadow-[0_24px_65px_-22px_rgba(17,17,18,0.12)] relative overflow-hidden">
                   {/* Top Champagne Gold Hairline */}
@@ -291,7 +291,7 @@ export default function ContactPage() {
                           required
                           value={formData.phone}
                           onChange={handleChange}
-                          placeholder="+971 55 509 9157"
+                          placeholder="+971 55 573 4830"
                           className="font-[family-name:var(--font-inter)] w-full bg-[#F7F5F0]/60 border border-[#111111]/15 px-4 py-3.5 text-sm text-[#111111] placeholder:text-[#8A8A8A] focus:outline-none focus:bg-white focus:border-[#D4AF37] transition-colors"
                         />
                       </div>
@@ -348,11 +348,10 @@ export default function ContactPage() {
 
               {/* RIGHT SIDE: Obsidian Contact Details Card (5 Cols) */}
               <div
-                className={`lg:col-span-5 transition-all duration-700 delay-200 ease-out ${
-                  isVisible
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-8"
-                }`}
+                className={`lg:col-span-5 transition-all duration-700 delay-200 ease-out ${isVisible
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-8"
+                  }`}
               >
                 <div className="h-full bg-[#111112] text-white border border-[#D4AF37]/30 p-7 sm:p-10 shadow-[0_28px_75px_-20px_rgba(0,0,0,0.45)] flex flex-col justify-between relative overflow-hidden">
                   {/* Top Champagne Gold Accent */}
@@ -384,10 +383,10 @@ export default function ContactPage() {
                             Mon–Sat • Local & Overseas Landlords
                           </p>
                           <a
-                            href="tel:+971555099157"
+                            href="tel:+971555734830"
                             className="font-[family-name:var(--font-plus-jakarta)] text-xs font-bold tracking-[0.14em] text-[#E6C77A] hover:text-[#D4AF37] transition-colors"
                           >
-                            +971 55 509 9157
+                            +971 55 573 4830
                           </a>
                         </div>
                       </div>
@@ -435,10 +434,12 @@ export default function ContactPage() {
 
                   {/* Bottom Credentials & Socials */}
                   <div className="mt-9 pt-6 border-t border-white/10 space-y-5">
+
                     <div className="inline-flex items-center gap-2 bg-white/[0.04] border border-[#D4AF37]/30 px-3 py-1.5 text-[10px] font-[family-name:var(--font-plus-jakarta)] font-bold uppercase tracking-[0.18em] text-[#E6C77A]">
                       <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
-                      <span>RERA Registered #1162 • 19+ Yrs Experience</span>
+                      <span>Trusted Property Experts • 10+ Yrs Experience</span>
                     </div>
+
 
                     <div className="flex items-center justify-between gap-4">
                       <span className="font-[family-name:var(--font-plus-jakarta)] text-[10px] font-bold text-white/50 uppercase tracking-[0.18em]">
@@ -522,16 +523,15 @@ export default function ContactPage() {
         </section>
 
         {/* ================= 3. DUBAI OFFICE MAP ================= */}
-                          <div className=" h-[1px] w-full bg-[#111111]/12 mb-10" />
+        <div className=" h-[1px] w-full bg-[#111111]/12 mb-10" />
 
         <section className="pb-20 md:pb-20 relative z-10">
           <div className="max-w-7xl mx-auto px-6 md:px-10">
             <div
-              className={`bg-white border border-[#111111]/12 p-4 sm:p-6 shadow-[0_24px_65px_-22px_rgba(17,17,18,0.12)] grid grid-cols-1 lg:grid-cols-12 overflow-hidden transition-all duration-700 delay-300 ease-out ${
-                isVisible
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-8"
-              }`}
+              className={`bg-white border border-[#111111]/12 p-4 sm:p-6 shadow-[0_24px_65px_-22px_rgba(17,17,18,0.12)] grid grid-cols-1 lg:grid-cols-12 overflow-hidden transition-all duration-700 delay-300 ease-out ${isVisible
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-8"
+                }`}
             >
               {/* Left Address Panel (4 Cols) */}
               <div className="lg:col-span-4 p-6 sm:p-8 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-[#111111]/10">
@@ -552,28 +552,32 @@ export default function ContactPage() {
                     <div className="w-10 h-10 bg-[#F7F5F0] border border-[#D4AF37]/40 flex items-center justify-center text-[#C59B27] shrink-0">
                       <Building2 className="w-4 h-4" />
                     </div>
+
                     <div>
                       <h3 className="font-[family-name:var(--font-playfair)] text-[#111111] font-semibold text-base">
                         Manage Dubai Property
                       </h3>
                       <p className="font-[family-name:var(--font-plus-jakarta)] text-[10px] font-bold uppercase tracking-[0.16em] text-[#666666] mt-0.5">
-                        RERA Reg. #1162
+                        Professional Property Management
                       </p>
                     </div>
+
                   </div>
+
 
                   <div className="flex items-start gap-3.5">
                     <div className="w-10 h-10 bg-[#F7F5F0] border border-[#D4AF37]/40 flex items-center justify-center text-[#C59B27] shrink-0">
                       <MapPin className="w-4 h-4" />
                     </div>
                     <p className="font-[family-name:var(--font-inter)] text-[#4A4A4A] text-sm leading-relaxed">
-                      Mezzanine Floor, Liberty Building,
+                      Downtown Dubai,
                       <br />
-                      Al Quoz 3, Sheikh Zayed Road,
+                      Sheikh Mohammed Bin Rashid Boulevard,
                       <br />
-                      Dubai, UAE
+                      Dubai, United Arab Emirates
                     </p>
                   </div>
+
                 </div>
 
                 <a
@@ -588,9 +592,10 @@ export default function ContactPage() {
               </div>
 
               {/* Right Map Frame (8 Cols) */}
+
               <div className="lg:col-span-8 h-[340px] sm:h-[400px] lg:h-auto min-h-[340px] relative bg-[#EAE6DE] overflow-hidden">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14442.67876518669!2d55.2401414!3d25.1392479!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6d5a7c6f6d5b%3A0x6b6f6d5a7c6f6d5b!2sAl%20Quoz%203%2C%20Al%20Quoz%20-%20Dubai%20-%20United%20Arab%20Emirates!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
+                  src="https://www.google.com/maps?q=Downtown%20Dubai%2C%20United%20Arab%20Emirates&output=embed"
                   width="100%"
                   height="100%"
                   style={{
@@ -600,10 +605,11 @@ export default function ContactPage() {
                   allowFullScreen=""
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="Manage Dubai Property Office Location"
+                  title="Downtown Dubai, United Arab Emirates"
                 />
                 <div className="pointer-events-none absolute inset-0 border border-[#D4AF37]/20" />
               </div>
+
             </div>
           </div>
         </section>

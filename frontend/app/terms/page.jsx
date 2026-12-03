@@ -205,10 +205,10 @@ export default function TermsOfUsePage() {
             <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 px-4 py-1.5 bg-white/[0.04] border border-[#D4AF37]/25 text-[10px] font-[family-name:var(--font-plus-jakarta)] font-semibold uppercase tracking-[0.18em] text-[#E5C356]">
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
-                RERA Reg. #1162
+                Dubai Property Management Experts
               </span>
               <span className="text-white/25">•</span>
-              <span>19+ Years Experience</span>
+              <span>10+ Years Experience</span>
               <span className="text-white/25">•</span>
               <span>Dubai, UAE</span>
             </div>
@@ -279,7 +279,7 @@ export default function TermsOfUsePage() {
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-white/20 hover:border-[#D4AF37] text-white font-[family-name:var(--font-plus-jakarta)] text-[11px] font-semibold transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#E5C356]" />
-                  +971 55 509 9157
+                  +971 55 573 4830
                 </a>
               </div>
             </div>

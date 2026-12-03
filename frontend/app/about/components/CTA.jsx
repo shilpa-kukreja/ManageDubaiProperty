@@ -65,9 +65,8 @@ export default function ProfessionalCTA() {
       <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-10">
         {/* Architectural Split Container */}
         <div
-          className={`grid grid-cols-1 lg:grid-cols-12 bg-white border border-[#111111]/12 shadow-[0_24px_65px_-22px_rgba(17,17,18,0.14)] overflow-hidden transition-all duration-700 ease-out ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
+          className={`grid grid-cols-1 lg:grid-cols-12 bg-white border border-[#111111]/12 shadow-[0_24px_65px_-22px_rgba(17,17,18,0.14)] overflow-hidden transition-all duration-700 ease-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            }`}
         >
           {/* Left: Editorial Advisory Copy (7 Cols) */}
           <div className="lg:col-span-7 p-8 sm:p-12 border-b lg:border-b-0 lg:border-r border-[#111111]/10 flex flex-col justify-center relative">
@@ -75,9 +74,11 @@ export default function ProfessionalCTA() {
 
             <div className="inline-flex items-center gap-3 mb-4">
               <span className="w-8 h-[1px] bg-[#D4AF37]" />
+
               <span className="font-[family-name:var(--font-plus-jakarta)] text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.24em] text-[#C59B27]">
-                Direct Advisory • RERA #1162
+                Direct Advisory • Dubai Property Experts
               </span>
+
             </div>
 
             <h2 className="font-[family-name:var(--font-playfair)] text-3xl sm:text-4xl lg:text-[2.75rem] font-medium text-[#111111] leading-[1.15] tracking-tight mb-4">
@@ -143,7 +144,7 @@ export default function ProfessionalCTA() {
 
               <span className="inline-flex items-center gap-1.5 text-[#E6C77A]/80">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
-                <span>19+ Yrs</span>
+                <span>10+ Yrs</span>
               </span>
             </div>
           </div>

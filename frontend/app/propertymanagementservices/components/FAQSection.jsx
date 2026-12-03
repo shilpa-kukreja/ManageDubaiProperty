@@ -45,7 +45,7 @@ const FAQS = [
   {
     question: "Who Regulates Property Management Businesses in Dubai?",
     answer:
-      "Property management activities in Dubai fall under the regulatory framework of the Real Estate Regulatory Agency (RERA), which operates under the Dubai Land Department (DLD). Property management companies are expected to follow applicable regulations, maintain transparent business practices, protect their clients' interests and conduct transactions professionally.",
+      "Property management activities in Dubai fall under the regulatory framework of the Real Estate Regulatory Agency , which operates under the Dubai Land Department (DLD). Property management companies are expected to follow applicable regulations, maintain transparent business practices, protect their clients' interests and conduct transactions professionally.",
   },
   {
     question: "What Services Are Included in Professional Property Management?",

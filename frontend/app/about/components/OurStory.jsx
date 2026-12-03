@@ -65,11 +65,10 @@ export default function OurStory() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* LEFT SIDE: Architectural Image Frame (6 Cols) */}
           <div
-            className={`lg:col-span-6 relative transition-all duration-700 ease-out ${
-              isVisible
+            className={`lg:col-span-6 relative transition-all duration-700 ease-out ${isVisible
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 translate-y-8"
-            }`}
+              }`}
           >
             <div className="relative bg-[#111112] p-2.5 sm:p-3 border border-[#D4AF37]/35 shadow-[0_28px_75px_-22px_rgba(17,17,18,0.28)]">
               <div className="relative aspect-[4/4] sm:aspect-[5/4] overflow-hidden bg-[#1B1B1D] group">
@@ -83,26 +82,27 @@ export default function OurStory() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0F]/75 via-transparent to-transparent" />
 
                 {/* Bottom Credential Strip */}
+
                 <div className="absolute bottom-3 left-3 right-3 bg-[#111112]/90 backdrop-blur-md border border-[#D4AF37]/35 px-4 py-2.5 flex items-center justify-between gap-3">
                   <span className="font-[family-name:var(--font-plus-jakarta)] text-[10px] font-bold uppercase tracking-[0.18em] text-[#E6C77A] inline-flex items-center gap-1.5">
                     <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
-                    RERA Registered #1162
+                    Trusted Property Experts
                   </span>
                   <span className="font-[family-name:var(--font-playfair)] italic text-xs text-white/85">
-                    19+ Years in Dubai
+                    10+ Years in Dubai
                   </span>
                 </div>
+
               </div>
             </div>
           </div>
 
           {/* RIGHT SIDE: Editorial Story (6 Cols) */}
           <div
-            className={`lg:col-span-6 transition-all duration-700 delay-150 ease-out ${
-              isVisible
+            className={`lg:col-span-6 transition-all duration-700 delay-150 ease-out ${isVisible
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 translate-y-8"
-            }`}
+              }`}
           >
             <div className="inline-flex items-center gap-3 mb-4">
               <span className="w-8 h-[1px] bg-[#D4AF37]" />
@@ -128,7 +128,7 @@ export default function OurStory() {
               </p>
 
               <p className="font-[family-name:var(--font-inter)] text-[#4A4E54] text-sm sm:text-[15px] leading-relaxed">
-                Over 19+ years of operating in the Dubai market, we have built
+                Over 10+ years of operating in the Dubai market, we have built
                 disciplined systems around verified tenant screening, Ejari and
                 DLD compliance, scheduled inspections, and timely rent
                 reporting—protecting your asset through every market cycle.

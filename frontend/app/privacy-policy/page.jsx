@@ -38,7 +38,7 @@ const DISCLOSURE_ITEMS = [
   },
   {
     title: "Protection of the Company and Others",
-    body: "We disclose information when required by law, RERA/DLD regulations, terms enforcement, or to protect the rights, property, or safety of Manage Dubai Property, its team, and others.",
+    body: "We disclose information when required by law, DLD regulations, terms enforcement, or to protect the rights, property, or safety of Manage Dubai Property, its team, and others.",
   },
   {
     title: "With Your Consent",
@@ -74,12 +74,14 @@ export default function PrivacyPolicyPage() {
             </h1>
 
             <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 px-4 py-1.5 bg-white/[0.04] border border-[#D4AF37]/25 text-[10px] font-[family-name:var(--font-plus-jakarta)] font-semibold uppercase tracking-[0.18em] text-[#E5C356]">
+
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
-                RERA Reg. #1162
+                Trusted Property Management
               </span>
+
               <span className="text-white/25">•</span>
-              <span>19+ Years Experience</span>
+              <span>10+ Years Experience</span>
               <span className="text-white/25">•</span>
               <span>Dubai, UAE</span>
             </div>
@@ -192,9 +194,8 @@ export default function PrivacyPolicyPage() {
                 {DISCLOSURE_ITEMS.map((item, idx) => (
                   <div
                     key={item.title}
-                    className={`bg-white p-4 sm:p-5 border border-[#D4AF37]/25 hover:border-[#D4AF37]/60 transition-colors ${
-                      idx === DISCLOSURE_ITEMS.length - 1 ? "md:col-span-2" : ""
-                    }`}
+                    className={`bg-white p-4 sm:p-5 border border-[#D4AF37]/25 hover:border-[#D4AF37]/60 transition-colors ${idx === DISCLOSURE_ITEMS.length - 1 ? "md:col-span-2" : ""
+                      }`}
                   >
                     <div className="flex items-center gap-2 mb-1.5">
                       <span className="font-[family-name:var(--font-plus-jakarta)] text-[10px] font-bold tracking-[0.2em] text-[#C59B27]">
@@ -269,7 +270,7 @@ export default function PrivacyPolicyPage() {
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-white/20 hover:border-[#D4AF37] text-white font-[family-name:var(--font-plus-jakarta)] text-[11px] font-semibold transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#E5C356]" />
-                  +971 55 509 9157
+                  +971 55 573 4830
                 </a>
               </div>
             </div>

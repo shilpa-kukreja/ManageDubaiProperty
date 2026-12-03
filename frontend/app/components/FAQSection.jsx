@@ -74,7 +74,7 @@ const FAQS = [
     tag: "24/7 Engineering SLA",
     question: "How do you handle property maintenance and repairs?",
     answer:
-      "Our vetted, RERA-compliant contractor network operates 24/7. Urgent issues are stabilized immediately to prevent property damage, while routine repairs include itemized estimates and before/after photo documentation.",
+      "Our trusted network of vetted contractors provides 24/7 maintenance support. Urgent issues are addressed promptly to minimize property damage, while routine repairs include detailed cost estimates and before-and-after photo documentation for complete transparency.",
     keyTakeaway: "24/7 emergency dispatch + before/after photo verification",
   },
   {
@@ -320,7 +320,7 @@ export default function PremiumFAQSection() {
 
                     <div className="inline-flex items-center gap-1.5 text-[11px] font-[family-name:var(--font-plus-jakarta)] text-white/75">
                       <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
-                      <span>RERA Reg. 1162</span>
+                      <span>Professional Property Management</span>
                     </div>
                   </div>
 

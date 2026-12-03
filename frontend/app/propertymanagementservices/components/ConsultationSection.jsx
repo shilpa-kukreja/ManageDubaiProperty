@@ -91,11 +91,13 @@ export default function ConsultationSection() {
     }
   };
 
-  const badges = [
-    "RERA-certified agency",
-    // "Overseas owners welcome",
-    "Transparent reporting"
-  ];
+ 
+const badges = [
+  "Experienced Dubai Property Experts",
+  // "Overseas Owners Welcome",
+  "Transparent Reporting",
+];
+
 
   return (
     <section id="consultation" className={`${playfair.variable} ${inter.variable} py-8 md:py-12 bg-[#fcfbf9] overflow-hidden relative border-t border-[#f3f4f6]`}>

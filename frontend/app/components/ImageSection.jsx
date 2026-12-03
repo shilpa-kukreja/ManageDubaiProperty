@@ -86,11 +86,10 @@ export default function SnaggingParallaxSection() {
           <div className="flex flex-col items-center text-center">
             {/* Eyebrow in Champagne Gold */}
             <div
-              className={`inline-flex items-center justify-center gap-3 mb-5 transition-all duration-700 ease-out ${
-                isVisible
+              className={`inline-flex items-center justify-center gap-3 mb-5 transition-all duration-700 ease-out ${isVisible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-6"
-              }`}
+                }`}
             >
               <span className="w-8 h-[1px] bg-[#D4AF37]" />
               <span className="font-[family-name:var(--font-plus-jakarta)] text-[#D4AF37] text-[11px] font-bold uppercase tracking-[0.25em]">
@@ -101,11 +100,10 @@ export default function SnaggingParallaxSection() {
 
             {/* Heading with Gold Italic Emphasis */}
             <h2
-              className={`font-[family-name:var(--font-playfair)] text-3xl sm:text-5xl lg:text-[3.5rem] font-medium text-white leading-[1.12] tracking-tight mb-5 transition-all duration-700 delay-100 ease-out ${
-                isVisible
+              className={`font-[family-name:var(--font-playfair)] text-3xl sm:text-5xl lg:text-[3.5rem] font-medium text-white leading-[1.12] tracking-tight mb-5 transition-all duration-700 delay-100 ease-out ${isVisible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-6"
-              }`}
+                }`}
             >
               Your Dubai Property, <br className="hidden sm:block" />
               <span className="italic text-[#D4AF37]">
@@ -114,25 +112,25 @@ export default function SnaggingParallaxSection() {
             </h2>
 
             {/* Concise Subcopy */}
+
             <p
-              className={`font-[family-name:var(--font-inter)] text-white/75 text-sm sm:text-[16px] leading-relaxed max-w-2xl mx-auto mb-9 transition-all duration-700 delay-200 ease-out ${
-                isVisible
+              className={`font-[family-name:var(--font-inter)] text-white/75 text-sm sm:text-[16px] leading-relaxed max-w-2xl mx-auto mb-9 transition-all duration-700 delay-200 ease-out ${isVisible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-6"
-              }`}
+                }`}
             >
               From verified tenant placement and Ejari registration to 24/7
-              maintenance and periodic inspections—our RERA-licensed Dubai team
-              protects your asset wherever you are in the world.
+              maintenance and periodic inspections—our experienced local property
+              management team protects your investment wherever you are in the world.
             </p>
+
 
             {/* CTA Buttons Row */}
             <div
-              className={`flex flex-wrap items-center justify-center gap-4 transition-all duration-700 delay-300 ease-out ${
-                isVisible
+              className={`flex flex-wrap items-center justify-center gap-4 transition-all duration-700 delay-300 ease-out ${isVisible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-6"
-              }`}
+                }`}
             >
               <button
                 type="button"
@@ -161,7 +159,7 @@ export default function SnaggingParallaxSection() {
               }`}
             >
               <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
-              <span>RERA Registered #1162 • 19+ Years in Dubai</span>
+              <span>RERA Registered #1162 • 10+ Years in Dubai</span>
             </div> */}
           </div>
         </div>

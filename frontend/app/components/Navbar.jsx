@@ -67,106 +67,105 @@ export default function Navbar() {
     >
       {/* STICKY ARCHITECTURAL HEADER — sits in flow, no overlap */}
       <header
-        className={`sticky z-50 top-0 inset-x-0 transition-all duration-300 ${
-          scrolled
-            ? "bg-[#F7F5F0]/95 backdrop-blur-md border-b border-[#111111]/12 shadow-[0_12px_35px_-15px_rgba(0,0,0,0.12)]"
-            : "bg-[#F7F5F0]/90 backdrop-blur-sm border-b border-[#111111]/10"
-        }`}
+        className={`sticky z-50 top-0 inset-x-0 transition-all duration-300 ${scrolled
+          ? "bg-[#F7F5F0]/95 backdrop-blur-md border-b border-[#111111]/12 shadow-[0_12px_35px_-15px_rgba(0,0,0,0.12)]"
+          : "bg-[#F7F5F0]/90 backdrop-blur-sm border-b border-[#111111]/10"
+          }`}
       >
         {/* Top Champagne Gold Accent Hairline */}
         <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#96683f] to-transparent opacity-70" />
 
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <div className="flex h-[76px] items-center justify-between gap-4">
-           {/* ---- Bespoke Luxury Animated Brand Signature ---- */}
-<Link
-  href="/"
-  aria-label="Manage Dubai Property Home"
-  className="flex items-center gap-3 group shrink-0 focus:outline-none"
->
-  {/* Architectural Crest Badge */}
-  <div className="relative w-9 h-9 bg-[#111112] border border-[#D4AF37]/45 flex items-center justify-center text-[#E5C356] overflow-hidden shadow-[0_10px_24px_-8px_rgba(17,17,18,0.45)] transition-all duration-300 group-hover:border-[#E5C356] group-hover:shadow-[0_10px_28px_-6px_rgba(212,175,55,0.35)]">
-    {/* Subtle Inner Hairline Frame */}
-    <span
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-[2px] border border-[#D4AF37]/20"
-    />
+            {/* ---- Bespoke Luxury Animated Brand Signature ---- */}
+            <Link
+              href="/"
+              aria-label="Manage Dubai Property Home"
+              className="flex items-center gap-3 group shrink-0 focus:outline-none"
+            >
+              {/* Architectural Crest Badge */}
+              <div className="relative w-9 h-9 bg-[#111112] border border-[#D4AF37]/45 flex items-center justify-center text-[#E5C356] overflow-hidden shadow-[0_10px_24px_-8px_rgba(17,17,18,0.45)] transition-all duration-300 group-hover:border-[#E5C356] group-hover:shadow-[0_10px_28px_-6px_rgba(212,175,55,0.35)]">
+                {/* Subtle Inner Hairline Frame */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-[2px] border border-[#D4AF37]/20"
+                />
 
-    {/* Continuous Diagonal Champagne Light Sweep */}
-    <span
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-y-0 -left-full w-1/2 bg-gradient-to-r from-transparent via-[#E5C356]/35 to-transparent skew-x-[-24deg] animate-[maisonSweep_4.2s_cubic-bezier(0.22,1,0.36,1)_infinite]"
-    />
+                {/* Continuous Diagonal Champagne Light Sweep */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 -left-full w-1/2 bg-gradient-to-r from-transparent via-[#E5C356]/35 to-transparent skew-x-[-24deg] animate-[maisonSweep_4.2s_cubic-bezier(0.22,1,0.36,1)_infinite]"
+                />
 
-    {/* Corner Architectural Tick Breathing Loop */}
-    <span
-      aria-hidden="true"
-      className="pointer-events-none absolute top-0 right-0 w-2 h-2 border-t border-r border-[#E5C356]/70 animate-[maisonGlow_3.2s_ease-in-out_infinite]"
-    />
-    <span
-      aria-hidden="true"
-      className="pointer-events-none absolute bottom-0 left-0 w-2 h-2 border-b border-l border-[#E5C356]/70 animate-[maisonGlow_3.2s_ease-in-out_1.6s_infinite]"
-    />
+                {/* Corner Architectural Tick Breathing Loop */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 right-0 w-2 h-2 border-t border-r border-[#E5C356]/70 animate-[maisonGlow_3.2s_ease-in-out_infinite]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-0 left-0 w-2 h-2 border-b border-l border-[#E5C356]/70 animate-[maisonGlow_3.2s_ease-in-out_1.6s_infinite]"
+                />
 
-    {/* Architectural Crest SVG */}
-    <svg
-      width="17"
-      height="19"
-      viewBox="0 0 24 28"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="relative z-10 animate-[maisonDrift_4.6s_ease-in-out_infinite]"
-    >
-      <path
-        d="M12 2.5L3 9.8V25.5H21V9.8L12 2.5Z"
-        stroke="currentColor"
-        strokeWidth="1.65"
-        strokeLinejoin="miter"
-      />
-      <path
-        d="M12 6.8L6.5 11.4V25.5"
-        stroke="currentColor"
-        strokeWidth="1.1"
-        strokeOpacity="0.55"
-      />
-      <path
-        d="M9.5 25.5V16.5H14.5V25.5"
-        stroke="currentColor"
-        strokeWidth="1.65"
-      />
-      <line
-        x1="12"
-        y1="10.5"
-        x2="12"
-        y2="13.5"
-        stroke="#E5C356"
-        strokeWidth="1.5"
-        className="animate-[maisonGlow_3.2s_ease-in-out_infinite]"
-      />
-    </svg>
-  </div>
+                {/* Architectural Crest SVG */}
+                <svg
+                  width="17"
+                  height="19"
+                  viewBox="0 0 24 28"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="relative z-10 animate-[maisonDrift_4.6s_ease-in-out_infinite]"
+                >
+                  <path
+                    d="M12 2.5L3 9.8V25.5H21V9.8L12 2.5Z"
+                    stroke="currentColor"
+                    strokeWidth="1.65"
+                    strokeLinejoin="miter"
+                  />
+                  <path
+                    d="M12 6.8L6.5 11.4V25.5"
+                    stroke="currentColor"
+                    strokeWidth="1.1"
+                    strokeOpacity="0.55"
+                  />
+                  <path
+                    d="M9.5 25.5V16.5H14.5V25.5"
+                    stroke="currentColor"
+                    strokeWidth="1.65"
+                  />
+                  <line
+                    x1="12"
+                    y1="10.5"
+                    x2="12"
+                    y2="13.5"
+                    stroke="#E5C356"
+                    strokeWidth="1.5"
+                    className="animate-[maisonGlow_3.2s_ease-in-out_infinite]"
+                  />
+                </svg>
+              </div>
 
-  {/* Wordmark & RERA Credential */}
-  <div className="flex flex-col">
-    <span className="font-[family-name:var(--font-playfair)] font-semibold text-[16px] sm:text-[18px] leading-none text-[#111111] tracking-[-0.015em]">
-      Manage{" "}
-      <span className="italic font-medium bg-gradient-to-r from-[#B88B1E] via-[#E5C356] to-[#B88B1E] bg-[length:220%_auto] bg-clip-text text-transparent animate-[maisonGoldSheen_5s_linear_infinite]">
-        Dubai
-      </span>{" "}
-      Property
-    </span>
+              {/* Wordmark & RERA Credential */}
+              <div className="flex flex-col">
+                <span className="font-[family-name:var(--font-playfair)] font-semibold text-[16px] sm:text-[18px] leading-none text-[#111111] tracking-[-0.015em]">
+                  Manage{" "}
+                  <span className="italic font-medium bg-gradient-to-r from-[#B88B1E] via-[#E5C356] to-[#B88B1E] bg-[length:220%_auto] bg-clip-text text-transparent animate-[maisonGoldSheen_5s_linear_infinite]">
+                    Dubai
+                  </span>{" "}
+                  Property
+                </span>
 
-    <div className="flex items-center gap-1.5 mt-1">
-      <span className="w-2.5 h-[1px] bg-[#D4AF37]" />
-      <span className="font-[family-name:var(--font-plus-jakarta)] text-[8px] font-bold uppercase tracking-[0.22em] text-[#5C5F66]">
-        Private Asset Stewardship • RERA 1162
-      </span>
-    </div>
-  </div>
+                <div className="flex items-center gap-1.5 mt-1">
+                  <span className="w-2.5 h-[1px] bg-[#D4AF37]" />
+                  <span className="font-[family-name:var(--font-plus-jakarta)] text-[8px] font-bold uppercase tracking-[0.22em] text-[#5C5F66]">
+                    Private Asset Stewardship
+                  </span>
+                </div>
+              </div>
 
-  <style
-    dangerouslySetInnerHTML={{
-      __html: `
+              <style
+                dangerouslySetInnerHTML={{
+                  __html: `
         @keyframes maisonSweep {
           0% { left: -65%; opacity: 0; }
           15% { opacity: 1; }
@@ -186,9 +185,9 @@ export default function Navbar() {
           100% { background-position: 220% center; }
         }
       `,
-    }}
-  />
-</Link>
+                }}
+              />
+            </Link>
             {/* ---- Desktop Navigation ---- */}
             <nav aria-label="Primary" className="hidden lg:flex items-center gap-7">
               {NAV_LINKS.map((link) => {
@@ -199,17 +198,15 @@ export default function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`group relative py-2 font-[family-name:var(--font-plus-jakarta)] text-[11px] font-bold uppercase tracking-[0.18em] transition-colors duration-300 ${
-                      isActive
-                        ? "text-[#96683f]"
-                        : "text-[#111111]/75 hover:text-[#96683f]"
-                    }`}
+                    className={`group relative py-2 font-[family-name:var(--font-plus-jakarta)] text-[11px] font-bold uppercase tracking-[0.18em] transition-colors duration-300 ${isActive
+                      ? "text-[#96683f]"
+                      : "text-[#111111]/75 hover:text-[#96683f]"
+                      }`}
                   >
                     <span>{link.label}</span>
                     <span
-                      className={`absolute bottom-0 left-0 h-[1.5px] bg-[#96683f] transition-all duration-300 ${
-                        isActive ? "w-full" : "w-0 group-hover:w-full"
-                      }`}
+                      className={`absolute bottom-0 left-0 h-[1.5px] bg-[#96683f] transition-all duration-300 ${isActive ? "w-full" : "w-0 group-hover:w-full"
+                        }`}
                     />
                   </Link>
                 );
@@ -254,11 +251,10 @@ export default function Navbar() {
 
       {/* ============ MOBILE OBSIDIAN CONCIERGE DRAWER ============ */}
       <div
-        className={`fixed inset-0 z-[60] lg:hidden transition-opacity duration-300 ${
-          mobileOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
-        }`}
+        className={`fixed inset-0 z-[60] lg:hidden transition-opacity duration-300 ${mobileOpen
+          ? "opacity-100 pointer-events-auto"
+          : "opacity-0 pointer-events-none"
+          }`}
       >
         {/* Backdrop */}
         <div
@@ -268,15 +264,15 @@ export default function Navbar() {
 
         {/* Dark Architectural Panel matching Process & CTA sections */}
         <aside
-          className={`absolute right-0 top-0 h-full w-[86%] max-w-sm bg-[#0E0E10] text-white border-l border-[#D4AF37]/25 shadow-2xl flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] will-change-transform ${
-            mobileOpen ? "translate-x-0" : "translate-x-full"
-          }`}
+          className={`absolute right-0 top-0 h-full w-[86%] max-w-sm bg-[#0E0E10] text-white border-l border-[#D4AF37]/25 shadow-2xl flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] will-change-transform ${mobileOpen ? "translate-x-0" : "translate-x-full"
+            }`}
         >
           {/* Corner Gold Accent */}
           <span className="pointer-events-none absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-[#D4AF37]" />
 
           {/* Drawer Header */}
           <div className="flex items-center justify-between px-6 h-[76px] border-b border-white/10">
+
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}
@@ -287,9 +283,10 @@ export default function Navbar() {
                 Property
               </span>
               <span className="font-[family-name:var(--font-plus-jakarta)] text-[9px] font-bold uppercase tracking-[0.2em] text-[#D4AF37]/80 mt-1">
-                RERA Registered #1162
+                Premium Property Management
               </span>
             </Link>
+
 
             <button
               type="button"
