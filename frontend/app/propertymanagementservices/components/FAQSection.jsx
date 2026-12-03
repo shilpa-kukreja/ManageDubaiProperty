@@ -16,13 +16,14 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+
 const FAQS = [
   {
     question: "Why Should I Choose Professional Property Management Instead of Managing My Property Myself?",
     answer:
       "Managing a rental property involves more than simply finding tenants. It requires consistent attention to marketing, tenant selection, rental payments, legal documentation, property inspections and ongoing maintenance. A professional property management team handles these responsibilities efficiently, allowing you to enjoy the benefits of property ownership without dealing with everyday management challenges.",
   },
-   {
+  {
     question: "Can a Property Management Company Collect Rent and Issue Tenancy Notices on My Behalf?",
     answer:
       "Yes. An authorised property management company can collect rental payments, coordinate tenancy-related communications, arrange property maintenance and manage other rental responsibilities on behalf of the landlord. Any formal notices or legal actions must comply with applicable Dubai tenancy laws and the terms of the owner's authorisation.",
@@ -43,9 +44,9 @@ const FAQS = [
       "Setting the right rental value starts with understanding current market conditions. We evaluate similar properties, neighbourhood demand, location advantages and recent rental trends to recommend a competitive asking price. Our approach helps property owners attract genuine tenants while achieving a strong rental return.",
   },
   {
-    question: "Who Regulates Property Management Businesses in Dubai?",
+    question: "What Regulations Apply to Property Management Businesses in Dubai?",
     answer:
-      "Property management activities in Dubai fall under the regulatory framework of the Real Estate Regulatory Agency , which operates under the Dubai Land Department (DLD). Property management companies are expected to follow applicable regulations, maintain transparent business practices, protect their clients' interests and conduct transactions professionally.",
+      "Property management activities in Dubai operate within the regulatory framework established by the Dubai Land Department (DLD) and applicable real estate laws. Property management businesses must follow relevant regulations, maintain transparent business practices, protect their clients' interests and conduct transactions professionally.",
   },
   {
     question: "What Services Are Included in Professional Property Management?",
@@ -57,8 +58,8 @@ const FAQS = [
     answer:
       "Getting started is straightforward. First, contact our team and share the basic details of your property. We will guide you through the required paperwork and documentation. Once everything has been reviewed, you can proceed with signing a property management agreement and completing the applicable service fee. Our team will then take care of the agreed management responsibilities.",
   },
- 
 ];
+
 
 export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState(-1);
