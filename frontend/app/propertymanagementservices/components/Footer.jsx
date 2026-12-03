@@ -226,7 +226,7 @@ export default function Footer() {
                     href="tel:+971123456789"
                     className="hover:text-[#96683f] transition-colors"
                   >
-                    +971 12 345 6789
+                    +971 55 573 4830
                   </a>
                 </li>
                 <li>
