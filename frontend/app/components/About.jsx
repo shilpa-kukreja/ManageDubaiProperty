@@ -194,7 +194,7 @@ export default function AboutSection() {
               <div>
                 <div className="font-[family-name:var(--font-playfair)] text-2xl sm:text-3xl font-semibold text-[#111111]">
                   <AnimatedCounter
-                    target={19}
+                    target={10}
                     suffix="+"
                     duration={1500}
                     trigger={isVisible}
