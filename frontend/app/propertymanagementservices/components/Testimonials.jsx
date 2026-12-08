@@ -10,50 +10,52 @@ const inter = Inter({
   weight: ["400", "500", "600", "700"],
 });
 
+
 const TESTIMONIALS = [
   {
     quote:
-      "Managing a property remotely can be challenging, but this team has made the entire process effortless. From regular property updates to handling maintenance requests, everything is managed with great attention to detail. Their reliable service gives me complete peace of mind.",
-    author: "Michael Chen",
-    role: "Commercial Landlord, DIFC",
-    initials: "MC",
+      "I own multiple properties across Dubai Hills and The Views, so having a dependable management team is essential. They handle tenant coordination, maintenance, and regular updates efficiently. I appreciate the attention they give to each property and the peace of mind they provide.",
+    author: "Aamir Mobin",
+    role: "Multiple Property Owner · Dubai Hills & The Views",
+    initials: "AM",
   },
   {
     quote:
-      "What impressed me most was their organized approach and attention to every detail. I was kept informed throughout the entire process, from property inspections to tenant selection. Their professionalism has made managing my Dubai investment much easier.",
-    author: "James Anderson",
-    role: "Real Estate Investor, Downtown Dubai",
-    initials: "JA",
+      "As a JLT property owner, I value clear communication and professional property management. The team has been excellent at coordinating inspections, handling tenant requirements, and keeping me informed. Their organised approach makes ownership much more convenient.",
+    author: "Stephan Cochrane",
+    role: "Property Owner · JLT",
+    initials: "SC",
   },
   {
     quote:
-      "Living outside the UAE, I wanted a team that could manage my property without constant supervision. They took care of the documentation, property improvements, and tenant placement efficiently. The entire experience has been smooth and professionally handled.",
-    author: "Sarah Williams",
-    role: "Property Owner, Dubai Marina",
-    initials: "SW",
+      "Managing multiple properties in JLT requires consistent attention and reliable coordination. Their team takes care of tenant placement, documentation, and ongoing property requirements without unnecessary complications. I particularly appreciate their proactive communication and efficient service.",
+    author: "Banji Adesanmi",
+    role: "Multiple Property Owner · JLT",
+    initials: "BA",
   },
   {
     quote:
-      "I appreciate how quickly their team responds to every request. Whether it's routine maintenance or an unexpected repair, I always receive clear updates and practical solutions. Their honest communication and dependable service make a real difference.",
-    author: "David Thompson",
-    role: "Villa Owner, Arabian Ranches",
-    initials: "DT",
+      "Managing properties in DIFC and Downtown requires a team that understands different property requirements. Their prompt response to maintenance requests and transparent communication have made the experience much easier. I know my properties are receiving consistent attention.",
+    author: "Mohammed Abdullah",
+    role: "Property Owner · DIFC & Downtown Dubai",
+    initials: "MA",
   },
   {
     quote:
-      "Choosing the right property management company has made a significant difference to my investment experience. Their understanding of Dubai's rental market, professional tenant management, and consistent property care really stand out. I am extremely satisfied with their service.",
-    author: "Robert Mitchell",
-    role: "Property Investor, Business Bay",
-    initials: "RM",
+      "Business Bay is a competitive rental market, and having the right management team makes a real difference. Their understanding of tenant expectations, rental management, and property maintenance has helped make my ownership experience straightforward and stress-free.",
+    author: "Dr. Abbas",
+    role: "Property Owner · Business Bay",
+    initials: "DA",
   },
   {
     quote:
-      "From marketing the property to managing tenant requirements, everything has been handled professionally. Their maintenance coordination and regular communication ensure my property stays in excellent condition. I would certainly recommend their services to property owners in Dubai.",
-    author: "Emily Carter",
-    role: "Residential Landlord, Palm Jumeirah",
-    initials: "EC",
+      "Owning a property in JBR means maintaining high standards and ensuring tenants receive proper support. Their team manages property marketing, tenant communication, and maintenance coordination professionally. I appreciate their consistent service and attention to detail.",
+    author: "Dr. Faisal",
+    role: "Property Owner · JBR",
+    initials: "DF",
   },
 ];
+
 
 export default function Testimonials() {
   const [activeIndex, setActiveIndex] = useState(0);

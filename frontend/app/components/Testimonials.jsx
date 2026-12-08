@@ -23,50 +23,52 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 
+
 const TESTIMONIALS = [
   {
     quote:
-      "Managing my Dubai property from the UK used to feel complicated, but their team has made everything remarkably straightforward. From tenant coordination to regular property updates and maintenance, everything is handled professionally. I have complete confidence knowing my investment is in good hands.",
-    author: "Michael Chen",
-    role: "Property Investor, London, UK",
-    initials: "MC",
+      "I own multiple properties across Dubai Hills and The Views, so having a dependable management team is essential. They handle tenant coordination, maintenance, and regular updates efficiently. I appreciate the attention they give to each property and the peace of mind they provide.",
+    author: "Aamir Mobin",
+    role: "Multiple Property Owner · Dubai Hills & The Views",
+    initials: "AM",
   },
   {
     quote:
-      "I invested in Dubai real estate from the United States and needed a reliable team on the ground. Their organized approach to tenant sourcing, property inspections, and rental management has made ownership completely hassle-free. Communication is consistent, clear, and professional.",
-    author: "James Anderson",
-    role: "Real Estate Investor, New York, USA",
-    initials: "JA",
+      "As a JLT property owner, I value clear communication and professional property management. The team has been excellent at coordinating inspections, handling tenant requirements, and keeping me informed. Their organised approach makes ownership much more convenient.",
+    author: "Stephan Cochrane",
+    role: "Property Owner · JLT",
+    initials: "SC",
   },
   {
     quote:
-      "Living in Canada while owning property in Dubai means I need a management team I can trust. They have handled tenant placement, documentation, and maintenance coordination with great attention to detail. Their regular updates make me feel connected to my investment.",
-    author: "Sarah Williams",
-    role: "Overseas Property Owner, Toronto, Canada",
-    initials: "SW",
+      "Managing multiple properties in JLT requires consistent attention and reliable coordination. Their team takes care of tenant placement, documentation, and ongoing property requirements without unnecessary complications. I particularly appreciate their proactive communication and efficient service.",
+    author: "Banji Adesanmi",
+    role: "Multiple Property Owner · JLT",
+    initials: "BA",
   },
   {
     quote:
-      "What I value most is their responsiveness and transparency. Whenever a maintenance issue comes up, their team coordinates the necessary work and keeps me informed throughout. Managing my Dubai property from Australia has become much easier and more convenient.",
-    author: "David Thompson",
-    role: "Property Investor, Sydney, Australia",
-    initials: "DT",
+      "Managing properties in DIFC and Downtown requires a team that understands different property requirements. Their prompt response to maintenance requests and transparent communication have made the experience much easier. I know my properties are receiving consistent attention.",
+    author: "Mohammed Abdullah",
+    role: "Property Owner · DIFC & Downtown Dubai",
+    initials: "MA",
   },
   {
     quote:
-      "As an investor based in India, I wanted dependable local support for my Dubai property. Their team manages rental requirements, tenant communication, and ongoing property care efficiently. I particularly appreciate their professional approach and timely updates.",
-    author: "Robert Mitchell",
-    role: "Real Estate Investor, Mumbai, India",
-    initials: "RM",
+      "Business Bay is a competitive rental market, and having the right management team makes a real difference. Their understanding of tenant expectations, rental management, and property maintenance has helped make my ownership experience straightforward and stress-free.",
+    author: "Dr. Abbas",
+    role: "Property Owner · Business Bay",
+    initials: "DA",
   },
   {
     quote:
-      "Owning an investment property in Dubai while living in Germany requires reliable local management. From marketing and tenant selection to rental administration and property upkeep, their team has made the entire experience smooth and well-organized.",
-    author: "Emily Carter",
-    role: "International Property Investor, Berlin, Germany",
-    initials: "EC",
+      "Owning a property in JBR means maintaining high standards and ensuring tenants receive proper support. Their team manages property marketing, tenant communication, and maintenance coordination professionally. I appreciate their consistent service and attention to detail.",
+    author: "Dr. Faisal",
+    role: "Property Owner · JBR",
+    initials: "DF",
   },
 ];
+
 
 
 const AUTOSCROLL_TIME = 4500;
