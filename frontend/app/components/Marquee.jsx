@@ -23,18 +23,19 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 
 const ROW_ONE = [
-  { text: "Expert Management", italic: false },
-  { text: "Dubai Expertise", italic: true },
-  { text: "Complete Property Care", italic: false },
-  { text: "Total Peace of Mind", italic: true },
+  { text: "Strategic Property Management", italic: false },
+  { text: "Dubai Market Expertise", italic: true },
+  { text: "Dedicated Owner Support", italic: false },
+  { text: "Exceptional Property Care", italic: true },
 ];
 
 const ROW_TWO = [
   { text: "Dedicated Property Experts", badge: "DPM" },
-  { text: "Zero-Vacancy Leasing", badge: "ROI" },
-  { text: "24/7 Concierge Care", badge: "UAE" },
-  { text: "Transparent Reporting", badge: "100%" },
+  { text: "Strategic Tenant Placement", badge: "01" },
+  { text: "24/7 Maintenance Support", badge: "UAE" },
+  { text: "Transparent Owner Reporting", badge: "100%" },
 ];
+
 
 
 export default function MarqueeSection() {
