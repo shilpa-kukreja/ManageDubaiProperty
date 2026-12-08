@@ -58,7 +58,7 @@ export default function WhyChooseUsSection() {
                     Buying or letting well in Dubai takes more than scrolling through listings. You need an adviser who knows the market, respects your objectives, saves you effort and safeguards your money from the first viewing right through to signing.
                 </p>
                 <p>
-                  Dubai Property Management is a -certified agency, so strict rules and open dealings apply to every transaction. Your property is handled lawfully, ethically and efficiently, and the same standard covers tenant management, maintenance and financial reporting.
+                  Manage Dubai Property is a -certified agency, so strict rules and open dealings apply to every transaction. Your property is handled lawfully, ethically and efficiently, and the same standard covers tenant management, maintenance and financial reporting.
                 </p>
               </div>
 

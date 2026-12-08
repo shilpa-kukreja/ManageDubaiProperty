@@ -165,7 +165,7 @@ export default function CTASection() {
 
                 {/* Primary: WhatsApp Concierge */}
                 <a
-                  href={`https://wa.me/971555099157?text=${encodeURIComponent(
+                  href={`https://wa.me/971555734830?text=${encodeURIComponent(
                     `Hello, I own a ${selectedAsset} in Dubai and would like a property management consultation.`
                   )}`}
                   target="_blank"
@@ -188,7 +188,7 @@ export default function CTASection() {
 
                 {/* Secondary: Direct Call */}
                 <a
-                  href="tel:+971555099157"
+                  href="tel:+971555734830"
                   className="group flex items-center justify-between w-full px-5 py-3.5 bg-white/[0.04] hover:bg-white/[0.08] border border-white/12 hover:border-[#D4AF37]/50 text-white transition-all duration-300"
                 >
                   <div className="flex items-center gap-3">

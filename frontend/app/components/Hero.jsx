@@ -37,7 +37,7 @@ const TRUST_BAR_ITEMS = [
   { eyebrow: "Dubai Track Record", value: "10+ Years Experience", icon: Award },
   { eyebrow: "Professional Management", value: "Dedicated Property Experts", icon: ShieldCheck },
   { eyebrow: "Ground Engineering", value: "24/7 Tenant & Asset Care", icon: Clock },
-  { eyebrow: "119 Client Reviews", value: "4.5-Star Owner Rating", icon: Star },
+  { eyebrow: "80+ Client Reviews", value: "4.5-Star Owner Rating", icon: Star },
 ];
 
 

@@ -73,7 +73,7 @@ const KEYCARD_MODES = [
   {
     step: "01",
     tab: "Leasing & Ejari",
-    tag: "Zero-Vacancy Focus",
+    tag: "Smart Leasing Strategy",
     headline: "Verified Tenants Placed Fast",
     summary:
       "Featured across Bayut, Property Finder & Dubizzle with strict tenant KYC and full DLD/Ejari registration.",
@@ -208,7 +208,7 @@ export default function AboutSection() {
               <div>
                 <div className="font-[family-name:var(--font-playfair)] text-2xl sm:text-3xl font-semibold text-[#C59B27]">
                   <AnimatedCounter
-                    target={119}
+                    target={80}
                     suffix="+"
                     duration={1700}
                     trigger={isVisible}

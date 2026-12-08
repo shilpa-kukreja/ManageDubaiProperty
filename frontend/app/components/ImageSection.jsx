@@ -142,7 +142,7 @@ export default function SnaggingParallaxSection() {
               </button>
 
               <a
-                href="https://wa.me/971555099157?text=Hello%2C%20I%20would%20like%20to%20book%20a%20property%20management%20consultation%20in%20Dubai."
+                href="https://wa.me/971555734830?text=Hello%2C%20I%20would%20like%20to%20book%20a%20property%20management%20consultation%20in%20Dubai."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2.5 bg-white/[0.06] hover:bg-white/[0.14] border border-white/20 hover:border-[#D4AF37]/60 backdrop-blur-md text-white py-4 px-7 font-[family-name:var(--font-plus-jakarta)] text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-300"

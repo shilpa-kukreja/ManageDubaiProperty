@@ -34,7 +34,7 @@ const STATS = [
     label: "Years in Dubai",
   },
   {
-    value: 119,
+    value: 80,
     suffix: "+",
     label: "Verified Client Reviews",
   },

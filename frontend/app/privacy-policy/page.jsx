@@ -266,7 +266,7 @@ export default function PrivacyPolicyPage() {
                   Email
                 </a>
                 <a
-                  href="tel:+971555099157"
+                  href="tel:+971555734830"
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-white/20 hover:border-[#D4AF37] text-white font-[family-name:var(--font-plus-jakarta)] text-[11px] font-semibold transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#E5C356]" />

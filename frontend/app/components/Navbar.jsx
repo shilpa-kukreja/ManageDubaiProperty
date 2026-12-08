@@ -216,7 +216,7 @@ export default function Navbar() {
             {/* ---- Desktop Actions ---- */}
             <div className="hidden lg:flex items-center gap-3 shrink-0">
               <a
-                href="https://wa.me/971555099157?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20Dubai%20property%20management."
+                href="https://wa.me/971555734830?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20Dubai%20property%20management."
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat on WhatsApp"
@@ -339,7 +339,7 @@ export default function Navbar() {
 
             <div className="grid grid-cols-2 gap-2.5">
               <a
-                href="https://wa.me/971555099157?text=Hello%2C%20I%20would%20like%20a%20property%20management%20consultation."
+                href="https://wa.me/971555734830?text=Hello%2C%20I%20would%20like%20a%20property%20management%20consultation."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-1.5 h-[42px] border border-white/15 bg-white/[0.03] hover:border-[#D4AF37]/50 text-white font-[family-name:var(--font-plus-jakarta)] text-[11px] font-semibold uppercase tracking-wider transition-colors"
@@ -349,7 +349,7 @@ export default function Navbar() {
               </a>
 
               <a
-                href="tel:+971555099157"
+                href="tel:+971555734830"
                 className="flex items-center justify-center gap-1.5 h-[42px] border border-white/15 bg-white/[0.03] hover:border-[#D4AF37]/50 text-white font-[family-name:var(--font-plus-jakarta)] text-[11px] font-semibold uppercase tracking-wider transition-colors"
               >
                 <PhoneCall className="w-3.5 h-3.5 text-[#D4AF37]" />

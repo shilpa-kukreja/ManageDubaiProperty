@@ -18,7 +18,7 @@ export default function FloatingContact() {
           </span>
 
           <a
-            href="https://wa.me/971555099157"
+            href="https://wa.me/971555734830"
             target="_blank"
             rel="noopener noreferrer"
             className="relative flex items-center justify-center w-14 h-14 bg-[#25D366] text-white rounded-full shadow-[0_0_20px_rgba(37,211,102,0.4)] hover:shadow-[0_0_30px_rgba(37,211,102,0.6)] hover:-translate-y-1 transition-all duration-300"
@@ -54,7 +54,7 @@ export default function FloatingContact() {
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-[90] bg-white border-t border-[#e5e7eb] p-3 flex gap-2 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
         {/* WhatsApp */}
         <a
-          href="https://wa.me/971555099157"
+          href="https://wa.me/971555734830"
           target="_blank"
           rel="noopener noreferrer"
           className={`flex-1 flex items-center justify-center gap-2 h-12 bg-[#25D366] text-white rounded-xl ${inter.className} text-[13px] font-semibold`}
@@ -67,7 +67,7 @@ export default function FloatingContact() {
 
         {/* Call */}
         <a
-          href="tel:+971555099157"
+          href="tel:+971555734830"
           className={`flex-1 flex items-center justify-center gap-2 h-12 bg-[#D4AF37] hover:bg-[#E5C356] text-white rounded-xl ${inter.className} text-[13px] font-semibold`}
         >
           <svg

@@ -319,7 +319,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <a
-                    href="tel:+971555099157"
+                    href="tel:+971555734830"
                     className="inline-flex items-center gap-2.5 hover:text-[#D4AF37] transition-colors"
                   >
                     <PhoneCall className="w-4 h-4 text-[#D4AF37] shrink-0" />
@@ -328,7 +328,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <a
-                    href="https://wa.me/971555099157?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20Dubai%20property%20management."
+                    href="https://wa.me/971555734830?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20Dubai%20property%20management."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2.5 hover:text-[#D4AF37] transition-colors"

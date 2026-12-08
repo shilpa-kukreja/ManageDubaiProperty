@@ -66,7 +66,7 @@ const FEATURES = [
     description:
       "With extensive experience in Dubai's property market, our local team understands rental trends, tenant expectations, and investment opportunities to help you make informed property decisions.",
     iconSrc: "/whychooseus/1.png",
-    metricValue: 19,
+    metricValue: 10,
     metricSuffix: "+ Yrs",
     metricLabel: "Dubai Market Experience",
   },
@@ -100,7 +100,7 @@ const FEATURES = [
   description:
     "Whether you live in the UK, USA, India, or anywhere around the world, our dedicated local team handles your Dubai property remotely, giving you convenient management and complete peace of mind.",
   iconSrc: "/whychooseus/4.png",
-  metricValue: 119,
+  metricValue: 80,
   metricSuffix: "+",
   metricLabel: "Client Reviews & Testimonials",
 },

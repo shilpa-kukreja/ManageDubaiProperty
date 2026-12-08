@@ -116,7 +116,7 @@ export default function ProfessionalCTA() {
               {/* Secondary Actions */}
               <div className="grid grid-cols-2 gap-3">
                 <a
-                  href="https://wa.me/971555099157?text=Hello%2C%20I%20would%20like%20an%20advisory%20consultation%20for%20my%20Dubai%20property."
+                  href="https://wa.me/+971555734830?text=Hello%2C%20I%20would%20like%20an%20advisory%20consultation%20for%20my%20Dubai%20property."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-center justify-center gap-2 border border-white/15 bg-white/[0.03] hover:border-[#D4AF37] hover:text-[#E6C77A] text-white/85 px-4 py-3.5 transition-all duration-300 font-[family-name:var(--font-plus-jakarta)] text-[11px] font-bold uppercase tracking-[0.14em]"
@@ -126,7 +126,7 @@ export default function ProfessionalCTA() {
                 </a>
 
                 <a
-                  href="tel:+971555099157"
+                  href="tel:+971555734830"
                   className="group flex items-center justify-center gap-2 border border-white/15 bg-white/[0.03] hover:border-[#D4AF37] hover:text-[#E6C77A] text-white/85 px-4 py-3.5 transition-all duration-300 font-[family-name:var(--font-plus-jakarta)] text-[11px] font-bold uppercase tracking-[0.14em]"
                 >
                   <PhoneCall className="w-3.5 h-3.5 text-[#D4AF37]" />
