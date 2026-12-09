@@ -41,7 +41,7 @@ const SERVICES = [
     title: "Tenant Placement",
     description:
       "Marketing, viewings, tenant screening, tenancy agreement and Ejari assistance.",
-    image: "/services/Tenant Placement.png",
+    image: "/services/TenantPlacement.png",
     icon: Users,
   },
   {
@@ -50,7 +50,7 @@ const SERVICES = [
     title: "Rental & Financial Management",
     description:
       "Rent monitoring, collection follow-up, statements, expense tracking and renewals.",
-    image: "/services/Rental & Financial Management.png",
+    image: "/services/Rental&FinancialManagement.png",
     icon: Wallet,
   },
   {
@@ -59,7 +59,7 @@ const SERVICES = [
     title: "Maintenance & Property Care",
     description:
       "Maintenance coordination, emergency response, preventative maintenance and contractor management.",
-    image: "/services/Maintenance & Property Care.png",
+    image: "/services/Maintenance&PropertyCare.png",
     icon: Wrench,
   },
   {
@@ -68,7 +68,7 @@ const SERVICES = [
     title: "Property Inspections",
     description:
       "Periodic inspections, condition reports, photos and recommendations.",
-    image: "/services/Property Inspections in dubai.png",
+    image: "/services/PropertyInspectionsindubai.png",
     icon: ClipboardCheck,
   },
   {
@@ -77,7 +77,7 @@ const SERVICES = [
     title: "Landlord Reporting",
     description:
       "Monthly or quarterly reports covering income, expenses, maintenance, occupancy and property condition.",
-    image: "/services/Landlord Reporting.png",
+    image: "/services/LandlordReporting.png",
     icon: FileBarChart2,
   },
   {
@@ -86,7 +86,7 @@ const SERVICES = [
     title: "Vacant Property Management",
     description:
       "Property checks, utility coordination, access management, cleaning, maintenance and preparation for leasing.",
-    image: "/services/Vacant Property Management in dubai.png",
+    image: "/services/VacantPropertyManagementindubai.png",
     icon: Home,
   },
   {
@@ -95,7 +95,7 @@ const SERVICES = [
     title: "Property Handover & Snagging",
     description:
       "Independent inspection, defect reports, handover coordination and follow-up on rectification.",
-    image: "/services/Property Handover & Snagging in dubai.png",
+    image: "/services/PropertyHandover&Snaggingindubai.png",
     icon: CheckSquare,
   },
   {
@@ -104,7 +104,7 @@ const SERVICES = [
     title: "Leasing & Renewal",
     description:
       "Rental market analysis, rent renewal recommendations, tenancy documentation and renewal coordination.",
-    image: "/services/Leasing & Renewal in dubai.png",
+    image: "/services/Leasing&Renewalindubai.png",
     icon: CalendarClock,
   },
 ];
